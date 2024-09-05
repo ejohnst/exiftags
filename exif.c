@@ -612,8 +612,11 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 
 		if (offsanity(prop, 1, dir))
 			return;
+		len = dir->md.etiff - (btiff + prop->value);
+		if (len > sizeof(buf))
+			len = sizeof(buf);
 
-		strncpy(buf, (const char *)(btiff + prop->value), sizeof(buf));
+		strncpy(buf, (const char *)(btiff + prop->value), len);
 		buf[sizeof(buf) - 1] = '\0';
 		for (c = buf; *c; c++) *c = tolower(*c);
 
