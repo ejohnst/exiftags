@@ -281,8 +281,10 @@ postprop(struct exifprop *prop, struct exiftags *t)
 			if (!(tmpprop = findprop(h, tags, EXIF_T_FPRESUNITS)))
 				break;
 		}
-		val = exif4byte(t->md.btiff + prop->value, o) /
-		    exif4byte(t->md.btiff + prop->value + 4, o);
+		/* A zero denominator stays as parsetag() rendered it. */
+		if (!(val = exif4byte(t->md.btiff + prop->value + 4, o)))
+			break;
+		val = exif4byte(t->md.btiff + prop->value, o) / val;
 		snprintf(prop->str, 31, "%d dp%s", val, tmpprop->str);
 		prop->str[31] = '\0';
 		break;
