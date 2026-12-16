@@ -188,9 +188,11 @@ exif4byte(unsigned char *b, enum byteorder o)
 {
 
 	if (o == BIG)
-		return ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]);
+		return (((u_int32_t)b[0] << 24) | (b[1] << 16) | (b[2] << 8) |
+		    b[3]);
 	else
-		return ((b[3] << 24) | (b[2] << 16) | (b[1] << 8) | b[0]);
+		return (((u_int32_t)b[3] << 24) | (b[2] << 16) | (b[1] << 8) |
+		    b[0]);
 }
 
 
@@ -218,10 +220,7 @@ int32_t
 exif4sbyte(unsigned char *b, enum byteorder o)
 {
 
-	if (o == BIG)
-		return ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]);
-	else
-		return ((b[3] << 24) | (b[2] << 16) | (b[1] << 8) | b[0]);
+	return ((int32_t)exif4byte(b, o));
 }
 
 
