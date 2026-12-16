@@ -225,9 +225,12 @@ writets(FILE *fp, long pos, struct exiftags *t, struct exifprop *p,
 	int ch, checkch;
 	long psave;
 
-	/* Some sanity checking.  The field must hold a whole timestamp. */
+	/*
+	 * Some sanity checking.  The field must hold a whole timestamp,
+	 * though some software leaves no room for the NUL.
+	 */
 
-	if (p->count < EXIFTIMELEN) {
+	if (p->count < EXIFTIMELEN - 1) {
 		fprintf(stderr, "%s: image %s time field is too small\n",
 		    fname, ttype);
 		return (1);
@@ -264,9 +267,10 @@ writets(FILE *fp, long pos, struct exiftags *t, struct exifprop *p,
 	if (fseek(fp, pos + (t->md.btiff - buf) + p->value, SEEK_SET))
 		exifdie((const char *)strerror(errno));
 
-	/* Write the new timestamp. */
+	/* Write the new timestamp, and its NUL if there's room. */
 
-	if (fwrite(nts, EXIFTIMELEN, 1, fp) != 1)
+	if (fwrite(nts, p->count < EXIFTIMELEN ? EXIFTIMELEN - 1 :
+	    EXIFTIMELEN, 1, fp) != 1)
 		exifdie((const char *)strerror(errno));
 
 	/* Restore the file pointer. */
