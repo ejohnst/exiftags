@@ -12,11 +12,11 @@ MKRS=makers.o canon.o olympus.o fuji.o nikon.o casio.o minolta.o \
 NOMKRS=makers_stub.o
 
 #
-# A few parameters...
+# A few parameters...  CFLAGS, CPPFLAGS, and LDFLAGS aren't set here, so
+# they can come from the environment (as packaging tools expect).
 #
 CC=cc
 DEBUG=
-CFLAGS=$(DEBUG)
 DESTDIR=
 
 prefix=/usr/local
@@ -30,19 +30,22 @@ HDRS=exif.h exifint.h jpeg.h makers.h
 
 .SUFFIXES: .o .c
 .c.o:
-	$(CC) $(CFLAGS) -o $@ -c $<
+	$(CC) $(DEBUG) $(CFLAGS) $(CPPFLAGS) -o $@ -c $<
 
 
 all: exiftags exifcom exiftime
 
 exiftags: exiftags.o $(OBJS) $(MKRS) $(HDRS)
-	$(CC) $(CFLAGS) -o $@ exiftags.o $(OBJS) $(MKRS) -lm
+	$(CC) $(DEBUG) $(CFLAGS) $(LDFLAGS) -o $@ exiftags.o $(OBJS) \
+	$(MKRS) -lm
 
 exifcom: exifcom.o $(OBJS) $(NOMKRS) $(HDRS)
-	$(CC) $(CFLAGS) -o $@ exifcom.o $(OBJS) $(NOMKRS) -lm
+	$(CC) $(DEBUG) $(CFLAGS) $(LDFLAGS) -o $@ exifcom.o $(OBJS) \
+	$(NOMKRS) -lm
 
 exiftime: exiftime.o timevary.o $(OBJS) $(NOMKRS) $(HDRS)
-	$(CC) $(CFLAGS) -o $@ exiftime.o timevary.o $(OBJS) $(NOMKRS) -lm
+	$(CC) $(DEBUG) $(CFLAGS) $(LDFLAGS) -o $@ exiftime.o timevary.o \
+	$(OBJS) $(NOMKRS) -lm
 
 clean:
 	@rm -f $(OBJS) $(MKRS) $(NOMKRS) exiftags.o exifcom.o exiftime.o \
@@ -52,6 +55,7 @@ test: all
 	sh test.sh
 
 install: all
+	mkdir -p $(bindir) $(mandir)/man1
 	cp exiftags exifcom exiftime $(bindir)
 	chmod 0755 $(bindir)/exiftags $(bindir)/exifcom $(bindir)/exiftime
 	cp exiftags.1 exifcom.1 exiftime.1 $(mandir)/man1

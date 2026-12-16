@@ -221,7 +221,7 @@ Image Digitized: 2003:09:12 17:05:37
 The command
 .IP
 .nf
-exiftime -tcd example1.jpg
+exiftime \-tcd example1.jpg
 .fi
 .PP
 will display:
@@ -234,7 +234,7 @@ Image Digitized: 2003:09:12 17:05:37
 The command
 .IP
 .nf
-exiftime -cg -tc -w example1.jpg
+exiftime \-cg \-tc \-w example1.jpg
 .fi
 .PP
 will copy the Image Generated tag's date and time to the Image Created tag and
@@ -249,7 +249,7 @@ Image Created: 2011:09:29 10:38:11 -> 2011:08:27 21:23:50
 The command
 .IP
 .nf
-exiftime -v+3H example1.jpg
+exiftime \-v+3H example1.jpg
 .fi
 .PP
 will adjust each time forward by three hours and display:
@@ -263,7 +263,7 @@ Image Digitized: 2003:09:12 20:05:37
 The command
 .IP
 .nf
-exiftime -v+5d -v-7M -fw -tg *.jpg
+exiftime \-v+5d \-v\-7M \-fw \-tg *.jpg
 .fi
 .PP
 will adjust the date ahead five days and the time back seven minutes and
@@ -281,7 +281,7 @@ Image Generated: 2004:01:22 17:07:02 -> 2004:01:27 17:00:02
 The command
 .IP
 .nf
-exiftime -l -tdg *.jpg
+exiftime \-l \-tdg *.jpg
 .fi
 .PP
 will list all files that match "*.jpg", one per line, in ascending timestamp
