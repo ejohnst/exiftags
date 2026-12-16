@@ -57,7 +57,7 @@ int getopt(int, char * const [], const char *);
 
 
 int quiet;
-static const char *version = "1.01";
+static const char *version = "1.02";
 static int fnum;
 static const char *delim = ": ";
 

@@ -1,5 +1,22 @@
+20261216 version: exiftags 1.02
+20261216 added "make test"; its sample files are in the git repository
+20261216 honor CPPFLAGS, LDFLAGS, and environment CFLAGS; "make install"
+         creates its directories (from Debian's patches)
+20261216 fixed decimal digits for fractional GPS values (thanks: Frank
+         Heckenbach)
+20261216 fixed exiftime writing past short timestamp fields
+20261216 fixed heap overflows, out-of-bounds reads, crashes, and resource
+         exhaustion on malformed files
+20261216 fixed memory/time exhaustion on Canon maker notes (thanks: Henri
+         Salo)
+20261216 fixed divide-by-zero on resolution tags (thanks: Jodie Cunningham)
+20261216 GPS coordinates now use a UTF-8 degree sign
+20261216 fixed compiler warnings, removed use of sprintf()
+20240905 fixed read past end of TIFF, resolves CVE-2024-42851
+         (thanks: T1anyang)
 20130704 use file modified time as backup for listing in exiftime
 20130704 added timestamp copy to exiftime
+
 20071215 version: exiftags 1.01
 20071215 fixed to compile on HP-UX
 20071215 added Canon EOS-5D custom function support (thanks: Albert Max Lai)
