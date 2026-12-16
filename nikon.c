@@ -311,6 +311,7 @@ static void
 nikon_prop1(struct exifprop *prop, struct exiftags *t)
 {
 	int i;
+	size_t len;
 	u_int32_t v[8];
 	char *c1, *c2, *c3;
 	int32_t sn, sd;
@@ -495,16 +496,17 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 		c2 = finddescr(nikon_afpos, (u_int16_t)(prop->value & 0xff));
 
 		if ((prop->value & 0xff) == ((prop->value >> 16) & 0xff)) {
-			exifstralloc(&prop->str, strlen(c1) + strlen(c2) + 3);
-			sprintf(prop->str, "%s, %s", c1, c2);
+			len = strlen(c1) + strlen(c2) + 3;
+			exifstralloc(&prop->str, len);
+			snprintf(prop->str, len, "%s, %s", c1, c2);
 
 		} else {
 			c3 = finddescr(nikon_afpos,
 			    (u_int16_t)((prop->value >> 16) & 0xff));
-			exifstralloc(&prop->str, strlen(c1) + strlen(c2) +
-			    strlen(c3) + 24);
-			sprintf(prop->str, "%s, %s Selected, %s Focused",
-			    c1, c3, c2);
+			len = strlen(c1) + strlen(c2) + strlen(c3) + 24;
+			exifstralloc(&prop->str, len);
+			snprintf(prop->str, len,
+			    "%s, %s Selected, %s Focused", c1, c3, c2);
 			free(c3);
 		}
 		free(c1);
@@ -540,8 +542,9 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 				c2 = "Off";
 		}
 
-		exifstralloc(&prop->str, strlen(c1) + strlen(c2) + 2);
-		sprintf(prop->str, "%s/%s", c1, c2);
+		len = strlen(c1) + strlen(c2) + 2;
+		exifstralloc(&prop->str, len);
+		snprintf(prop->str, len, "%s/%s", c1, c2);
 		free(c1);
 		break;
 

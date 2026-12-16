@@ -263,6 +263,7 @@ void
 sanyo_prop(struct exifprop *prop, struct exiftags *t)
 {
 	int i, j;
+	size_t len;
 	u_int32_t a, b;
 	char *c1, *c2;
 	struct exifprop *aprop;
@@ -317,8 +318,9 @@ sanyo_prop(struct exifprop *prop, struct exiftags *t)
 		c1 = finddescr(sanyo_quality,
 		    (u_int16_t)((prop->value >> 8) & 0xff));
 		c2 = finddescr(sanyo_res, (u_int16_t)(prop->value & 0xff));
-		exifstralloc(&prop->str, strlen(c1) + strlen(c2) + 3);
-		sprintf(prop->str, "%s, %s", c1, c2);
+		len = strlen(c1) + strlen(c2) + 3;
+		exifstralloc(&prop->str, len);
+		snprintf(prop->str, len, "%s, %s", c1, c2);
 		free(c1);
 		free(c2);
 		break;

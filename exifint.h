@@ -100,9 +100,9 @@ struct ifdoff {
 
 #define fixsfract(str, n, d, t)	{ \
 	if ((t)) { (n) /= (t); (d) /= (t); } \
-	if (!(n)) sprintf((str), "0"); \
-	else if (!(d)) sprintf((str), "Infinite"); \
-	else if (abs((n)) == abs((d))) sprintf((str), "%d", (n) / (d)); \
+	if (!(n)) snprintf((str), 31, "0"); \
+	else if (!(d)) snprintf((str), 31, "Infinite"); \
+	else if (abs((n)) == abs((d))) snprintf((str), 31, "%d", (n) / (d)); \
 	else if (abs((d)) == 1) snprintf((str), 31, "%d", (n) / (d)); \
 	else if (abs((n)) > abs((d))) snprintf((str), 31, "%.1f", \
 	    (double)(n) / (double)(d)); \

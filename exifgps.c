@@ -286,7 +286,7 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 		else {
 			deg = (double)n / (double)d;
 			if (d != 1)
-				sprintf(fmt, "%%s %%.%df%%s ",
+				snprintf(fmt, sizeof(fmt), "%%s %%.%df%%s ",
 				    (int)log10((double)d));
 		}
 
@@ -302,7 +302,8 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 		} else {
 			min = (double)n / (double)d;
 			if (d != 1) {
-				sprintf(buf, "%%.%df'", (int)log10((double)d));
+				snprintf(buf, sizeof(buf), "%%.%df'",
+				    (int)log10((double)d));
 				strcat(fmt, buf);
 			} else
 				strcat(fmt, "%.f'");
@@ -324,7 +325,8 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 		} else {
 			sec = (double)n / (double)d;
 			if (d != 1) {
-				sprintf(buf, " %%.%df", (int)log10((double)d));
+				snprintf(buf, sizeof(buf), " %%.%df",
+				    (int)log10((double)d));
 				strcat(fmt, buf);
 			} else
 				strcat(fmt, " %.f");
@@ -369,9 +371,10 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 			if (!d) break;
 
 			if (!i)
-				sprintf(fmt, "%%02.%df", (int)log10((double)d));
+				snprintf(fmt, sizeof(fmt), "%%02.%df",
+				    (int)log10((double)d));
 			else
-				sprintf(fmt, ":%%02.%df",
+				snprintf(fmt, sizeof(fmt), ":%%02.%df",
 				    (int)log10((double)d));
 
 			snprintf(buf, 8, fmt, (double)n / (double)d);
