@@ -960,7 +960,7 @@ canon_prop01(struct exifprop *aprop, struct exifprop *prop,
 		 * is 3 (ref S110).  Calculation is (2 * #37 / #36).
 		 */
 
-		if (v == 3 && prop->count >= 37) {
+		if (v == 3 && prop->count > 37) {
 			exifstralloc(&aprop->str, 32);
 			snprintf(aprop->str, 31, "x%.1f", 2 *
 			    (float)exif2byte(off + 37 * 2, t->mkrmd.order) /
@@ -1099,6 +1099,19 @@ canon_propA0(struct exifprop *aprop, struct exifprop *prop,
 
 
 /*
+ * Check that a tag's array of shorts lies within the maker note's TIFF.
+ */
+static int
+canon_shortsok(struct exifprop *prop, struct exiftags *t)
+{
+	u_int32_t tifflen = t->mkrmd.etiff - t->mkrmd.btiff;
+
+	return (prop->count && prop->value <= tifflen &&
+	    prop->count <= (tifflen - prop->value) / 2);
+}
+
+
+/*
  * Common function for a tag's child values.  Pass in the list of tags
  * and a function to process them.
  */
@@ -1112,9 +1125,13 @@ canon_subval(struct exifprop *prop, struct exiftags *t,
 	struct exifprop *aprop;
 	unsigned char *off = t->mkrmd.btiff + prop->value;
 
-	/* Check size of tag (first value) if we're not debugging. */
+	/*
+	 * Check that the values fit and, if we're not debugging, the size
+	 * of tag (first value).
+	 */
 
-	if (valfun && exif2byte(off, t->mkrmd.order) != 2 * prop->count) {
+	if (!canon_shortsok(prop, t) ||
+	    (valfun && exif2byte(off, t->mkrmd.order) != 2 * prop->count)) {
 		exifwarn("Canon maker tag appears corrupt");
 		return (FALSE);
 	}
@@ -1163,24 +1180,26 @@ canon_subval(struct exifprop *prop, struct exiftags *t,
  * Process custom function tag values.
  */
 static void
-canon_custom(struct exifprop *prop, unsigned char *off, enum byteorder o,
-    struct exiftag *table)
+canon_custom(struct exifprop *prop, struct exiftags *t, struct exiftag *table)
 {
 	int i, j = -1;
 	const char *cn;
 	char *cv = NULL;
 	u_int16_t v;
 	struct exifprop *aprop;
+	unsigned char *off = t->mkrmd.btiff + prop->value;
+	enum byteorder o = t->mkrmd.order;
 
 	/*
-	 * Check size of tag (first value).
+	 * Check that the values fit and the size of tag (first value).
 	 * XXX There seems to be a problem with the D60 where it reports the
-	 * wrong size, hence the 2nd clause in the if().  Could be related
+	 * wrong size, hence the last clause in the if().  Could be related
 	 * to the second value being zero?
 	 */
 
-	if (exif2byte(off, o) != 2 * prop->count &&
-	    exif2byte(off, o) != 2 * (prop->count - 1)) {
+	if (!canon_shortsok(prop, t) ||
+	    (exif2byte(off, o) != 2 * prop->count &&
+	    exif2byte(off, o) != 2 * (prop->count - 1))) {
 		exifwarn("Canon custom tag appears corrupt");
 		return;
 	}
@@ -1261,7 +1280,7 @@ canon_prop(struct exifprop *prop, struct exiftags *t)
 		 * match the existing focal length Exif tag).
 		 */
 
-		if (prop->count >= 25) {
+		if (prop->count > 25) {
 			offset = t->mkrmd.btiff + prop->value;
 			flmax = exif2byte(offset + 23 * 2, t->mkrmd.order);
 			flmin = exif2byte(offset + 24 * 2, t->mkrmd.order);
@@ -1404,25 +1423,20 @@ canon_prop(struct exifprop *prop, struct exiftags *t)
 		}
 
 		if (strstr(t->model, "10D"))
-			canon_custom(prop, t->mkrmd.btiff + prop->value,
-			    t->mkrmd.order, canon_10dcustom);
+			canon_custom(prop, t, canon_10dcustom);
 		else if (strstr(t->model, "D30") || strstr(t->model, "D60"))
-			canon_custom(prop, t->mkrmd.btiff + prop->value,
-			    t->mkrmd.order, canon_d30custom);
+			canon_custom(prop, t, canon_d30custom);
 		else if (strstr(t->model, "20D"))
-			canon_custom(prop, t->mkrmd.btiff + prop->value,
-			    t->mkrmd.order, canon_20dcustom);
+			canon_custom(prop, t, canon_20dcustom);
 		else if (strstr(t->model, "5D"))
-			canon_custom(prop, t->mkrmd.btiff + prop->value,
-			    t->mkrmd.order, canon_5dcustom);
+			canon_custom(prop, t, canon_5dcustom);
 		else
 			exifwarn2("Custom function unsupported; please "
 			    "report to author", t->model);
 		break;
 
 	case 0x0090:
-		canon_custom(prop, t->mkrmd.btiff + prop->value, t->mkrmd.order,
-		    canon_1dcustom);
+		canon_custom(prop, t, canon_1dcustom);
 		break;
 
 	/* Dump debug for tags of type short w/count > 1. */
