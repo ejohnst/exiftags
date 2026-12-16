@@ -542,7 +542,7 @@ minolta_cprop(struct exifprop *prop, unsigned char *off, struct exiftags *t,
 			aprop->str = valbuf;
 			valbuf = NULL;
 			d = (double)pow(2,
-			    ((double)abs(48 - aprop->value)) / 8);
+			    ((double)abs(48 - (int32_t)aprop->value)) / 8);
 
 			/* 1 sec limit. */
 			if (aprop->value < 56)

@@ -47,7 +47,7 @@
 #include "exif.h"
 #include "exifint.h"
 
-#define DEGREE "°"
+#define DEGREE "\xC2\xB0"	/* UTF-8. */
 
 
 /* Speed. */

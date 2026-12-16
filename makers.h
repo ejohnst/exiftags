@@ -52,8 +52,10 @@
 struct makerfun {
 	int val;
 	const char *name;
-	void (*propfun)();		/* Function to parse properties. */
-	struct ifd *(*ifdfun)();	/* Function to read IFD. */
+	/* Function to parse properties. */
+	void (*propfun)(struct exifprop *, struct exiftags *);
+	/* Function to read IFD. */
+	struct ifd *(*ifdfun)(u_int32_t, struct tiffmeta *);
 };
 extern struct makerfun makers[];
 

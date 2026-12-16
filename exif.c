@@ -739,12 +739,12 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 			un = exif4byte(btiff + prop->value, o);
 			ud = exif4byte(btiff + prop->value + 4, o);
 			denom = gcd(un, ud);
-			fixfract(prop->str, un, ud, denom);
+			fixufract(prop->str, un, ud, denom);
 		} else {
 			sn = exif4sbyte(btiff + prop->value, o);
 			sd = exif4sbyte(btiff + prop->value + 4, o);
 			denom = gcd(abs(sn), abs(sd));
-			fixfract(prop->str, sn, sd, (int32_t)denom);
+			fixsfract(prop->str, sn, sd, (int32_t)denom);
 		}
 		return;
 	}

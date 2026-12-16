@@ -96,9 +96,9 @@ struct ifdoff {
 };
 
 
-/* Macro for making sense of a fraction. */
+/* Macros (signed, unsigned) for making sense of a fraction. */
 
-#define fixfract(str, n, d, t)	{ \
+#define fixsfract(str, n, d, t)	{ \
 	if ((t)) { (n) /= (t); (d) /= (t); } \
 	if (!(n)) sprintf((str), "0"); \
 	else if (!(d)) sprintf((str), "Infinite"); \
@@ -110,6 +110,20 @@ struct ifdoff {
 	    (fabs((double)(n) / (double)(d))) >= 0.1) \
 		snprintf((str), 31, "%.1f", (double)(n) / (double)(d)); \
 	else snprintf((str), 31, "%d/%d", (n), (d)); \
+}
+
+#define fixufract(str, n, d, t)	{ \
+	if ((t)) { (n) /= (t); (d) /= (t); } \
+	if (!(n)) snprintf((str), 31, "0"); \
+	else if (!(d)) snprintf((str), 31, "Infinite"); \
+	else if ((n) == (d)) snprintf((str), 31, "%u", (n) / (d)); \
+	else if ((d) == 1) snprintf((str), 31, "%u", (n) / (d)); \
+	else if ((n) > (d)) snprintf((str), 31, "%.1f", \
+	    (double)(n) / (double)(d)); \
+	else if ((d) > 2 && (n) > 1 && \
+	    (double)(n) / (double)(d) >= 0.1) \
+		snprintf((str), 31, "%.1f", (double)(n) / (double)(d)); \
+	else snprintf((str), 31, "%u/%u", (n), (d)); \
 }
 
 
