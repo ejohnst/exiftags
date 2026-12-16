@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>exiftags</title>
+<style>
+	:root { color-scheme: light dark; }
+	body {
+		font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto,
+		    Helvetica, Arial, sans-serif;
+		max-width: 44rem;
+		margin: 2.5rem auto;
+		padding: 0 1.25rem;
+	}
+	h1 { font-size: 2rem; margin: 0; }
+	h1 + p { margin-top: 0.25rem; opacity: 0.75; }
+	h2 {
+		font-size: 1.15rem;
+		margin: 2.25rem 0 0.5rem;
+		padding-bottom: 0.25rem;
+		border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+	}
+	li { margin: 0.3rem 0; }
+	code, pre {
+		font: 0.85rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas,
+		    monospace;
+	}
+	pre {
+		padding: 0.75rem 1rem;
+		overflow-x: auto;
+		border-radius: 6px;
+		background: rgba(128, 128, 128, 0.12);
+	}
+	.sum { word-break: break-all; opacity: 0.75; }
+	footer { margin: 2.5rem 0 1rem; font-size: 0.85rem; opacity: 0.65; }
+</style>
+</head>
+<body>
+
+<h1>exiftags</h1>
+<p>Utilities for reading and adjusting the Exif data in digital camera
+JPEG files.</p>
+
+<h2>Description</h2>
+
+<p>The exiftags utility parses a specified JPEG file or, by default, its
+standard input, looking for a JPEG APP1 section containing Exif
+(Exchangeable Image File) image metadata.  The properties contained in
+these data are then printed to the standard output.  Digital cameras
+typically add Exif data to the image files they produce, containing
+information about the camera and digitized image.</p>
+
+<p>The program supports a variety of cameras, and includes additional
+support for a portion of the maker notes for Asahi (Pentax), Canon, Casio,
+Fuji, Leica, Minolta, Nikon, Olympus, Panasonic, Sanyo, and Sigma
+cameras.  It runs under Unix-like operating systems and Windows.</p>
+
+<p>Two included companion utilities, exifcom and exiftime, perform
+functions on specific tags.  exifcom displays and writes the UserComment
+Exif tag that some cameras include in the image metadata they create.
+This program is useful for recording caption or location information in
+the image file itself.</p>
+
+<p>exiftime displays and adjusts the image's Exif date and time tags.
+Additionally, the utility can list each file in ascending order by date
+and time, suitable for use in further image processing (e.g., production
+of a Web catalog) when filename ordering is not useful.</p>
+
+<p>I originally wrote this package to support the photoweb script,
+available from my <a href="../">software</a> page.</p>
+
+<h2>Download</h2>
+
+<p>The current version of exiftags is <strong>@VERSION@</strong>.  It
+carries a BSD license.  This version fixes CVE-2024-42851 and a number of
+other crashes and memory errors on malformed files (see
+<a href="CHANGES">CHANGES</a>); upgrading is recommended.</p>
+
+<ul>
+<li>Source tarball:
+<a href="exiftags-@VERSION@.tar.gz">exiftags-@VERSION@.tar.gz</a><br>
+<code class="sum">SHA256 @SHA256@</code>
+<li>Source repository, with the test samples:
+<a href="https://github.com/ejohnst/exiftags">github.com/ejohnst/exiftags</a>
+<li>RPM: the tarball includes a spec file
+(<a href="https://github.com/ejohnst/exiftags/blob/master/exiftags.spec">exiftags.spec</a>),
+so you can build one with
+<code>rpmbuild -ta exiftags-@VERSION@.tar.gz</code>
+<li><a href="https://www.freshports.org/graphics/exiftags/">FreeBSD port</a>
+<li><a href="https://packages.debian.org/exiftags">Debian packages</a>
+<li><a href="http://rpmfind.net/linux/rpm2html/search.php?query=exiftags">Other RPMs</a>
+</ul>
+
+<p>If you've got a package you'd like me to reference here, just let me
+know.</p>
+
+<h2>Documentation</h2>
+
+<p>Most of what you need to know is detailed in the man pages included
+with the distribution: <a href="exiftags.1.html">exiftags</a>,
+<a href="exifcom.1.html">exifcom</a>, and
+<a href="exiftime.1.html">exiftime</a>.  You may also find the
+<a href="README">README</a> or <a href="CHANGES">CHANGES</a> documents
+useful.</p>
+
+<h2>Support</h2>
+
+<p>E-mail questions, comments, patches, etc. to
+<a href="mailto:emj@postal.net">Eric Johnston</a>.  This software comes
+with no warranty or guaranteed support.</p>
+
+<h2>Other Software</h2>
+
+<p>Following are software packages of which I am aware that use
+exiftags.  If you'd like something added to this list, just let me
+know.</p>
+
+<ul>
+<li><a href="http://www.fotana.com/">Fotana</a>, a photo editor featuring
+simple drag n' drop for creating arbitrary layouts (scrapbooks/collages).
+<li><a href="https://metacpan.org/dist/Image-EXIF">Image-EXIF</a>, a Perl
+package.
+<li><a href="https://theunarchiver.com/xee">Xee</a>, a lightweight, fast
+and convenient image viewer and browser for macOS.
+</ul>
+
+<h2>Sample Output</h2>
+
+<p>Following is a sample of the output from exiftags using the default
+options:</p>
+
+<pre>Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon PowerShot S200
+Maximum Lens Aperture: f/2.8
+Sensing Method: One-Chip Color Area
+Lens Size: 5.41 - 10.81 mm
+Firmware Version: Firmware Version 1.00
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2002:08:26 12:53:39
+Exposure Time: 1/200 sec
+F-Number: f/2.8
+Lens Aperture: f/2.8
+Exposure Bias: 0 EV
+Flash: Flash, Auto
+Focal Length: 5.41 mm
+Color Space Information: sRGB
+Image Width: 1600
+Image Height: 1200
+Rendering: Normal
+Exposure Mode: Auto
+Scene Capture Type: Standard
+Exposure Mode: Easy Shooting
+Focus Type: Auto
+Metering Mode: Evaluative
+Sharpness: Normal
+Saturation: Normal
+Contrast: Normal
+Shooting Mode: Manual
+Image Size: Large
+Focus Mode: Single
+Drive Mode: Single
+Flash Mode: Auto
+Compression Setting: Superfine
+Macro Mode: Normal
+Sequence Number: 1
+White Balance: Auto
+Image Number: 100-0032</pre>
+
+<p>Following is a sample of the output from exifcom using the verbose
+(-v) option:</p>
+
+<pre>Supported Length: 256
+Type: ASCII
+Length: 34
+Comment: Trip to Hong Kong, September 2002.</pre>
+
+<p>Following is a sample of the output from exiftime using default
+options:</p>
+
+<pre>Image Created: 2004:04:12 17:22:06
+Image Generated: 2004:04:12 17:22:06
+Image Digitized: 2004:04:12 17:22:06</pre>
+
+<footer>Page last modified @DATE@</footer>
+
+</body>
+</html>

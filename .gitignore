@@ -3,3 +3,8 @@ exifcom
 exiftags
 exiftime
 test.tmp
+exiftags-*.tar.gz
+site/*.tar.gz
+site/*.html
+site/README
+site/CHANGES

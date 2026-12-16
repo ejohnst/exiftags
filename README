@@ -25,9 +25,14 @@ To install them (defaults to a prefix of /usr/local):
 
     make install
 
-To check them against the sample files in samples/:
+To check them against the sample files in samples/ (which come with the
+source at https://github.com/ejohnst/exiftags, not the release tarball):
 
     make test
+
+To build RPMs from the release tarball, which includes a spec file:
+
+    rpmbuild -ta exiftags-*.tar.gz
 
 Included are Visual Studio workspace and project files which should
 be sufficient for building under Windows.  To install, just copy

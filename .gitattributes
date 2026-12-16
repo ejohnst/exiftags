@@ -1,0 +1,5 @@
+# Left out of the release tarball ("make dist").
+samples		export-ignore
+site		export-ignore
+.gitignore	export-ignore
+.gitattributes	export-ignore

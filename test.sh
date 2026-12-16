@@ -17,6 +17,13 @@ cd "$(dirname "$0")" || exit 1
 update=
 [ "$1" = "-u" ] && update=1
 
+[ -d samples ] || {
+	echo "test.sh: no samples directory.  The samples aren't part of the" >&2
+	echo "release tarball; get them with the source from" >&2
+	echo "https://github.com/ejohnst/exiftags" >&2
+	exit 1
+}
+
 for t in exiftags exifcom exiftime; do
 	[ -x ./$t ] || { echo "test.sh: ./$t not built; run make" >&2; exit 1; }
 done

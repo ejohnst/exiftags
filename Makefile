@@ -50,9 +50,34 @@ exiftime: exiftime.o timevary.o $(OBJS) $(NOMKRS) $(HDRS)
 clean:
 	@rm -f $(OBJS) $(MKRS) $(NOMKRS) exiftags.o exifcom.o exiftime.o \
 	timevary.o exiftags exifcom exiftime
+	@rm -f exiftags-*.tar.gz site/*.tar.gz site/*.html site/README \
+	site/CHANGES
 
 test: all
 	sh test.sh
+
+#
+# Release tarball of the last commit, named by the first line of README.
+#
+dist:
+	@d=`sed 1q README`; v=$${d#exiftags-}; \
+	grep -q "^Version: $$v$$" exiftags.spec && \
+	grep -q "version = \"$$v\";" exiftags.c && \
+	grep -q "version = \"$$v\";" exifcom.c && \
+	grep -q "version = \"$$v\";" exiftime.c || \
+	    { echo "version $$v isn't set everywhere" >&2; exit 1; }; \
+	git diff --quiet HEAD || \
+	    echo "warning: uncommitted changes aren't in the tarball" >&2; \
+	git archive --format=tar.gz --prefix=$$d/ -o $$d.tar.gz HEAD && \
+	echo $$d.tar.gz
+
+#
+# Everything the web page serves, in site/ (see site/mksite.sh).
+#
+site: dist
+	sh site/mksite.sh
+
+.PHONY: test dist site
 
 install: all
 	mkdir -p $(bindir) $(mandir)/man1
