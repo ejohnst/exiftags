@@ -1,0 +1,39 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Acme
+
+Image-Specific Properties:
+
+Latitude: N 59.4° 22.8'
+Longitude: W 79° 58' 56.5
+Time (UTC): 12:05:05.5
+
+Other Properties:
+
+GPS Info Version: 2.2.0.0
+Latitude Reference: N
+Longitude Reference: W
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 43
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/gps-fractions.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/gps-fractions.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 126090994 207
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 126090994 207

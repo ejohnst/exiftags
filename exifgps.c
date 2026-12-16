@@ -173,6 +173,7 @@ struct exiftag gpstags[] = {
 void
 gpsprop(struct exifprop *prop, struct exiftags *t)
 {
+	int dec;
 	u_int32_t i, n, d;
 	double deg, min, sec, alt;
 	char fmt[32], buf[16];
@@ -287,7 +288,7 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 			deg = (double)n / (double)d;
 			if (d != 1)
 				snprintf(fmt, sizeof(fmt), "%%s %%.%df%%s ",
-				    (int)log10((double)d));
+				    (int)ceil(log10((double)d)));
 		}
 
 		/* Minutes. */
@@ -303,7 +304,7 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 			min = (double)n / (double)d;
 			if (d != 1) {
 				snprintf(buf, sizeof(buf), "%%.%df'",
-				    (int)log10((double)d));
+				    (int)ceil(log10((double)d)));
 				strcat(fmt, buf);
 			} else
 				strcat(fmt, "%.f'");
@@ -326,7 +327,7 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 			sec = (double)n / (double)d;
 			if (d != 1) {
 				snprintf(buf, sizeof(buf), " %%.%df",
-				    (int)log10((double)d));
+				    (int)ceil(log10((double)d)));
 				strcat(fmt, buf);
 			} else
 				strcat(fmt, " %.f");
@@ -370,12 +371,11 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 
 			if (!d) break;
 
-			if (!i)
-				snprintf(fmt, sizeof(fmt), "%%02.%df",
-				    (int)log10((double)d));
-			else
-				snprintf(fmt, sizeof(fmt), ":%%02.%df",
-				    (int)log10((double)d));
+			/* Two digits, zero padded, ahead of any decimals. */
+
+			dec = (int)ceil(log10((double)d));
+			snprintf(fmt, sizeof(fmt), "%s%%0%d.%df", i ? ":" : "",
+			    dec ? dec + 3 : 2, dec);
 
 			snprintf(buf, 8, fmt, (double)n / (double)d);
 			strcat(prop->str, buf);
