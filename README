@@ -34,15 +34,11 @@ To build RPMs from the release tarball, which includes a spec file:
 
     rpmbuild -ta exiftags-*.tar.gz
 
-Included are Visual Studio workspace and project files which should
-be sufficient for building under Windows.  To install, just copy
-exiftags.exe, exifcom.exe, and exiftime.exe to some directory in your
-path (c:\windows\system32 usually works).
-
-It should build fine on FreeBSD, Linux, Solaris and Mac OS X using gcc;
-on Windows using Visual C++ 6.0 (and probably others).  Portability
-patches are welcomed.  You might have problems with the use of
-u_int16_t and u_int32_t.  If so, see exif.h.
+It should build fine on FreeBSD, Linux, Solaris and Mac OS X using gcc.
+It hasn't been built on Windows in some time and no longer comes with
+Visual Studio project files, though the Windows portability code (and
+getopt.c) remains.  Portability patches are welcomed.  You might have
+problems with the use of u_int16_t and u_int32_t.  If so, see exif.h.
 
 Feel free to use the source within the confines of its BSD license.  Note
 that I do not wish it to be re-licensed under some other Open Source
