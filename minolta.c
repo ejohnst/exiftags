@@ -602,7 +602,7 @@ minolta_cprop(struct exifprop *prop, unsigned char *off, struct exiftags *t,
 			aprop->str = valbuf;
 			valbuf = NULL;
 			byte4exif(aprop->value, buf, LITTLE);
-			snprintf(aprop->str, 9, "%02d:%02d:%02d",
+			snprintf(aprop->str, 15, "%02d:%02d:%02d",
 			    buf[2], buf[1], buf[0]);
 			break;
 

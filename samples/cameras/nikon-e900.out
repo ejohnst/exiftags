@@ -56,10 +56,9 @@ stderr:
 samples/cameras/nikon-e900.jpg: comment not available
 exit: 1
 $ exiftime
-Image Created: 0000:00:00 00:00:00
-Image Generated: 0000:00:00 00:00:00
-Image Digitized: 0000:00:00 00:00:00
-exit: 0
+stderr:
+samples/cameras/nikon-e900.jpg: no timestamps available
+exit: 1
 $ exifcom -f -w 'A test comment' (on a copy)
 stderr:
 test.tmp/copy.jpg: comment not available
@@ -67,28 +66,6 @@ exit: 1
 copy: 1884532610 5081
 $ exiftime -f -v+1y -w (on a copy)
 stderr:
-./exiftime: cannot apply adjustment (+1y)
-Usage: ./exiftime [options] file ...
-Displays or adjusts Exif timestamps in the specified files.
-Version: 1.02
-
-Available options:
-  -f	Answer 'yes' to any confirmation prompts.
-  -i	Confirm overwrites (default).
-  -l	List files ordered by timestamp, using image created by default;
-	overrides -v, -w.  Use -t to change timestamp preference.
-  -q	Be quiet when writing timestamps.
-  -s	Set delimiter to provided string (default: ": ").
-  -t[acdg]
-	Display/adjust specified timestamp(s), if they exist:
-	  a: All available timestamps (default);
-	  c: Image created;
-	  g: Image generated; or
-	  d: Image digitized.
-  -v[+|-]val[ymwdHMS]
-	Adjust the timestamp(s) by the given amount.
-  -c[c|d|g]
-	Copy the timestamp to those specified by -t.
-  -w	Write adjusted or copied timestamp(s).
+test.tmp/copy.jpg: no timestamps available
 exit: 1
 copy: 1884532610 5081

@@ -567,8 +567,8 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 		buf[2] = '\0';
 		t->exifmaj = (short)atoi(buf);
 
-		exifstralloc(&prop->str, 8);
-		snprintf(prop->str, 7, "%d.%02d", t->exifmaj, t->exifmin);
+		exifstralloc(&prop->str, 16);
+		snprintf(prop->str, 16, "%d.%02d", t->exifmaj, t->exifmin);
 		break;
 
 	/* Process a maker note. */

@@ -72,7 +72,7 @@ static const char *fname;
 static struct vary *v;
 static struct linfo *lorder;
 
-#define EXIFTIMEFMT	"%Y:%m:%d %H:%M:%S"
+#define EXIFTIMEFMT	"%04d:%02d:%02d %02d:%02d:%02d"
 #define EXIFTIMELEN	20
 
 #define ET_CREATE	0x01
@@ -143,10 +143,16 @@ etstrptm(const char *buf, struct tm *tp)
 	memset(tp, 0, sizeof(struct tm));
 	n = sscanf(buf, "%d:%d:%d %d:%d:%d", &tp->tm_year, &tp->tm_mon,
 	    &tp->tm_mday, &tp->tm_hour, &tp->tm_min, &tp->tm_sec);
+
+	/* A camera with an unset clock may record all zeros. */
+
+	if (n != 6 || tp->tm_mon < 1 || tp->tm_mon > 12)
+		return (1);
+
 	tp->tm_year -= 1900;
 	tp->tm_mon -= 1;
 
-	return (n != 6);
+	return (0);
 }
 
 
@@ -208,7 +214,11 @@ ettime(char *b, struct exifprop *p)
 		usage();
 	}
 
-	if (strftime(b, EXIFTIMELEN, EXIFTIMEFMT, &tv) != EXIFTIMELEN - 1)
+	/* Not strftime(): whether %Y pads the year varies by platform. */
+
+	if (snprintf(b, EXIFTIMELEN, EXIFTIMEFMT, tv.tm_year + 1900,
+	    tv.tm_mon + 1, tv.tm_mday, tv.tm_hour, tv.tm_min, tv.tm_sec) !=
+	    EXIFTIMELEN - 1)
 		return (1);
 
 	return (0);
@@ -332,7 +342,6 @@ static int
 copyts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
     u_int16_t tag, const char *ttype, const char *nts)
 {
-	int rc;
 	struct exifprop *p;
 
 	p = findprop(t->props, tags, tag);
