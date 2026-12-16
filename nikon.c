@@ -291,6 +291,10 @@ nikon_prop0(struct exifprop *prop, struct exiftags *t)
 	/* Digital zoom. */
 
 	case 0x000a:
+		if (rangesanity(prop->value, 1, 8, &t->mkrmd))
+			break;
+		exifstralloc(&prop->str, 32);
+
 		a = exif4byte(t->mkrmd.btiff + prop->value, t->mkrmd.order);
 		b = exif4byte(t->mkrmd.btiff + prop->value + 4, t->mkrmd.order);
 
@@ -376,6 +380,10 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 	/* AE bracket compensation. */
 
 	case 0x0019:
+		if (rangesanity(prop->value, 1, 8, &t->mkrmd))
+			break;
+		exifstralloc(&prop->str, 32);
+
 		sn = exif4byte(t->mkrmd.btiff + prop->value, t->mkrmd.order);
 		sd = exif4byte(t->mkrmd.btiff + prop->value + 4,
 		    t->mkrmd.order);
@@ -398,9 +406,9 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 	/* Lens range. */
 
 	case 0x0084:
-		if (prop->value + prop->count * 8 >
-		    (u_int32_t)(t->mkrmd.etiff - t->mkrmd.btiff))
+		if (rangesanity(prop->value, 4, 8, &t->mkrmd))
 			break;
+		exifstralloc(&prop->str, 32);
 
 		for (i = 0; i < 8; i++)
 			v[i] = exif4byte(t->mkrmd.btiff + prop->value + (i * 4),
@@ -443,6 +451,10 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 	/* Manual focus distance. */
 
 	case 0x0085:
+		if (rangesanity(prop->value, 1, 8, &t->mkrmd))
+			break;
+		exifstralloc(&prop->str, 32);
+
 		v[0] = exif4byte(t->mkrmd.btiff + prop->value, t->mkrmd.order);
 		v[1] = exif4byte(t->mkrmd.btiff + prop->value + 4,
 		    t->mkrmd.order);
@@ -458,6 +470,10 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 	/* Digital zoom. */
 
 	case 0x0086:
+		if (rangesanity(prop->value, 1, 8, &t->mkrmd))
+			break;
+		exifstralloc(&prop->str, 32);
+
 		v[0] = exif4byte(t->mkrmd.btiff + prop->value, t->mkrmd.order);
 		v[1] = exif4byte(t->mkrmd.btiff + prop->value + 4,
 		    t->mkrmd.order);
@@ -612,6 +628,8 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 	/* Serial number. */
 
 	case 0x00a0:
+		if (!prop->str) break;
+
 		/* Remove prefix. */
 		if (!strncmp(prop->str, "NO= ", 4))
 			memmove(prop->str, prop->str + 4,

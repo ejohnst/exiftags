@@ -52,6 +52,7 @@
 
 int debug;
 const char *progname;
+unsigned int exifnprops;
 
 
 /*
@@ -131,6 +132,23 @@ offsanity(struct exifprop *prop, u_int16_t size, struct ifd *dir)
 	}
 
 	return (0);
+}
+
+
+/*
+ * Sanity check count items of the given size at an offset within the
+ * TIFF.  For use where there's no IFD, or where what's read doesn't
+ * follow the tag's own type and count (as in maker notes).  Returns 0 if
+ * OK; !0 if not OK.
+ */
+int
+rangesanity(u_int32_t offset, u_int32_t count, u_int32_t size,
+    struct tiffmeta *md)
+{
+	u_int32_t tifflen = md->etiff - md->btiff;
+
+	return (offset > tifflen ||
+	    (size && count > (tifflen - offset) / size));
 }
 
 
@@ -267,12 +285,17 @@ findprop(struct exifprop *prop, struct exiftag *tagset, u_int16_t tag)
 
 
 /*
- * Allocate memory for an Exif property.
+ * Allocate memory for an Exif property.  A scan gets EXIF_MAXPROPS of
+ * them, which bounds the work a file can demand by pointing many tags at
+ * the same data.
  */
 struct exifprop *
 newprop(void)
 {
 	struct exifprop *prop;
+
+	if (exifnprops++ >= EXIF_MAXPROPS)
+		exifdie("too many Exif properties");
 
 	prop = (struct exifprop *)malloc(sizeof(struct exifprop));
 	if (!prop)
@@ -314,16 +337,14 @@ childprop(struct exifprop *parent)
 
 
 /*
- * Allocate a buffer for a property's display string.
+ * Allocate a buffer for a property's display string, replacing any string
+ * it already has.
  */
 void
 exifstralloc(char **str, int len)
 {
 
-	if (*str) {
-		exifwarn("tried to alloc over non-null string");
-		abort();
-	}
+	free(*str);
 	if (!(*str = (char *)calloc(1, len)))
 		exifdie((const char *)strerror(errno));
 }

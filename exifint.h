@@ -139,9 +139,21 @@ extern struct descrip flash_redeye[];
 extern struct descrip filesrcs[];
 
 
+/*
+ * Most properties a scan may allocate.  A maximum-size Exif section holds
+ * fewer than 6,000 fields and 33,000 maker note values.
+ */
+
+#define EXIF_MAXPROPS		0x10000
+
+extern unsigned int exifnprops;	/* Properties allocated by this scan. */
+
+
 /* Utility functions from exifutil.c. */
 
 extern int offsanity(struct exifprop *prop, u_int16_t size, struct ifd *dir);
+extern int rangesanity(u_int32_t offset, u_int32_t count, u_int32_t size,
+    struct tiffmeta *md);
 extern u_int16_t exif2byte(unsigned char *b, enum byteorder o);
 extern int16_t exif2sbyte(unsigned char *b, enum byteorder o);
 extern u_int32_t exif4byte(unsigned char *b, enum byteorder o);

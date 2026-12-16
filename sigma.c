@@ -119,7 +119,7 @@ sigma_prop(struct exifprop *prop, struct exiftags *t)
 
 	/* Couldn't grok the value somewhere upstream, so nevermind. */
 
-	if (prop->type == TIFF_ASCII && !prop->str)
+	if (!prop->str)
 		return;
 
 	/*

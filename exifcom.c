@@ -93,13 +93,16 @@ printcom(const char *fname, struct exifprop *p, const unsigned char *btiff)
 
 		if (memcmp(ASCCOM, btiff + p->value, 8)) {
 			if (!vflag)
-				exifwarn2("comment type not supported",
-				    (const char *)(btiff + p->value));
+				fprintf(stderr, "%s: comment type not "
+				    "supported (%.8s)\n", progname,
+				    btiff + p->value);
 			rc = 3;
 		}
 
+		/* The type ID is 8 bytes and needn't be NUL terminated. */
+
 		if (vflag)
-			printf("Type%s%s\n", delim, btiff + p->value);
+			printf("Type%s%.8s\n", delim, btiff + p->value);
 	}
 
 	/* Comment tag OK, but blank. */

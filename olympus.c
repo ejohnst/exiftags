@@ -102,6 +102,8 @@ olympus_prop(struct exifprop *prop, struct exiftags *t)
 	/* Various image data. */
 
 	case 0x0200:
+		if (rangesanity(prop->value, 3, 4, &t->mkrmd))
+			break;
 		offset = t->mkrmd.btiff + prop->value;
 
 		/*
@@ -140,6 +142,10 @@ olympus_prop(struct exifprop *prop, struct exiftags *t)
 	/* Digital zoom. */
 
 	case 0x0204:
+		if (rangesanity(prop->value, 1, 8, &t->mkrmd))
+			break;
+		exifstralloc(&prop->str, 32);
+
 		a = exif4byte(t->mkrmd.btiff + prop->value, t->mkrmd.order);
 		b = exif4byte(t->mkrmd.btiff + prop->value + 4, t->mkrmd.order);
 

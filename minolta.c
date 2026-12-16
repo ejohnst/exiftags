@@ -421,7 +421,12 @@ minolta_cprop(struct exifprop *prop, unsigned char *off, struct exiftags *t,
 	valbuf = NULL;
 	model = -1;
 
-	for (i = 0; i * 4 < prop->count; i++) {
+	if (rangesanity(prop->value, prop->count, 1, &t->mkrmd)) {
+		exifwarn("Minolta maker tag appears corrupt");
+		return;
+	}
+
+	for (i = 0; i < prop->count / 4; i++) {
 
 		/*
 		 * XXX It appears that the 7Hi oddly inserts a value at
@@ -695,7 +700,7 @@ minolta_prop(struct exifprop *prop, struct exiftags *t)
 	case 0x0000:
 		if (prop->count < 4)
 			break;
-		exifstralloc(&prop->str, prop->count + 1);
+		exifstralloc(&prop->str, 5);
 		byte4exif(prop->value, (unsigned char *)prop->str,
 		    t->mkrmd.order);
 

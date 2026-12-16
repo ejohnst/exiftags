@@ -273,6 +273,14 @@ sanyo_prop(struct exifprop *prop, struct exiftags *t)
 	/* Various image data. */
 
 	case 0x0200:
+		/* Each value below is read as four bytes, two bytes apart. */
+
+		if (prop->count > 0xffff ||
+		    rangesanity(prop->value, prop->count + 1, 2, &t->mkrmd)) {
+			exifwarn("Sanyo maker tag appears corrupt");
+			break;
+		}
+
 		if (debug)
 			printf("Processing %s (0x%04X) directory, %d entries\n",
 			    prop->name, prop->tag, prop->count);
@@ -328,6 +336,10 @@ sanyo_prop(struct exifprop *prop, struct exiftags *t)
 	/* Digital zoom. */
 
 	case 0x0204:
+		if (rangesanity(prop->value, 1, 8, &t->mkrmd))
+			break;
+		exifstralloc(&prop->str, 32);
+
 		a = exif4byte(t->mkrmd.btiff + prop->value, t->mkrmd.order);
 		b = exif4byte(t->mkrmd.btiff + prop->value + 4, t->mkrmd.order);
 

@@ -225,7 +225,13 @@ writets(FILE *fp, long pos, struct exiftags *t, struct exifprop *p,
 	int ch, checkch;
 	long psave;
 
-	/* Some sanity checking. */
+	/* Some sanity checking.  The field must hold a whole timestamp. */
+
+	if (p->count < EXIFTIMELEN) {
+		fprintf(stderr, "%s: image %s time field is too small\n",
+		    fname, ttype);
+		return (1);
+	}
 
 	if (strlen(nts) != EXIFTIMELEN - 1) {
 		fprintf(stderr, "%s: invalid timestamp -- %s\n", fname, nts);
@@ -348,7 +354,7 @@ static int
 copyallts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
     u_int16_t tag, const char *ttype)
 {
-	int r, rc;
+	int r, rc = 0;
 	char nts[EXIFTIMELEN];
 	struct exifprop *p;
 

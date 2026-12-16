@@ -78,9 +78,9 @@ trans(const struct trans t[], const char *arg)
 
   /* No strncasecmp() in Win32.  No month or day over 16 bytes long... */
 
-  for (f = 0; f < sizeof(tmp) && arg[f]; f++)
-    tmp[f] = tolower(arg[f]);
-  tmp[15] = '\0';
+  for (f = 0; f < (int)sizeof(tmp) - 1 && arg[f]; f++)
+    tmp[f] = tolower((unsigned char)arg[f]);
+  tmp[f] = '\0';
 
   for (f = 0; t[f].val != -1; f++)
     if (!strncmp(t[f].str, tmp, 3) ||

@@ -434,7 +434,7 @@ tweaklvl(struct exifprop *prop, struct exiftags *t)
 	if (prop->type == TIFF_ASCII &&
 	    (prop->lvl & (ED_CAM | ED_IMG | ED_PAS))) {
 		c = prop->str;
-		while (c && *c && (isspace((int)*c) ||
+		while (c && *c && (isspace((unsigned char)*c) ||
 		    (unsigned char)*c < ' ')) c++;
 		if (!c || !*c)
 			prop->lvl = ED_VRB;
@@ -456,7 +456,7 @@ tweaklvl(struct exifprop *prop, struct exiftags *t)
 		}
 
 		c = prop->str + strlen(prop->str);
-		while (c > prop->str && isspace((int)*(c - 1))) --c;
+		while (c > prop->str && isspace((unsigned char)*(c - 1))) --c;
 		*c = '\0';
 	}
 
@@ -592,8 +592,14 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 		 * the manufacturer tag first to figure out makerifd().
 		 */
 
+		/*
+		 * Maker functions read up to 18 bytes of ID string and TIFF
+		 * header ahead of the IFD; no real note is shorter.
+		 */
+
 		if (makers[t->mkrval].ifdfun) {
-			if (!offsanity(prop, 1, dir))
+			if (!offsanity(prop, 1, dir) &&
+			    !rangesanity(prop->value, 1, 18, md))
 				dir->next =
 				    makers[t->mkrval].ifdfun(prop->value, md);
 		} else
@@ -614,13 +620,13 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 
 		if (offsanity(prop, 1, dir))
 			return;
-		len = dir->md.etiff - (btiff + prop->value);
-		if (len > sizeof(buf))
-			len = sizeof(buf);
+		len = prop->count;
+		if (len > sizeof(buf) - 1)
+			len = sizeof(buf) - 1;
 
-		strncpy(buf, (const char *)(btiff + prop->value), len);
-		buf[sizeof(buf) - 1] = '\0';
-		for (c = buf; *c; c++) *c = tolower(*c);
+		memcpy(buf, btiff + prop->value, len);
+		buf[len] = '\0';
+		for (c = buf; *c; c++) *c = tolower((unsigned char)*c);
 
 		for (i = 0; makers[i].val != EXIF_MKR_UNKNOWN; i++)
 			if (!strncmp(buf, makers[i].name,
@@ -679,10 +685,10 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 
 		if (ucomment[i].val == TIFF_ASCII) {
 			c = (char *)(btiff + prop->value + 8);
-			d = strlen(c) < prop->count - 8 ? c + strlen(c) :
-			    c + prop->count - 8;
+			if (!(d = memchr(c, '\0', prop->count - 8)))
+				d = c + prop->count - 8;
 
-			while (d > c && isspace((int)*(d - 1))) --d;
+			while (d > c && isspace((unsigned char)*(d - 1))) --d;
 
 			exifstralloc(&prop->str, d - c + 1);
 			strncpy(prop->str, c, d - c);
@@ -733,7 +739,7 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 	 */
 
 	if ((prop->type == TIFF_RTNL || prop->type == TIFF_SRTNL) &&
-	    !offsanity(prop, 8, dir)) {
+	    prop->count && !offsanity(prop, 8, dir)) {
 
 		exifstralloc(&prop->str, 32);
 
@@ -745,6 +751,11 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 		} else {
 			sn = exif4sbyte(btiff + prop->value, o);
 			sd = exif4sbyte(btiff + prop->value + 4, o);
+
+			/* abs() and division overflow at the minimum value. */
+			if (sn < -0x7fffffff) sn = -0x7fffffff;
+			if (sd < -0x7fffffff) sd = -0x7fffffff;
+
 			denom = gcd(abs(sn), abs(sd));
 			fixsfract(prop->str, sn, sd, (int32_t)denom);
 		}
@@ -818,8 +829,8 @@ exiffree(struct exiftags *t)
 struct exiftags *
 exifscan(unsigned char *b, int len, int domkr)
 {
-	int seq;
-	u_int32_t ifdoff;
+	int seq, skipped;
+	u_int32_t ifdoff, nfields;
 	struct exiftags *t;
 	struct ifd *curifd, *tmpifd;
 
@@ -834,6 +845,7 @@ exifscan(unsigned char *b, int len, int domkr)
 	memset(t, 0, sizeof(struct exiftags));
 
 	seq = 0;
+	exifnprops = 0;
 	t->md.etiff = b + len;	/* End of TIFF. */
 
 	/*
@@ -841,13 +853,19 @@ exifscan(unsigned char *b, int len, int domkr)
 	 * looking at somebody else's APP1 (e.g., Photoshop).
 	 */
 
-	if (memcmp(b, "Exif\0\0", 6)) {
+	if (len < 6 || memcmp(b, "Exif\0\0", 6)) {
 		exiffree(t);
 		return (NULL);
 	}
 	b += 6;
 
-	/* Determine endianness of the TIFF data. */
+	/* Determine endianness of the TIFF data (8 byte header). */
+
+	if (len < 6 + 8) {
+		exifwarn("invalid TIFF header");
+		exiffree(t);
+		return (NULL);
+	}
 
 	if (!memcmp(b, "MM", 2))
 		t->md.order = BIG;
@@ -881,13 +899,24 @@ exifscan(unsigned char *b, int len, int domkr)
 		return (NULL);
 	}
 
-	/* Now, let's parse the fields... */
+	/*
+	 * Now, let's parse the fields...  IFDs that don't overlap can't hold
+	 * more 12 byte fields than fit in the section, so skip any IFD that
+	 * would take us past that.
+	 */
 
+	nfields = skipped = 0;
 	while ((tmpifd = curifd)) {
-		readtags(curifd, seq++, t, domkr);
+		if (curifd->num <= (u_int32_t)len / 12 - nfields) {
+			nfields += curifd->num;
+			readtags(curifd, seq++, t, domkr);
+		} else
+			skipped = 1;
 		curifd = curifd->next;
 		free(tmpifd);		/* No need to keep it around... */
 	}
+	if (skipped)
+		exifwarn("invalid Exif format (overlapping IFDs)");
 
 	return (t);
 }
