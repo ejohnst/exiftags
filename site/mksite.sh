@@ -14,7 +14,7 @@ tarball=$dist.tar.gz
 cp $tarball README CHANGES site/ || exit 1
 
 for m in exiftags exifcom exiftime; do
-	mandoc -T html $m.1 >site/$m.1.html || exit 1
+	mandoc -T html -O style=man.css $m.1 >site/$m.1.html || exit 1
 done
 
 sum=$( (sha256sum $tarball || shasum -a 256 $tarball) 2>/dev/null |
