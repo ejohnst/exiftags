@@ -1,0 +1,91 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: CASIO
+Camera Model: QV-3000EX
+Camera Software: Ver1.002
+Maximum Lens Aperture: f/2.0
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2001:03:14 08:46:51
+Exposure Time: 125/7503 sec
+F-Number: f/4.0
+Exposure Program: Normal Program
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: Flash
+Focal Length: 10.40 mm
+Color Space Information: sRGB
+Image Width: 2048
+Image Height: 1536
+Recording Mode: Single Shutter
+Quality Setting: Fine
+Focusing Mode: Macro
+Flash Mode: On
+Flash Intensity: Normal
+White Balance: Auto
+Sharpness: Normal
+Contrast: Normal
+Saturation: Normal
+Sensitivity: Normal
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 210
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 914
+Bytes of JPEG Data: 4486
+Exif Version: 2.10
+Image Generated: 2001:03:14 08:46:51
+Image Digitized: 2001:03:14 08:46:51
+Meaning of Each Comp: Unknown
+Image Compression Mode: 3.6
+File Source: Other
+Object Distance: 179
+
+Unsupported Properties:
+
+Manufacturer Notes: 544
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 790
+Casio Unknown: 1
+Casio Unknown: 1
+Digital Zoom: 65536
+Casio Unknown: 0
+Casio Unknown: 0
+Casio Unknown: 1
+Casio Unknown: 8978524
+Casio Unknown: 16
+Casio Unknown: 16
+Unknown: R98
+Unknown: 808529968
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/casio-qv-3000ex.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2001:03:14 08:46:51
+Image Generated: 2001:03:14 08:46:51
+Image Digitized: 2001:03:14 08:46:51
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1233145342 5433
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:03:14 08:46:51 -> 2002:03:14 08:46:51
+Image Generated: 2001:03:14 08:46:51 -> 2002:03:14 08:46:51
+Image Digitized: 2001:03:14 08:46:51 -> 2002:03:14 08:46:51
+exit: 0
+copy: 2914618819 5433

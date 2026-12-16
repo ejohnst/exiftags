@@ -1,0 +1,76 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon PowerShot S330
+Camera Software: QuickTime 6.0.2
+Maximum Lens Aperture: f/2.7
+Sensing Method: One-Chip Color Area
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2002:11:18 22:46:09
+Exposure Time: 1/10 sec
+F-Number: f/4.7
+Lens Aperture: f/4.7
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 16.19 mm
+Color Space Information: sRGB
+Image Width: 1600
+Image Height: 1200
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 254
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1496
+Bytes of JPEG Data: 2347
+Chrominance Comp Positioning: Centered
+Exif Version: 2.10
+Image Generated: 2002:11:16 15:27:01
+Image Digitized: 2002:11:16 15:27:01
+Meaning of Each Comp: Unknown
+Image Compression Mode: 5
+Shutter Speed: 1/10 sec
+Focal Plane Horiz Resolution: 15533 dpi
+Focal Plane Vert Resolution: 15483 dpi
+Focal Plane Res Unit: i
+File Source: Other
+
+Unsupported Properties:
+
+Unknown: Mac OS X 10.2.2
+Manufacturer Notes: 664
+Comment: 1110
+Supported FlashPix Version: 808529968
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2002:11:18 22:46:09
+Image Generated: 2002:11:16 15:27:01
+Image Digitized: 2002:11:16 15:27:01
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 3260412987 3876
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:11:18 22:46:09 -> 2003:11:18 22:46:09
+Image Generated: 2002:11:16 15:27:01 -> 2003:11:16 15:27:01
+Image Digitized: 2002:11:16 15:27:01 -> 2003:11:16 15:27:01
+exit: 0
+copy: 2639077788 3876

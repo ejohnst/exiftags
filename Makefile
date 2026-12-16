@@ -48,6 +48,9 @@ clean:
 	@rm -f $(OBJS) $(MKRS) $(NOMKRS) exiftags.o exifcom.o exiftime.o \
 	timevary.o exiftags exifcom exiftime
 
+test: all
+	sh test.sh
+
 install: all
 	cp exiftags exifcom exiftime $(bindir)
 	chmod 0755 $(bindir)/exiftags $(bindir)/exifcom $(bindir)/exiftime

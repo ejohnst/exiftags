@@ -1,0 +1,126 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Minolta Co., Ltd.
+Camera Model: DiMAGE S404
+Camera Software: D2v001e
+Maximum Lens Aperture: f/3.6
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2002:05:16 15:43:26
+Exposure Program: Portrait Mode
+ISO Speed Rating: 64
+Shutter Speed: 1/128 sec
+Lens Aperture: f/3.6
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 19.94 mm
+Color Space Information: sRGB
+Image Width: 2272
+Image Height: 1704
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 240
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 14338
+Bytes of JPEG Data: 4381
+Chrominance Comp Positioning: Centered
+Exif Version: 2.10
+Image Generated: 2002:05:16 15:43:26
+Image Digitized: 2002:05:16 15:43:26
+Meaning of Each Comp: Unknown
+
+Unsupported Properties:
+
+Title: DCF 1.0
+Manufacturer Notes: 566
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 14190
+Minolta Maker Note Type: MLT0
+Minolta Tag1 Offset: 656
+Minolta Field Unknown: 8
+Minolta Field Unknown: 8000
+Minolta Field Unknown: 1
+Minolta Field Unknown: 1
+Minolta Field Unknown: 0
+Minolta Field Unknown: 3
+Minolta Field Unknown: 4
+Minolta Field Unknown: n/a
+Minolta Field Unknown: 1
+Minolta Field Unknown: 1
+Minolta Field Unknown: 3
+Minolta Field Unknown: 3
+Minolta Field Unknown: 369
+Minolta Field Unknown: 256
+Minolta Field Unknown: 671
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Minolta Field Unknown: 38
+Minolta Field Unknown: 994074
+Minolta Field Unknown: 131204368
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Minolta Field Unknown: 5103
+Minolta Field Unknown: n/a
+Minolta Field Unknown: n/a
+Minolta Field Unknown: 0
+Minolta Field Unknown: n/a
+Minolta Field Unknown: 6
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Minolta Field Unknown: 38
+Minolta Field Unknown: 104
+Minolta Field Unknown: 43
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Minolta Field Unknown: 2
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Minolta Field Unknown: n/a
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Minolta Unknown: 828
+Minolta Unknown: 13796
+Minolta Compressed Image Size: 1826901
+Minolta Unknown: 1846695
+Minolta Print Image Management: 14150
+Unknown: R98
+Unknown: 808529968
+stderr:
+./exiftags: Minolta maker note not fully supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/minolta-dimage-s404.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2002:05:16 15:43:26
+Image Generated: 2002:05:16 15:43:26
+Image Digitized: 2002:05:16 15:43:26
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 23039131 18890
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:05:16 15:43:26 -> 2003:05:16 15:43:26
+Image Generated: 2002:05:16 15:43:26 -> 2003:05:16 15:43:26
+Image Digitized: 2002:05:16 15:43:26 -> 2003:05:16 15:43:26
+exit: 0
+copy: 2747056208 18890

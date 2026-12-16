@@ -1,0 +1,32 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+
+Image-Specific Properties:
+
+Exposure Bias: 2147483647 EV
+
+Other Properties:
+
+
+Unsupported Properties:
+
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/srational-min.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/srational-min.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 388370006 48
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 388370006 48

@@ -1,0 +1,36 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: SANYO
+
+Image-Specific Properties:
+
+
+Other Properties:
+
+Shooting Mode: 62
+
+Unsupported Properties:
+
+Manufacturer Notes: 44
+stderr:
+./exiftags: Sanyo maker tag appears corrupt
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/sanyo-0200-count.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/sanyo-0200-count.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3814070590 84
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 3814070590 84

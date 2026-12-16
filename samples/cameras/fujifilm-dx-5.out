@@ -1,0 +1,68 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: FUJIFILM
+Camera Model: DX-5
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+White Point Chromaticity: 0.3
+Shutter Speed: 1/91 sec
+Lens Aperture: f/8.0
+Flash: Flash
+
+Other Properties:
+
+Resolution Unit: i
+Chromaticities of Primary Colors: 0.6
+Color Space Xform Matrix Coeff's: 0.3
+Chrominance Comp Positioning: Co-Sited
+Black and White Ref Point Values: 0
+Exif IFD Pointer: 350
+Image Width: 80
+Image Height: 60
+Number of Bits Per Component: 8, 8, 8
+Compression Scheme: Uncompressed
+Pixel Composition: YCbCr
+Image Data Location: 812
+Number of Components: 3
+Number of Rows Per Strip: 60
+Bytes per Compressed Strip: 9600
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Data Arrangement: Chunky Format
+Resolution Unit: i
+Color Space Xform Matrix Coeff's: 0.3
+Chrominance Comp Samp Ratio: YCbCr4:2:0
+Chrominance Comp Positioning: Co-Sited
+Black and White Ref Point Values: 0
+Exif Version: 1.10
+Image Generated:     :  :     :  :
+Meaning of Each Comp: Unknown
+Image Compression Mode: 1.4
+
+Unsupported Properties:
+
+Copyright: 
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/fujifilm-dx-5.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/cameras/fujifilm-dx-5.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 501702684 10445
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 501702684 10445

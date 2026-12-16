@@ -1,0 +1,65 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon EOS 1000D
+Maximum Lens Aperture: f/4.8
+
+Image-Specific Properties:
+
+Horizontal Resolution: 280 dpi
+Vertical Resolution: Infinite
+Image Created: 2010:04:15 22:07:47
+Exposure Time: 1/50 sec
+F-Number: f/5.0
+Exposure Program: Normal Program
+ISO Speed Rating: 800
+Lens Aperture: f/5.0
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 168.00 mm
+Rendering: Normal
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+
+Other Properties:
+
+Resolution Unit: i
+Exif IFD Pointer: 156
+Exif Version: 2.21
+Image Generated: 2010:04:10 13:06:28
+Image Digitized: 2010:04:10 13:06:28
+Shutter Speed: 1/50 sec
+DateTimeOriginal Second Fraction: 71
+DateTimeDigitized Second Fraction: 71
+Focal Plane Horiz Resolution: 4438 dpi
+Focal Plane Vert Resolution: 4445 dpi
+Focal Plane Res Unit: i
+
+Unsupported Properties:
+
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/yres-zero.jpg: comment not available
+samples/malformed/yres-zero.jpg: couldn't find Exif properties
+exit: 1
+$ exiftime
+Image Created: 2010:04:15 22:07:47
+Image Generated: 2010:04:10 13:06:28
+Image Digitized: 2010:04:10 13:06:28
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+test.tmp/copy.jpg: couldn't find Exif properties
+exit: 1
+copy: 394487465 20576
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2010:04:15 22:07:47 -> 2011:04:15 22:07:47
+Image Generated: 2010:04:10 13:06:28 -> 2011:04:10 13:06:28
+Image Digitized: 2010:04:10 13:06:28 -> 2011:04:10 13:06:28
+exit: 0
+copy: 1150931383 20576

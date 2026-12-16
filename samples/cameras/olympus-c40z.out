@@ -1,0 +1,94 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: OLYMPUS OPTICAL CO.,LTD
+Camera Model: C40Z,D40Z
+Camera Software: v553p-73
+Maximum Lens Aperture: f/2.8
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2002:12:08 13:56:12
+Exposure Time: 1/30 sec
+F-Number: f/2.8
+Exposure Program: Creative
+ISO Speed Rating: 292
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: Flash
+Focal Length: 7.50 mm
+Color Space Information: sRGB
+Image Width: 2272
+Image Height: 1704
+Compression Setting: SQ
+Macro Mode: Normal
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 284
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 4084
+Bytes of JPEG Data: 4898
+Exif Version: 2.10
+Image Generated: 2002:12:08 13:56:12
+Image Digitized: 2002:12:08 13:56:12
+Meaning of Each Comp: Unknown
+Image Compression Mode: 2
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+
+Unsupported Properties:
+
+Title: OLYMPUS DIGITAL CAMERA
+Manufacturer Notes: 916
+Comment: 666
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 886
+Shooting Mode: 1122
+Panoramic Direction: 0
+Sequence Number: 0
+Picture Mode: 0
+Olympus Unknown: 0
+Digital Zoom: None
+Olympus Unknown: 8.8
+Olympus Unknown: 0, 0, 0, 0, 0, 0
+Firmware Version: SX553
+Picture Info: [pictureInfo] Resolution=1 [Camera Info] Type=SX553
+Camera ID: 1230
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 1262
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+Supported Length: 117
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2002:12:08 13:56:12
+Image Generated: 2002:12:08 13:56:12
+Image Digitized: 2002:12:08 13:56:12
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 322392957 14430
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:12:08 13:56:12 -> 2003:12:08 13:56:12
+Image Generated: 2002:12:08 13:56:12 -> 2003:12:08 13:56:12
+Image Digitized: 2002:12:08 13:56:12 -> 2003:12:08 13:56:12
+exit: 0
+copy: 16331962 14430

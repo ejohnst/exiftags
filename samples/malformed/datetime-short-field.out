@@ -1,0 +1,38 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+
+Image-Specific Properties:
+
+Image Created: 2010:1:1 1:1:1
+
+Other Properties:
+
+
+Unsupported Properties:
+
+stderr:
+./exiftags: field count mismatch (DateTime)
+exit: 0
+$ exifcom -v
+stderr:
+./exifcom: field count mismatch (DateTime)
+samples/malformed/datetime-short-field.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2010:01:01 01:01:01
+stderr:
+./exiftime: field count mismatch (DateTime)
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: field count mismatch (DateTime)
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1104511112 75
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+./exiftime: field count mismatch (DateTime)
+test.tmp/copy.jpg: image created time field is too small
+exit: 1
+copy: 1104511112 75

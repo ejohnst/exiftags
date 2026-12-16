@@ -1,0 +1,36 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON
+Serial Number: 7
+
+Image-Specific Properties:
+
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 44
+stderr:
+./exiftags: field type mismatch (NikonSerial)
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/nikon-00a0-long.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/nikon-00a0-long.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 159734131 80
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 159734131 80

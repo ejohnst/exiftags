@@ -1,0 +1,76 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: SANYO Electric Co.,Ltd.
+Camera Model: SR6
+Camera Software: V06P-74
+Maximum Lens Aperture: f/2.8
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 1998:01:01 00:00:00
+Exposure Time: 1/171 sec
+F-Number: f/8.0
+Exposure Bias: 0 EV
+Metering Mode: Center Weighted Average
+Light Source: Unknown
+Flash: Flash
+Focal Length: 6.00 mm
+Color Space Information: Uncalibrated
+Image Width: 640
+Image Height: 480
+Panoramic Direction: Unknown
+Picture Mode: Normal
+Quality Setting: Normal, Medium Low Resolution
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 294
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 877
+Bytes of JPEG Data: 3602
+Exif Version: 2.00
+Image Generated: 1998:01:01 00:00:00
+Image Digitized: 1998:01:01 00:00:00
+Meaning of Each Comp: Unknown
+Image Compression Mode: 1.7
+File Source: Digital Still Camera
+Shooting Mode: 785
+Sequence Number: 1
+
+Unsupported Properties:
+
+Title: SANYO DIGITAL CAMERA
+Manufacturer Notes: 735
+Supported FlashPix Version: 808464688
+Related Audio File: 
+Data Dump: 797
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/sanyo-vpcg250.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 1998:01:01 00:00:00
+Image Generated: 1998:01:01 00:00:00
+Image Digitized: 1998:01:01 00:00:00
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2196312960 4512
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 1998:01:01 00:00:00 -> 1999:01:01 00:00:00
+Image Generated: 1998:01:01 00:00:00 -> 1999:01:01 00:00:00
+Image Digitized: 1998:01:01 00:00:00 -> 1999:01:01 00:00:00
+exit: 0
+copy: 2348869376 4512

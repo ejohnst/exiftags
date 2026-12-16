@@ -1,0 +1,86 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON
+Camera Model: E950
+Camera Software: v981-79
+Maximum Lens Aperture: f/2.5
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Image Created: 2001:04:06 11:51:40
+Exposure Time: 1/77 sec
+F-Number: f/5.5
+Exposure Program: Normal Program
+ISO Speed Rating: 80
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 12.80 mm
+Color Space Information: sRGB
+Image Width: 1600
+Image Height: 1200
+Image Quality: UXGA Fine
+Color Mode: Color
+Image Adjustment: Contrast(+)
+CCD Sensitivity: ISO 80
+White Balance: Auto
+Lens Adapter: None
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 284
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 2036
+Bytes of JPEG Data: 4662
+Exif Version: 2.10
+Image Generated: 2001:04:06 11:51:40
+Image Digitized: 2001:04:06 11:51:40
+Meaning of Each Comp: Unknown
+Image Compression Mode: 4
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+Digital Zoom: None
+
+Unsupported Properties:
+
+Title: 
+Manufacturer Notes: 916
+Comment: 666
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 886
+Nikon Unknown: 08.00
+Focus: 0
+Nikon Unknown: 
+Nikon Unknown: 1104
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+Supported Length: 117
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2001:04:06 11:51:40
+Image Generated: 2001:04:06 11:51:40
+Image Digitized: 2001:04:06 11:51:40
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 1013155957 7262
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:04:06 11:51:40 -> 2002:04:06 11:51:40
+Image Generated: 2001:04:06 11:51:40 -> 2002:04:06 11:51:40
+Image Digitized: 2001:04:06 11:51:40 -> 2002:04:06 11:51:40
+exit: 0
+copy: 1798688582 7262

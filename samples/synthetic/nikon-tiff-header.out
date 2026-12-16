@@ -1,0 +1,35 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON
+
+Image-Specific Properties:
+
+Lens Range: 50.0 mm; f/1.8
+
+Other Properties:
+
+Digital Zoom: None
+
+Unsupported Properties:
+
+Manufacturer Notes: 44
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/nikon-tiff-header.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/nikon-tiff-header.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1744617148 146
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 1744617148 146

@@ -1,0 +1,40 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: OLYMPUS OPTICAL
+
+Image-Specific Properties:
+
+Compression Setting: HQ
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 54
+Shooting Mode: 116
+Panoramic Direction: 2
+Sequence Number: 7
+Picture Mode: 1
+Digital Zoom: x2.0
+Olympus Unknown: 123-0045
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/olympus.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/olympus.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2426272868 150
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 2426272868 150

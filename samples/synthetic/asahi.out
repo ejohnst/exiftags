@@ -1,0 +1,38 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Asahi Optical Co.,Ltd
+
+Image-Specific Properties:
+
+White Balance: Daylight
+Saturation: Normal
+Contrast: Normal
+Sharpness: Normal
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 60
+Asahi Unknown: 0
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/asahi.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/asahi.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1091654999 146
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 1091654999 146

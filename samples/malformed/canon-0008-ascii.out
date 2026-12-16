@@ -1,0 +1,34 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+
+Image-Specific Properties:
+
+Image Number: 000-0062
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 44
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/canon-0008-ascii.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/canon-0008-ascii.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3818749203 86
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 3818749203 86

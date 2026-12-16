@@ -1,0 +1,37 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: SIGMA
+Serial Number: 1234567
+
+Image-Specific Properties:
+
+Exposure: +0.3
+Saturation: 1.0
+Quality: 12
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 44
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/sigma.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/sigma.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 662442669 157
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 662442669 157

@@ -1,0 +1,117 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: CASIO COMPUTER CO.,LTD.
+Camera Model: EX-S1
+Camera Software: 1.00
+Maximum Lens Aperture: f/2.4
+Focal Length (35mm Equiv): 37 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2002:07:13 00:07:18
+Exposure Time: 1/30 sec
+F-Number: f/2.5
+Exposure Program: Normal Program
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: Flash, Auto
+Focal Length: 5.60 mm
+Color Space Information: sRGB
+Image Width: 640
+Image Height: 480
+Rendering: Normal
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Gain Control: Low Gain Up
+Contrast: Normal
+Saturation: Normal
+Sharpness: Normal
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 276
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 31866
+Bytes of JPEG Data: 6880
+Exif Version: 2.20
+Image Generated: 2002:07:13 00:07:18
+Image Digitized: 2002:07:13 00:07:18
+Meaning of Each Comp: Unknown
+Image Compression Mode: 0.5
+File Source: Other
+Digital Zoom Ratio: Unused
+
+Unsupported Properties:
+
+Unknown: 236
+Manufacturer Notes: 750
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 31742
+Casio Unknown: 20971760
+Casio Unknown: 30518
+Casio Unknown: 1224
+Casio Unknown: 1224
+Casio ASCII Val 1: 0205
+Casio ASCII Val 2: 
+Casio Unknown: 1184
+Casio Unknown: 8650828
+Casio Unknown: 12
+Casio Unknown: 2
+Casio Unknown: 65535, 65535, 65535, 65535
+Casio Unknown: 536870912
+Casio Unknown: 0
+Casio Unknown: 196608
+Casio Unknown: 6553600
+Casio Unknown: 1
+Casio Unknown: 1000
+Casio Unknown: 2
+Casio Unknown: 1
+Casio Unknown: 2
+Casio Unknown: 1
+Casio Unknown: 0
+Casio ASCII Val 3: 
+Casio Unknown: 0
+Casio Unknown: 0
+Casio Unknown: 0
+Casio Unknown: 0
+Casio Unknown: 0
+Casio Unknown: 0
+Casio Unknown: 0
+Casio Unknown: 0
+Casio Unknown: 0
+Unknown: R98
+Unknown: 808529968
+stderr:
+./exiftags: Casio maker note version not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/casio-ex-s1.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2002:07:13 00:07:18
+Image Generated: 2002:07:13 00:07:18
+Image Digitized: 2002:07:13 00:07:18
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1339855470 38779
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:07:13 00:07:18 -> 2003:07:13 00:07:18
+Image Generated: 2002:07:13 00:07:18 -> 2003:07:13 00:07:18
+Image Digitized: 2002:07:13 00:07:18 -> 2003:07:13 00:07:18
+exit: 0
+copy: 553590381 38779

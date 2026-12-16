@@ -1,0 +1,60 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Eastman Kodak Company
+Camera Model: Kodak CLAS Digital Film Scanner / HR200
+Camera Software: Kodak Digital Central Lab System
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 256 dpi
+Vertical Resolution: 256 dpi
+Image Created: 2001:01:11 03:28:39
+Color Space Information: sRGB
+Image Width: 1536
+Image Height: 1024
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 265
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 936
+Bytes of JPEG Data: 10933
+Chrominance Comp Positioning: Centered
+Exif Version: 2.00
+Image Digitized: 2001:01:11 03:28:39
+Meaning of Each Comp: Unknown
+Spatial Frequency Response: 423
+Focal Plane Horiz Resolution: 1131 dpi
+Focal Plane Vert Resolution: 1131 dpi
+Focal Plane Res Unit: i
+
+Unsupported Properties:
+
+Supported FlashPix Version: 825241904
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/kodak-hr200-film-scanner.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2001:01:11 03:28:39
+Image Digitized: 2001:01:11 03:28:39
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 497329118 11902
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:01:11 03:28:39 -> 2002:01:11 03:28:39
+Image Digitized: 2001:01:11 03:28:39 -> 2002:01:11 03:28:39
+exit: 0
+copy: 627995888 11902

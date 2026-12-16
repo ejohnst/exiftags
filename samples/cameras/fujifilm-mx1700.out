@@ -1,0 +1,81 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: FUJIFILM
+Camera Model: MX-1700ZOOM
+Camera Software: Digital Camera MX-1700ZOOM Ver1.00
+Maximum Lens Aperture: f/3.1
+Sensing Method: One-Chip Color Area
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2000:09:02 14:30:10
+F-Number: f/7.0
+Exposure Program: Normal Program
+ISO Speed Rating: 125
+Shutter Speed: 1/169 sec
+Lens Aperture: f/7.0
+Brightness: 7.6 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 9.90 mm
+Color Space Information: sRGB
+Image Width: 640
+Image Height: 480
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 258
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 856
+Bytes of JPEG Data: 4354
+Chrominance Comp Positioning: Co-Sited
+Exif Version: 2.10
+Image Generated: 2000:09:02 14:30:10
+Image Digitized: 2000:09:02 14:30:10
+Meaning of Each Comp: Unknown
+Image Compression Mode: 2
+Focal Plane Horiz Resolution: 1087 dpcm
+Focal Plane Vert Resolution: 1087 dpcm
+Focal Plane Res Unit: cm
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+
+Unsupported Properties:
+
+Copyright: 
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 708
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/fujifilm-mx1700.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2000:09:02 14:30:10
+Image Generated: 2000:09:02 14:30:10
+Image Digitized: 2000:09:02 14:30:10
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1795968262 5243
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2000:09:02 14:30:10 -> 2001:09:02 14:30:10
+Image Generated: 2000:09:02 14:30:10 -> 2001:09:02 14:30:10
+Image Digitized: 2000:09:02 14:30:10 -> 2001:09:02 14:30:10
+exit: 0
+copy: 582224887 5243

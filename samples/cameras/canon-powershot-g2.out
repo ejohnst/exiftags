@@ -1,0 +1,156 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon PowerShot G2
+Maximum Lens Aperture: f/2.0
+Sensing Method: One-Chip Color Area
+Lens Size: 7.00 - 21.00 mm
+Firmware Version: Firmware Version 1.10
+Owner Name: Alistair Dickie
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2003:01:09 19:07:57
+Exposure Time: 1/640 sec
+F-Number: f/4.0
+Lens Aperture: f/4.0
+Exposure Bias: 0 EV
+Flash: No Flash, Compulsory
+Focal Length: 21.00 mm
+Color Space Information: sRGB
+Image Width: 480
+Image Height: 640
+Rendering: Normal
+Exposure Mode: Auto
+Scene Capture Type: Standard
+Exposure Mode: Program
+Focus Type: Auto
+Metering Mode: Center-Weighted
+ISO Speed Rating: 50
+Sharpness: Normal
+Saturation: Normal
+Contrast: Normal
+Shooting Mode: Manual
+Image Size: Large
+Focus Mode: Single
+Drive Mode: Single
+Flash Mode: Off
+Compression Setting: Unknown
+Macro Mode: Normal
+Subject Distance: 74.160 m
+White Balance: Auto
+Exposure Compensation: 3
+Sensor ISO Speed: 128
+Image Number: 101-0129
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 196
+Exif Version: 2.20
+Image Generated: 2003:01:09 19:07:57
+Image Digitized: 2003:01:09 19:07:57
+Meaning of Each Comp: Unknown
+Image Compression Mode: 5
+Shutter Speed: 1/636 sec
+Metering Mode: Center Weighted Average
+Focal Plane Horiz Resolution: 8114 dpi
+Focal Plane Vert Resolution: 8114 dpi
+Focal Plane Res Unit: i
+File Source: Digital Still Camera
+White Balance: Auto
+Digital Zoom Ratio: 1
+Base Zoom Resolution: 2272
+Zoomed Resolution: 2272
+Digital Zoom: None
+Self-Timer Length: 0 sec
+Canon Tag1 Length: 80
+Flash Bias: 0.00 EV
+Sequence Number: 0
+Canon Tag4 Length: 54
+Image Type: CRW:High definition CCD image
+
+Unsupported Properties:
+
+Manufacturer Notes: 942
+Comment: 614
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 1416
+Canon Tag1 Offset: 1092
+Canon Tag1 Unknown: num 39, val 0x0001
+Canon Tag1 Unknown: num 38, val 0x0000
+Canon Tag1 Unknown: num 35, val 0x0000
+Canon Tag1 Unknown: num 34, val 0xFFFF
+Canon Tag1 Unknown: num 33, val 0x0000
+Canon Tag1 Unknown: num 32, val 0x0000
+Canon Tag1 Unknown: num 31, val 0x0000
+Canon Tag1 Unknown: num 30, val 0x0000
+Flash Details: num 29, val 0x0000
+Flash Activity: num 28, val 0x0000
+Canon Tag1 Unknown: num 27, val 0x00C0
+Canon Tag1 Unknown: num 26, val 0x0056
+Focal Units/mm: num 25, val 0x0020
+Min Focal Length: num 24, val 0x00E0
+Max Focal Length: num 23, val 0x02A0
+Canon Tag1 Unknown: num 22, val 0xFFFF
+Canon Tag1 Unknown: num 21, val 0xFFFF
+Autofocus Point: num 19, val 0x3003
+Canon Tag1 Unknown: num 09, val 0x0002
+Canon Tag1 Unknown: num 08, val 0x0000
+Canon Tag1 Unknown: num 06, val 0x0000
+Canon Unknown: 2, 672, 286, 215
+Canon Unknown: 0, 0, 0, 0
+Canon Tag4 Offset: 1188
+Canon Tag4 Unknown: num 26, val 0x00FA
+Canon Tag4 Unknown: num 25, val 0x0000
+Canon Tag4 Unknown: num 24, val 0x0000
+Canon Tag4 Unknown: num 23, val 0x0000
+Canon Tag4 Unknown: num 22, val 0x0128
+Canon Tag4 Unknown: num 21, val 0x0080
+Canon Tag4 Unknown: num 20, val 0x0000
+Canon Tag4 Unknown: num 18, val 0x0001
+Canon Tag4 Unknown: num 17, val 0x0000
+Canon Tag4 Unknown: num 16, val 0x0000
+Autofocus Point: num 14, val 0x3002
+Canon Tag4 Unknown: num 13, val 0x0000
+Canon Tag4 Unknown: num 12, val 0x0000
+Canon Tag4 Unknown: num 11, val 0x0000
+Canon Tag4 Unknown: num 10, val 0x0028
+Canon Tag4 Unknown: num 08, val 0x0000
+Canon Tag4 Unknown: num 05, val 0x012A
+Canon Tag4 Unknown: num 04, val 0x0080
+Canon Tag4 Unknown: num 03, val 0x012B
+Canon Tag4 Unknown: num 01, val 0x0000
+Canon Unknown: 0, 0, 0, 0, 0, 0
+Canon Unknown: 0, 0, 0, 0
+Canon Unknown: 17825792
+Canon Unknown: 1350
+Unknown: THM
+Unknown: 808464688
+Unknown: 2272
+Unknown: 1704
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2003:01:09 19:07:57
+Image Generated: 2003:01:09 19:07:57
+Image Digitized: 2003:01:09 19:07:57
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 179601567 2069
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2003:01:09 19:07:57 -> 2004:01:09 19:07:57
+Image Generated: 2003:01:09 19:07:57 -> 2004:01:09 19:07:57
+Image Digitized: 2003:01:09 19:07:57 -> 2004:01:09 19:07:57
+exit: 0
+copy: 2552770494 2069

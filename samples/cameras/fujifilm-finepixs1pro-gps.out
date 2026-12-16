@@ -1,0 +1,87 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: FUJIFILM
+Camera Model: FinePixS1Pro
+Camera Software: Adobe Photoshop 7.0
+Photographer: Ian Britton
+Sensing Method: One-Chip Color Area
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Image Created: 2002:07:19 13:28:10
+F-Number: f/0.6
+Exposure Program: Shutter Priority
+ISO Speed Rating: 0
+Shutter Speed: 1/724 sec
+Lens Aperture: f/16.0
+Brightness: 0.3 EV
+Exposure Bias: -0.7 EV
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 0.00 mm
+Color Space Information: sRGB
+Image Width: 2400
+Image Height: 1600
+Latitude: N 54° 59.38'
+Longitude: W 1° 54.85'
+Time (UTC): 14:58:24
+Geodetic Survey Data: WGS84
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Black and White Ref Point Values: 0
+Exif IFD Pointer: 376
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1038
+Bytes of JPEG Data: 3662
+Exif Version: 2.00
+Image Generated: 2002:07:13 15:58:28
+Image Digitized: 2002:07:13 15:58:28
+Meaning of Each Comp: Unknown
+Focal Plane Horiz Resolution: 12 dpi
+Focal Plane Vert Resolution: 12 dpi
+Focal Plane Res Unit: i
+File Source: Other
+Scene Type: Unknown
+GPS Info Version: 2.0.0.0
+Latitude Reference: N
+Longitude Reference: W
+
+Unsupported Properties:
+
+Title: Communications
+Copyright: ian Britton - FreeFoto.com
+GPS Info IFD Pointer: 776
+Supported FlashPix Version: 808464688
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/fujifilm-finepixs1pro-gps.jpg: comment not available
+samples/cameras/fujifilm-finepixs1pro-gps.jpg: couldn't find Exif properties
+exit: 1
+$ exiftime
+Image Created: 2002:07:19 13:28:10
+Image Generated: 2002:07:13 15:58:28
+Image Digitized: 2002:07:13 15:58:28
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+test.tmp/copy.jpg: couldn't find Exif properties
+exit: 1
+copy: 3468785436 21385
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:07:19 13:28:10 -> 2003:07:19 13:28:10
+Image Generated: 2002:07:13 15:58:28 -> 2003:07:13 15:58:28
+Image Digitized: 2002:07:13 15:58:28 -> 2003:07:13 15:58:28
+exit: 0
+copy: 3758475252 21385

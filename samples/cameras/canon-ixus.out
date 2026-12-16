@@ -1,0 +1,122 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon DIGITAL IXUS
+Maximum Lens Aperture: f/2.8
+Sensing Method: One-Chip Color Area
+Firmware Version: Firmware Version 1.0
+Owner Name: Tom Rowan and Sarah Clifton
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2001:06:09 15:17:32
+Exposure Time: 1/350 sec
+F-Number: f/4.0
+Lens Aperture: f/4.0
+Exposure Bias: 0 EV
+Subject Distance: 3.75 m
+Flash: No Flash
+Focal Length: 10.81 mm
+Color Space Information: sRGB
+Image Width: 640
+Image Height: 480
+Focus Type: Auto
+Metering Mode: Default
+Sharpness: Normal
+Saturation: Normal
+Contrast: Normal
+Shooting Mode: Manual
+Image Size: Small
+Focus Mode: AI Servo
+Drive Mode: Single
+Flash Mode: Auto
+Compression Setting: Fine
+Macro Mode: Normal
+Sequence Number: 1
+White Balance: Auto
+Exposure Compensation: 3
+Sensor ISO Speed: 140
+Image Number: 101-0163
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 184
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1524
+Bytes of JPEG Data: 5342
+Exif Version: 2.10
+Image Generated: 2001:06:09 15:17:32
+Image Digitized: 2001:06:09 15:17:32
+Meaning of Each Comp: Unknown
+Image Compression Mode: 3
+Shutter Speed: 1/350 sec
+Metering Mode: Center Weighted Average
+Focal Plane Horiz Resolution: 3106 dpi
+Focal Plane Vert Resolution: 3096 dpi
+Focal Plane Res Unit: i
+File Source: Digital Still Camera
+ISO Speed Rating: Unknown
+Digital Zoom: None
+Self-Timer Length: 0 sec
+Canon Tag1 Length: 38
+Canon Tag4 Length: 30
+Image Type: IMG:JPEG file
+
+Unsupported Properties:
+
+Manufacturer Notes: 762
+Comment: 554
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 1088
+Canon Tag1 Offset: 888
+Canon Tag1 Unknown: num 09, val 0x0001
+Canon Tag1 Unknown: num 08, val 0x0000
+Canon Tag1 Unknown: num 06, val 0x0000
+Canon Unknown: 2, 346, 211, 158
+Canon Unknown: 0, 0, 0, 0
+Canon Tag4 Offset: 942
+Autofocus Point: num 14, val 0x3002
+Canon Tag4 Unknown: num 13, val 0x0000
+Canon Tag4 Unknown: num 12, val 0x0000
+Canon Tag4 Unknown: num 11, val 0x0000
+Canon Tag4 Unknown: num 10, val 0x0004
+Canon Tag4 Unknown: num 08, val 0x0000
+Canon Tag4 Unknown: num 05, val 0x010E
+Canon Tag4 Unknown: num 04, val 0x0080
+Canon Tag4 Unknown: num 03, val 0x0102
+Canon Tag4 Unknown: num 01, val 0x0000
+Canon Unknown: 0, 0, 0, 0, 0, 0
+Canon Unknown: 100925440
+Unknown: R98
+Unknown: 808464688
+Unknown: 640
+Unknown: 480
+exit: 0
+$ exifcom -v
+Supported Length: 128
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2001:06:09 15:17:32
+Image Generated: 2001:06:09 15:17:32
+Image Digitized: 2001:06:09 15:17:32
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 1177653503 7191
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:06:09 15:17:32 -> 2002:06:09 15:17:32
+Image Generated: 2001:06:09 15:17:32 -> 2002:06:09 15:17:32
+Image Digitized: 2001:06:09 15:17:32 -> 2002:06:09 15:17:32
+exit: 0
+copy: 3819839139 7191

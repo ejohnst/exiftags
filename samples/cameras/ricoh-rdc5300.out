@@ -1,0 +1,70 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: RICOH
+Camera Model: RDC-5300
+Maximum Lens Aperture: f/3.9
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Shutter Speed: 1/91 sec
+Lens Aperture: f/4.0
+Brightness: -2 EV
+Exposure Bias: 0 EV
+Light Source: Unknown
+Flash: Flash
+Focal Length: 13.30 mm
+Color Space Information: sRGB
+Image Width: 1792
+Image Height: 1200
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 192
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1061
+Bytes of JPEG Data: 5046
+Exif Version: 2.10
+Image Generated: 2000:05:31 21:50:40
+Image Digitized: 2000:05:31 21:50:40
+Meaning of Each Comp: Unknown
+Image Compression Mode: 3
+
+Unsupported Properties:
+
+Copyright: (C) by RDC-5300 User
+Manufacturer Notes: 546
+Comment: 658
+Supported FlashPix Version: 808529968
+Related Audio File: 
+Interoperability IFD Pointer: 936
+Unknown: R98
+Unknown: 808529968
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Generated: 2000:05:31 21:50:40
+Image Digitized: 2000:05:31 21:50:40
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 1703337542 6140
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 2000:05:31 21:50:40 -> 2001:05:31 21:50:40
+Image Digitized: 2000:05:31 21:50:40 -> 2001:05:31 21:50:40
+exit: 0
+copy: 2209895000 6140

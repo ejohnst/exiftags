@@ -1,0 +1,95 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON
+Camera Model: E5700
+Camera Software: E5700v1.0
+Maximum Lens Aperture: f/3.4
+Color Filter Array Pattern: 654
+
+Image-Specific Properties:
+
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Image Created: 2002:08:27 15:38:49
+Exposure Time: 16129/4000000 sec
+F-Number: f/5.6
+Exposure Program: Normal Program
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 8.90 mm
+Color Space Information: sRGB
+Image Width: 1920
+Image Height: 2560
+ISO Speed Used: 100
+Color Mode: COLOR
+Image Quality: RAW
+White Balance: AUTO
+Image Sharpening: NORMAL
+Focus Mode: AF-S
+ISO Selection: MANUAL
+Image Adjustment: AUTO
+Lens Adapter: OFF
+Auto Focus: Top
+Saturation: Normal
+Noise Reduction: OFF
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Black and White Ref Point Values: 0
+Exif IFD Pointer: 340
+Image Generated: 2002:08:22 15:38:49
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 2844
+Bytes of JPEG Data: 6415
+Exif Version: 2.10
+Image Generated: 2002:08:22 15:38:49
+Image Digitized: 2002:08:22 15:38:49
+Meaning of Each Comp: Unknown
+File Source: Digital Still Camera
+Nikon Note Version: 2.0
+Focus Distance: n/a
+Digital Zoom: None
+Scene Mode: 
+
+Unsupported Properties:
+
+Unknown: 1
+Title: 
+Copyright: 
+GPS Info IFD Pointer: 662
+Manufacturer Notes: 668
+Supported FlashPix Version: 808464688
+Nikon Unknown: 8.8
+Nikon Unknown: 1.2
+Nikon Unknown: 370
+Nikon Unknown: 1972
+Nikon Unknown: 624
+Nikon Unknown: 2066
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/nikon-e5700.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2002:08:27 15:38:49
+Image Generated: 2002:08:22 15:38:49
+Image Digitized: 2002:08:22 15:38:49
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1487105362 41338
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:08:27 15:38:49 -> 2003:08:27 15:38:49
+Image Generated: 2002:08:22 15:38:49 -> 2003:08:22 15:38:49
+Image Digitized: 2002:08:22 15:38:49 -> 2003:08:22 15:38:49
+exit: 0
+copy: 2966207251 41338

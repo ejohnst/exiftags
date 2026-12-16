@@ -1,0 +1,82 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: SANYO Electric Co.,Ltd.
+Camera Model: SX113
+Camera Software: V113p-73
+Maximum Lens Aperture: f/2.8
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2000:11:18 21:14:19
+Exposure Time: 10/483 sec
+F-Number: f/2.4
+ISO Speed Rating: 400
+Exposure Bias: 0 EV
+Metering Mode: Center Weighted Average
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 6.00 mm
+Color Space Information: sRGB
+Image Width: 640
+Image Height: 480
+Panoramic Direction: Unknown
+Picture Mode: Normal
+Quality Setting: Fine, Medium Low Resolution
+Macro Mode: Normal
+Digital Zoom: None
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 284
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1070
+Bytes of JPEG Data: 13234
+Exif Version: 2.10
+Image Generated: 2000:11:18 21:14:19
+Image Digitized: 2000:11:18 21:14:19
+Meaning of Each Comp: Unknown
+Image Compression Mode: 1.7
+File Source: Digital Still Camera
+Shooting Mode: 978
+Sequence Number: 1
+
+Unsupported Properties:
+
+Title: SANYO DIGITAL CAMERA
+Manufacturer Notes: 892
+Comment: 642
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 862
+Sanyo Unknown: 0
+Data Dump: 998
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+Supported Length: 117
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2000:11:18 21:14:19
+Image Generated: 2000:11:18 21:14:19
+Image Digitized: 2000:11:18 21:14:19
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 760150153 14337
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2000:11:18 21:14:19 -> 2001:11:18 21:14:19
+Image Generated: 2000:11:18 21:14:19 -> 2001:11:18 21:14:19
+Image Digitized: 2000:11:18 21:14:19 -> 2001:11:18 21:14:19
+exit: 0
+copy: 3357160721 14337

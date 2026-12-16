@@ -1,0 +1,175 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon EOS D60
+Lens Size: 16.00 - 35.00 mm
+Firmware Version: Firmware Version 00.00
+Owner Name: Sample Owner
+Serial Number: 0120100517
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2002:04:20 15:20:10
+ISO Speed Rating: 100
+Shutter Speed: 1/91 sec
+Lens Aperture: f/6.7
+Exposure Bias: 0 EV
+Focal Length: 16.00 mm
+Color Space Information: sRGB
+Image Width: 3072
+Image Height: 2048
+Exposure Mode: Program
+Focus Type: Auto
+Metering Mode: Evaluative
+Sharpness: Normal
+Saturation: Normal
+Contrast: Normal
+Digital Zoom: Unknown
+Shooting Mode: Manual
+Image Size: Large
+Focus Mode: One-Shot
+Drive Mode: Continuous
+Flash Mode: Off
+Compression Setting: Normal
+Macro Mode: Normal
+White Balance: Auto
+Exposure Compensation: 3
+Sensor ISO Speed: 160
+Image Number: 104-0474
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 196
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1350
+Bytes of JPEG Data: 7434
+Exif Version: 2.20
+Image Generated: 2002:04:20 15:20:10
+Image Digitized: 2002:04:20 15:20:10
+Meaning of Each Comp: Unknown
+Focal Plane Horiz Resolution: 3441 dpi
+Focal Plane Vert Resolution: 3437 dpi
+Focal Plane Res Unit: i
+Base Zoom Resolution: 3072
+Zoomed Resolution: 3072
+ISO Speed Rating: Unknown
+Self-Timer Length: 0 sec
+Canon Tag1 Length: 92
+Subject Distance: Unknown
+Flash Bias: 0.00 EV
+Sequence Number: 0
+Canon Tag4 Length: 66
+Image Type: CRW:EOS D60 CMOS RAW IMAGE
+Custom Function: Shutter release w/o CF card - Yes
+Custom Function: Superimposed display - On
+Custom Function: Sensor cleaning - Disabled
+Custom Function: Shooting Set button function - Not Assigned
+Custom Function: Menu button return position - Top
+Custom Function: Fill flash auto reduction - Enabled
+Custom Function: Lens AF stop button - AF Stop
+Custom Function: Shutter curtain sync - 1st-Curtain Sync
+Custom Function: AEB sequence/auto cancellation - 0,-,+/Enabled
+Custom Function: Av mode shutter speed - Auto
+Custom Function: AF-assist light - Auto
+Custom Function: Tv/Av and exposure level - 1/2 Stop
+Custom Function: Mirror lockup - Disabled
+Custom Function: Shutter/AE lock buttons - AF/AE Lock
+
+Unsupported Properties:
+
+Manufacturer Notes: 502
+Comment: 922
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 1186
+Canon Tag1 Offset: 628
+Canon Tag1 Unknown: num 45, val 0xFFFF
+Canon Tag1 Unknown: num 44, val 0xFFFF
+Canon Tag1 Unknown: num 43, val 0x7FFF
+Canon Tag1 Unknown: num 42, val 0x0000
+Canon Tag1 Unknown: num 41, val 0x0000
+Canon Tag1 Unknown: num 40, val 0xFFFF
+Canon Tag1 Unknown: num 39, val 0xFFFF
+Canon Tag1 Unknown: num 38, val 0x0000
+Canon Tag1 Unknown: num 35, val 0x0000
+Canon Tag1 Unknown: num 34, val 0xFFFF
+Canon Tag1 Unknown: num 33, val 0xFFFF
+Canon Tag1 Unknown: num 32, val 0xFFFF
+Canon Tag1 Unknown: num 31, val 0x0000
+Canon Tag1 Unknown: num 30, val 0x0000
+Flash Details: num 29, val 0x0000
+Flash Activity: num 28, val 0xFFFF
+Canon Tag1 Unknown: num 27, val 0x011D
+Canon Tag1 Unknown: num 26, val 0x005F
+Focal Units/mm: num 25, val 0x0001
+Min Focal Length: num 24, val 0x0010
+Max Focal Length: num 23, val 0x0023
+Canon Tag1 Unknown: num 22, val 0xFFFF
+Canon Tag1 Unknown: num 21, val 0xFFFF
+Autofocus Point: num 19, val 0x0000
+Canon Tag1 Unknown: num 09, val 0xFFFF
+Canon Tag1 Unknown: num 08, val 0xFFFF
+Canon Tag1 Unknown: num 06, val 0x0000
+Canon Unknown: 0, 16, 914, 610
+Canon Tag4 Offset: 728
+Canon Tag4 Unknown: num 32, val 0x0000
+Canon Tag4 Unknown: num 31, val 0x0000
+Canon Tag4 Unknown: num 30, val 0x0000
+Canon Tag4 Unknown: num 29, val 0xFFFF
+Canon Tag4 Unknown: num 28, val 0xFFFF
+Canon Tag4 Unknown: num 27, val 0xFFFF
+Canon Tag4 Unknown: num 26, val 0x0000
+Canon Tag4 Unknown: num 25, val 0x0000
+Canon Tag4 Unknown: num 24, val 0x0000
+Canon Tag4 Unknown: num 23, val 0x0000
+Canon Tag4 Unknown: num 22, val 0x0000
+Canon Tag4 Unknown: num 21, val 0x0000
+Canon Tag4 Unknown: num 20, val 0x0000
+Canon Tag4 Unknown: num 18, val 0x0000
+Canon Tag4 Unknown: num 17, val 0x0000
+Canon Tag4 Unknown: num 16, val 0x0000
+Autofocus Point: num 14, val 0x3002
+Canon Tag4 Unknown: num 13, val 0x0000
+Canon Tag4 Unknown: num 12, val 0x0000
+Canon Tag4 Unknown: num 11, val 0x0008
+Canon Tag4 Unknown: num 10, val 0x0008
+Canon Tag4 Unknown: num 08, val 0x0003
+Canon Tag4 Unknown: num 05, val 0x00D0
+Canon Tag4 Unknown: num 04, val 0x00B0
+Canon Tag4 Unknown: num 03, val 0x0000
+Canon Tag4 Unknown: num 01, val 0x0000
+Custom Function: 890
+Custom Function: Canon D30/D60 Custom Unknown 0 - 0
+Canon Unknown: 23494656
+Unknown: R98
+Unknown: 808464688
+Unknown: 3072
+Unknown: 2048
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2002:04:20 15:20:10
+Image Generated: 2002:04:20 15:20:10
+Image Digitized: 2002:04:20 15:20:10
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 1901136498 8819
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:04:20 15:20:10 -> 2003:04:20 15:20:10
+Image Generated: 2002:04:20 15:20:10 -> 2003:04:20 15:20:10
+Image Digitized: 2002:04:20 15:20:10 -> 2003:04:20 15:20:10
+exit: 0
+copy: 2958452583 8819

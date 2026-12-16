@@ -1,0 +1,158 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon DIGITAL IXUS v3
+Lens Size: 5.41 - 10.81 mm
+Firmware Version: Firmware Version 00.00
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2002:11:23 21:24:23
+Exposure Time: 0.6 sec
+F-Number: f/2.8
+Lens Aperture: f/2.8
+Exposure Bias: 0 EV
+Focal Length: 5.41 mm
+Color Space Information: sRGB
+Image Width: 614
+Image Height: 460
+Focus Type: Auto
+Metering Mode: Evaluative
+ISO Speed Rating: 50
+Sharpness: Normal
+Saturation: Normal
+Contrast: Normal
+Shooting Mode: Manual
+Image Size: Large
+Focus Mode: Single
+Drive Mode: Single
+Flash Mode: Off
+Compression Setting: Unknown
+Macro Mode: Normal
+White Balance: Auto
+Exposure Compensation: 3
+Sensor ISO Speed: 0
+Image Number: 100-0073
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 196
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1310
+Bytes of JPEG Data: 7932
+Exif Version: 2.20
+Image Generated: 2002:11:23 21:24:23
+Image Digitized: 2002:11:23 21:24:23
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/2 sec
+Focal Plane Horiz Resolution: 9893 dpi
+Focal Plane Vert Resolution: 9846 dpi
+Focal Plane Res Unit: i
+Base Zoom Resolution: 2048
+Zoomed Resolution: 2048
+Exposure Mode: Easy Shooting
+Digital Zoom: None
+Self-Timer Length: 0 sec
+Canon Tag1 Length: 92
+Subject Distance: Unknown
+Flash Bias: 0.00 EV
+Sequence Number: 0
+Canon Tag4 Length: 66
+Image Type: IMG:DIGITAL IXUS v3 JPEG
+Owner Name: 
+
+Unsupported Properties:
+
+Manufacturer Notes: 530
+Comment: 882
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 1146
+Canon Tag1 Offset: 620
+Canon Tag1 Unknown: num 45, val 0xFFFF
+Canon Tag1 Unknown: num 44, val 0xFFFF
+Canon Tag1 Unknown: num 43, val 0x7FFF
+Canon Tag1 Unknown: num 42, val 0x7FFF
+Canon Tag1 Unknown: num 41, val 0x0000
+Canon Tag1 Unknown: num 40, val 0x0000
+Canon Tag1 Unknown: num 39, val 0xFFFF
+Canon Tag1 Unknown: num 38, val 0x0000
+Canon Tag1 Unknown: num 35, val 0x0000
+Canon Tag1 Unknown: num 34, val 0xFFFF
+Canon Tag1 Unknown: num 33, val 0x0000
+Canon Tag1 Unknown: num 32, val 0x0000
+Canon Tag1 Unknown: num 31, val 0x0000
+Canon Tag1 Unknown: num 30, val 0x0000
+Flash Details: num 29, val 0x0000
+Flash Activity: num 28, val 0xFFFF
+Canon Tag1 Unknown: num 27, val 0x00B8
+Canon Tag1 Unknown: num 26, val 0x0062
+Focal Units/mm: num 25, val 0x0020
+Min Focal Length: num 24, val 0x00AD
+Max Focal Length: num 23, val 0x015A
+Canon Tag1 Unknown: num 22, val 0xFFFF
+Canon Tag1 Unknown: num 21, val 0xFFFF
+Autofocus Point: num 19, val 0x0000
+Canon Tag1 Unknown: num 09, val 0xFFFF
+Canon Tag1 Unknown: num 08, val 0xFFFF
+Canon Tag1 Unknown: num 06, val 0x0000
+Canon Unknown: 2, 173, 212, 160
+Canon Tag4 Offset: 720
+Canon Tag4 Unknown: num 32, val 0x0000
+Canon Tag4 Unknown: num 31, val 0x0000
+Canon Tag4 Unknown: num 30, val 0x0000
+Canon Tag4 Unknown: num 29, val 0xFFFF
+Canon Tag4 Unknown: num 28, val 0xFFFF
+Canon Tag4 Unknown: num 27, val 0xFFFF
+Canon Tag4 Unknown: num 26, val 0x0000
+Canon Tag4 Unknown: num 25, val 0x0000
+Canon Tag4 Unknown: num 24, val 0x0000
+Canon Tag4 Unknown: num 23, val 0x0000
+Canon Tag4 Unknown: num 22, val 0x0000
+Canon Tag4 Unknown: num 21, val 0x0000
+Canon Tag4 Unknown: num 20, val 0x0000
+Canon Tag4 Unknown: num 18, val 0x0000
+Canon Tag4 Unknown: num 17, val 0x0000
+Canon Tag4 Unknown: num 16, val 0x0000
+Autofocus Point: num 14, val 0x0000
+Canon Tag4 Unknown: num 13, val 0x0000
+Canon Tag4 Unknown: num 12, val 0x0000
+Canon Tag4 Unknown: num 11, val 0x0008
+Canon Tag4 Unknown: num 10, val 0x0008
+Canon Tag4 Unknown: num 08, val 0x0000
+Canon Tag4 Unknown: num 05, val 0x0018
+Canon Tag4 Unknown: num 04, val 0x005F
+Canon Tag4 Unknown: num 03, val 0x0000
+Canon Tag4 Unknown: num 01, val 0x0000
+Unknown: R98
+Unknown: 808464688
+Unknown: 614
+Unknown: 460
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2002:11:23 21:24:23
+Image Generated: 2002:11:23 21:24:23
+Image Digitized: 2002:11:23 21:24:23
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 3359471701 9277
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:11:23 21:24:23 -> 2003:11:23 21:24:23
+Image Generated: 2002:11:23 21:24:23 -> 2003:11:23 21:24:23
+Image Digitized: 2002:11:23 21:24:23 -> 2003:11:23 21:24:23
+exit: 0
+copy: 4040509589 9277

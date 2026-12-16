@@ -1,0 +1,43 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: SANYO
+
+Image-Specific Properties:
+
+Panoramic Direction: Left to Right
+Sequence Number: 65537
+Picture Mode: Normal
+Quality Setting: Fine, Medium Low Resolution
+Digital Zoom: x3.0
+Color Adjustment: On
+
+Other Properties:
+
+Shooting Mode: 106
+
+Unsupported Properties:
+
+Manufacturer Notes: 44
+Sanyo Shooting Unknown: 196608
+Sanyo Shooting Unknown: 2
+Sanyo Shooting Unknown: 131072
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/sanyo.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/sanyo.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2016995193 154
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 2016995193 154

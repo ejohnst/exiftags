@@ -1,0 +1,72 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: FUJIFILM
+Camera Model: DS-7
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+White Point Chromaticity: 0.3
+Lens Aperture: f/2.2
+
+Other Properties:
+
+Resolution Unit: i
+Chromaticities of Primary Colors: 0.6
+Color Space Xform Matrix Coeff's: 0.3
+Chrominance Comp Positioning: Co-Sited
+Black and White Ref Point Values: 0
+Exif IFD Pointer: 350
+Image Width: 80
+Image Height: 60
+Number of Bits Per Component: 8, 8, 8
+Compression Scheme: Uncompressed
+Pixel Composition: YCbCr
+Image Data Location: 784
+Number of Components: 3
+Number of Rows Per Strip: 60
+Bytes per Compressed Strip: 9600
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Data Arrangement: Chunky Format
+Resolution Unit: i
+Color Space Xform Matrix Coeff's: 0.3
+Chrominance Comp Samp Ratio: YCbCr4:2:0
+Chrominance Comp Positioning: Co-Sited
+Black and White Ref Point Values: 0
+Exif Version: 1.00
+Meaning of Each Comp: Unknown
+Image Compression Mode: 2
+Image Generated: 1996:11:10 20:59:21
+
+Unsupported Properties:
+
+Title: 000015
+stderr:
+./exiftags: field type mismatch (ShutterSpeedValue)
+exit: 0
+$ exifcom -v
+stderr:
+./exifcom: field type mismatch (ShutterSpeedValue)
+samples/cameras/fujifilm-ds-7.jpg: comment not available
+exit: 1
+$ exiftime
+Image Generated: 1996:11:10 20:59:21
+stderr:
+./exiftime: field type mismatch (ShutterSpeedValue)
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: field type mismatch (ShutterSpeedValue)
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2860018087 10417
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 1996:11:10 20:59:21 -> 1997:11:10 20:59:21
+stderr:
+./exiftime: field type mismatch (ShutterSpeedValue)
+exit: 0
+copy: 3379107170 10417

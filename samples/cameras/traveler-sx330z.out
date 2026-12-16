@@ -1,0 +1,73 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: TRAVELER OPTICAL CO,LTD
+Camera Model: SX330Z
+Camera Software: v951-78
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2001:12:00 00:00:00
+ISO Speed Rating: 100
+Shutter Speed: 1/70 sec
+Lens Aperture: f/3.4
+Exposure Bias: 0 EV
+Subject Distance: Unknown
+Metering Mode: Unknown
+Flash: Flash
+Focal Length: 23.28 mm
+Color Space Information: sRGB
+Image Width: 1024
+Image Height: 768
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 284
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 2447
+Bytes of JPEG Data: 6495
+Exif Version: 2.10
+Image Generated: 2002:01:20 13:52:46
+Image Digitized: 2002:01:20 13:52:44
+Meaning of Each Comp: Unknown
+Image Compression Mode: 0.1
+
+Unsupported Properties:
+
+Title: TRAVELER DIGITAL CAMERA
+Manufacturer Notes: 536
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 886
+Unknown: R98
+Unknown: 808464688
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/traveler-sx330z.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2001:12:00 00:00:00
+Image Generated: 2002:01:20 13:52:46
+Image Digitized: 2002:01:20 13:52:44
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2465207022 11626
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:12:00 00:00:00 -> 2002:11:30 00:00:00
+Image Generated: 2002:01:20 13:52:46 -> 2003:01:20 13:52:46
+Image Digitized: 2002:01:20 13:52:44 -> 2003:01:20 13:52:44
+exit: 0
+copy: 2292121575 11626

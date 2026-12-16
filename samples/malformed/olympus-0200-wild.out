@@ -1,0 +1,34 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: OLYMPUS
+
+Image-Specific Properties:
+
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 46
+Shooting Mode: 2147483392
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/olympus-0200-wild.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/olympus-0200-wild.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3838182363 82
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 3838182363 82

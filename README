@@ -25,6 +25,10 @@ To install them (defaults to a prefix of /usr/local):
 
     make install
 
+To check them against the sample files in samples/:
+
+    make test
+
 Included are Visual Studio workspace and project files which should
 be sufficient for building under Windows.  To install, just copy
 exiftags.exe, exifcom.exe, and exiftime.exe to some directory in your

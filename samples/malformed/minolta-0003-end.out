@@ -1,0 +1,37 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Minolta
+
+Image-Specific Properties:
+
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 46
+Minolta Tag3 Offset: 76
+Minolta Compressed Image Size: 1
+stderr:
+./exiftags: Minolta maker tag appears corrupt
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/minolta-0003-end.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/minolta-0003-end.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 4245383291 98
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 4245383291 98

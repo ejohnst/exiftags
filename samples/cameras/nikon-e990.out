@@ -1,0 +1,91 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON
+Camera Model: E990
+Camera Software: E990v1.1
+Maximum Lens Aperture: f/3.4
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Image Created: 2000:12:30 10:18:16
+Exposure Time: 10/3441 sec
+F-Number: f/7.0
+Exposure Program: Normal Program
+ISO Speed Rating: 100
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 8.20 mm
+Color Space Information: sRGB
+Image Width: 2048
+Image Height: 1536
+Color Mode: COLOR
+Image Quality: FINE
+White Balance: AUTO
+Image Sharpening: AUTO
+Focus Mode: AF-C
+Flash Setting: NORMAL
+ISO Selection: AUTO
+Image Adjustment: AUTO
+Lens Adapter: OFF
+Auto Focus: Center
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 284
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 4084
+Bytes of JPEG Data: 8680
+Exif Version: 2.10
+Image Generated: 2000:12:30 10:18:16
+Image Digitized: 2000:12:30 10:18:16
+Meaning of Each Comp: Unknown
+Image Compression Mode: 3
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+Nikon Note Version: 0.0
+ISO Speed Used: 0
+Focus Distance: n/a
+Digital Zoom: None
+
+Unsupported Properties:
+
+Title: 
+Manufacturer Notes: 916
+Comment: 666
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 886
+Nikon Unknown: 8.8
+Nikon Unknown: 1226
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+Supported Length: 117
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2000:12:30 10:18:16
+Image Generated: 2000:12:30 10:18:16
+Image Digitized: 2000:12:30 10:18:16
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 2496787974 14430
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2000:12:30 10:18:16 -> 2001:12:30 10:18:16
+Image Generated: 2000:12:30 10:18:16 -> 2001:12:30 10:18:16
+Image Digitized: 2000:12:30 10:18:16 -> 2001:12:30 10:18:16
+exit: 0
+copy: 2266993089 14430

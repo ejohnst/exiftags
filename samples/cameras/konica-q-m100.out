@@ -1,0 +1,71 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: KONICA CORPORATION
+Camera Model: Konica Digital Camera Q-M100
+Maximum Lens Aperture: f/2.6
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+White Point Chromaticity: 0.3
+Exposure Time: 1/8 sec
+F-Number: f/2.8
+Exposure Bias: 0 EV
+Subject Distance: 2.45 m
+Metering Mode: Center Weighted Average
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 5.90 mm
+Color Space Information: sRGB
+Image Width: 1152
+Image Height: 872
+
+Other Properties:
+
+Resolution Unit: i
+Chromaticities of Primary Colors: 0.6
+Color Space Xform Matrix Coeff's: 0.3
+Chrominance Comp Positioning: Centered
+Black and White Ref Point Values: 0
+Exif IFD Pointer: 386
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 862
+Bytes of JPEG Data: 1521
+Exif Version: 2.00
+Image Generated: 2000:03:11 01:29:41
+Meaning of Each Comp: Unknown
+Image Compression Mode: 1.5
+Focal Plane Horiz Resolution: 5770 dpi
+Focal Plane Vert Resolution: 5770 dpi
+Focal Plane Res Unit: i
+
+Unsupported Properties:
+
+Title: DSC00006
+Manufacturer Notes: 720
+Supported FlashPix Version: 808464688
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/konica-q-m100.jpg: comment not available
+exit: 1
+$ exiftime
+Image Generated: 2000:03:11 01:29:41
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1139916008 2416
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 2000:03:11 01:29:41 -> 2001:03:11 01:29:41
+exit: 0
+copy: 680327452 2416

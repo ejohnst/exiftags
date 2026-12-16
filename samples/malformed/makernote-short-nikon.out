@@ -1,0 +1,33 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON
+
+Image-Specific Properties:
+
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 44
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/makernote-short-nikon.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/makernote-short-nikon.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 109554419 64
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 109554419 64

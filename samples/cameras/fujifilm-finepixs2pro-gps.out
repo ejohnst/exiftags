@@ -1,0 +1,89 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: FUJIFILM
+Camera Model: FinePixS2Pro
+Camera Software: Adobe Photoshop 7.0
+Photographer: Ian Britton
+Sensing Method: One-Chip Color Area
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2002:09:17 12:41:04
+Exposure Time: 128/2893 sec
+F-Number: f/1.1
+Exposure Program: Shutter Priority
+ISO Speed Rating: 0
+Lens Aperture: f/1.3
+Brightness: 0.7 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 2.40 mm
+Color Space Information: sRGB
+Image Width: 1200
+Image Height: 800
+Latitude: N 51° 50.80'
+Longitude: W 3° 20.27'
+Time (UTC): 14:50:01
+Geodetic Survey Data: WGS84
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Black and White Ref Point Values: 0
+Exif IFD Pointer: 368
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1062
+Bytes of JPEG Data: 3299
+Exif Version: 2.00
+Image Generated: 2002:07:28 15:50:05
+Image Digitized: 2002:07:28 15:50:05
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/1 sec
+Focal Plane Horiz Resolution: 106 dpi
+Focal Plane Vert Resolution: 106 dpi
+Focal Plane Res Unit: i
+File Source: Other
+Scene Type: Unknown
+GPS Info Version: 2.0.0.0
+Latitude Reference: N
+Longitude Reference: W
+
+Unsupported Properties:
+
+Title: Harvest
+Copyright: ian Britton - FreeFoto.com
+GPS Info IFD Pointer: 800
+Supported FlashPix Version: 808464688
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/fujifilm-finepixs2pro-gps.jpg: comment not available
+samples/cameras/fujifilm-finepixs2pro-gps.jpg: couldn't find Exif properties
+exit: 1
+$ exiftime
+Image Created: 2002:09:17 12:41:04
+Image Generated: 2002:07:28 15:50:05
+Image Digitized: 2002:07:28 15:50:05
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+test.tmp/copy.jpg: couldn't find Exif properties
+exit: 1
+copy: 1840655835 20588
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:09:17 12:41:04 -> 2003:09:17 12:41:04
+Image Generated: 2002:07:28 15:50:05 -> 2003:07:28 15:50:05
+Image Digitized: 2002:07:28 15:50:05 -> 2003:07:28 15:50:05
+exit: 0
+copy: 3709845349 20588

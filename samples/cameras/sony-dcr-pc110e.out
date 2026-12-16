@@ -1,0 +1,71 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: SONY
+Camera Model: DCR-PC110E
+Maximum Lens Aperture: f/1.8
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2002:01:20 05:27:07
+Exposure Time: 1/50 sec
+F-Number: f/1.8
+Exposure Program: Normal Program
+Exposure Bias: 0 EV
+Flash: Flash
+Focal Length: 4.20 mm
+Color Space Information: sRGB
+Image Width: 1152
+Image Height: 864
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 176
+Compression Scheme: JPEG Compression (Thumbnail)
+Equipment Make: SONY
+Camera Model: DCR-PC110E
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Image Created: 2002:01:20 05:27:07
+Offset to JPEG SOI: 685
+Bytes of JPEG Data: 6003
+Exif Version: 2.10
+Image Generated: 2002:01:20 05:27:07
+Image Digitized: 2002:01:20 05:27:07
+Meaning of Each Comp: Unknown
+Image Compression Mode: 2
+
+Unsupported Properties:
+
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 474
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/sony-dcr-pc110e.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2002:01:20 05:27:07
+Image Generated: 2002:01:20 05:27:07
+Image Digitized: 2002:01:20 05:27:07
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2993943383 6720
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:01:20 05:27:07 -> 2003:01:20 05:27:07
+Image Generated: 2002:01:20 05:27:07 -> 2003:01:20 05:27:07
+Image Digitized: 2002:01:20 05:27:07 -> 2003:01:20 05:27:07
+exit: 0
+copy: 2656244218 6720

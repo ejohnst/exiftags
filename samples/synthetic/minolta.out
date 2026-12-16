@@ -1,0 +1,75 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Minolta Co., Ltd.
+
+Image-Specific Properties:
+
+Sharpness: Hard
+Contrast: -3
+Saturation: +1
+Focus Distance: 2.5
+Digital Zoom: No
+Macro: No
+Metering Mode: Multi-Segment
+Drive Mode: Single Frame
+Image Quality: Raw
+White Balance: Auto
+Exposure Program: Aperture Priority
+
+Other Properties:
+
+Interval Mode: No
+ISO Speed Rating: 100
+Flash Compensation: n/a
+Scene Capture Type: n/a
+Sequence Number: 1
+File Number Memory: No
+Time: 12:30:15
+Date: 25/12/2004
+Flash Fired: No
+Interval Pics: n/a
+Interval Time: n/a
+Bracketing Step: n/a
+Exposure Time: 1/2
+Flash Mode: n/a
+
+Unsupported Properties:
+
+Manufacturer Notes: 56
+Minolta Maker Note Type: MLT0
+Minolta Tag1 Offset: 98
+Camera Model: Unknown
+Minolta Field Unknown: 0.000000
+Minolta Field Unknown: 0.000000
+Minolta Field Unknown: 0.000000
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Maximum Lens Aperture: 0.7
+Focal Length: 7.000000
+Minolta Field Unknown: 0
+Exposure Compensation: +1.0 EV
+Lens Aperture: 4.0
+Film Speed: 100
+Image Size: 2560x1920
+Minolta Field Unknown: 0
+Minolta Compressed Image Size: 2048
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/minolta.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/minolta.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3761910710 268
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 3761910710 268

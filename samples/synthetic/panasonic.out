@@ -1,0 +1,38 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Panasonic
+
+Image-Specific Properties:
+
+Image Quality: Fine
+White Balance: Auto
+Flash Bias: 1.00 EV
+Contrast: Low
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 48
+White Balance Adjust: -2
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/panasonic.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/panasonic.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 393398992 140
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 393398992 140

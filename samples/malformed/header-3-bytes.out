@@ -1,0 +1,22 @@
+$ exiftags -a -u
+stderr:
+./exiftags: couldn't find Exif data
+exit: 1
+$ exifcom -v
+stderr:
+samples/malformed/header-3-bytes.jpg: couldn't find Exif properties
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/header-3-bytes.jpg: couldn't find Exif data
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: couldn't find Exif properties
+exit: 1
+copy: 4268498074 11
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: couldn't find Exif data
+exit: 1
+copy: 4268498074 11

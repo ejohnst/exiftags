@@ -1,0 +1,155 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Minolta Co., Ltd.
+Camera Model: DiMAGE 7Hi
+Camera Software: Ver.1.00u
+Maximum Lens Aperture: f/3.4
+Focal Length (35mm Equiv): 164 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2002:11:11 11:01:09
+Exposure Time: 1/500 sec
+F-Number: f/6.7
+ISO Speed Rating: 100
+Brightness: 9.6 EV
+Exposure Bias: 0 EV
+Light Source: Unknown
+Flash: No Flash, Compulsory
+Focal Length: 41.47 mm
+Color Space Information: sRGB
+Image Width: 2560
+Image Height: 1920
+Rendering: Custom
+Exposure Mode: Auto
+Gain Control: None
+Subject Distance Range: Distant View
+Wide Focus Area: Wide Area
+Focus Mode: Auto
+Black & White Tone: 0
+Color Warming: Normal
+Color Mode: Natural Color
+Scene Capture Type: Normal
+Sharpness: Normal
+Contrast: Normal
+Saturation: Normal
+Focus Distance: 7.0
+Digital Zoom: No
+Macro: No
+Metering Mode: Multi-Segment
+Drive Mode: Single Frame
+Image Quality: Fine
+White Balance: Auto
+Exposure Program: Program AE
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 364
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 13592
+Bytes of JPEG Data: 4501
+Chrominance Comp Positioning: Centered
+Exposure Program: Normal Program
+Exif Version: 2.20
+Image Generated: 2002:11:11 11:01:09
+Image Digitized: 2002:11:11 11:01:09
+Meaning of Each Comp: Unknown
+Metering Mode: Pattern
+Subject Area: 960, 960, 320, 192
+White Balance: Auto
+Digital Zoom Ratio: Unused
+Scene Capture Type: Standard
+Contrast: Normal
+Saturation: Normal
+Sharpness: Normal
+Data Imprint: None
+Bracketing Mode: n/a
+AF Zone: Left
+AF Point Y: 960
+AF Point X: 1280
+Internal Flash: n/a
+Folder Name: Date
+Interval Mode: No
+ISO Speed Rating: Auto
+Flash Compensation: n/a
+Sequence Number: 1
+File Number Memory: No
+Time: 11:01:09
+Date: 11/11/2002
+Flash Fired: No
+Interval Pics: n/a
+Interval Time: n/a
+Bracketing Step: n/a
+Exposure Time: 1/512
+Flash Mode: n/a
+
+Unsupported Properties:
+
+Title: Minolta DSC
+Unknown: 246
+Manufacturer Notes: 870
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 13444
+Minolta Maker Note Type: MLT0
+Minolta Tag3 Offset: 1008
+Minolta Field Unknown: 16
+Minolta Field Unknown: 8000
+Minolta Field Unknown: 1
+Minolta Field Unknown: 1
+Minolta Field Unknown: 125
+Camera Model: DiMAGE 7Hi
+Minolta Field Unknown: 1.351562
+Minolta Field Unknown: 1.000000
+Minolta Field Unknown: 1.675781
+Minolta Field Unknown: 0
+Minolta Field Unknown: 0
+Maximum Lens Aperture: 3.4
+Focal Length: 40.523438
+Minolta Field Unknown: 0
+Exposure Compensation: Normal
+Lens Aperture: 6.7
+Film Speed: 100
+Image Size: 2560x1920
+Minolta Field Unknown: 0
+Minolta Unknown: 1236
+Minolta Unknown: 12728
+Minolta Compressed Image Size: 2652656
+Minolta Thumbnail Offset: 2672039
+Minolta Thumbnail Length: 79141
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 2
+Minolta Unknown: 2
+Unknown: R98
+Unknown: 808529968
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/minolta-dimage-7hi.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2002:11:11 11:01:09
+Image Generated: 2002:11:11 11:01:09
+Image Digitized: 2002:11:11 11:01:09
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2439700813 18378
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:11:11 11:01:09 -> 2003:11:11 11:01:09
+Image Generated: 2002:11:11 11:01:09 -> 2003:11:11 11:01:09
+Image Digitized: 2002:11:11 11:01:09 -> 2003:11:11 11:01:09
+exit: 0
+copy: 954297566 18378

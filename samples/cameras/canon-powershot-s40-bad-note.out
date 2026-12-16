@@ -1,0 +1,105 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon PowerShot S40
+Camera Software: OfotoNow v3.03
+Maximum Lens Aperture: f/2.8
+Sensing Method: One-Chip Color Area
+Firmware Version: re Version    1.00David
+Owner Name: Ekholm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2001:12:27 11:39:44
+Image Width: 1600
+Image Height: 1200
+Exposure Time: 1/100 sec
+F-Number: f/2.8
+Lens Aperture: f/2.8
+Exposure Bias: 0 EV
+Subject Distance: 3.11 m
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 7.09 mm
+Color Space Information: sRGB
+Image Width: 2272
+Image Height: 1704
+Image Number: 101-0118
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 454
+Exif Version: 2.10
+Image Generated: 2001:12:27 10:39:46
+Image Digitized: 2001:12:27 10:39:46
+Meaning of Each Comp: Unknown
+Image Compression Mode: 5
+Shutter Speed: 1/101 sec
+Focal Plane Horiz Resolution: 8114 dpi
+Focal Plane Vert Resolution: 8114 dpi
+Focal Plane Res Unit: i
+File Source: Digital Still Camera
+Image Type: werShot S40 JPEG
+
+Unsupported Properties:
+
+Manufacturer Notes: 896
+Comment: 1346
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 1368
+Canon Tag1 Offset: 1052
+Canon Unknown: 215, 0, 0, 0
+Canon Unknown: 0, 54, 0, 128
+Canon Tag4 Offset: 1148
+Canon Unknown: 0, 0, 0, 0, 0, 0
+Canon Unknown: 0, 19785, 14919, 28496
+Canon Unknown: 17891328
+Canon Unknown: 1310
+stderr:
+./exiftags: field count mismatch (DateTime)
+./exiftags: field count mismatch (PixelXDimension)
+./exiftags: field count mismatch (PixelYDimension)
+./exiftags: Canon maker tag appears corrupt
+./exiftags: Canon maker tag appears corrupt
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+stderr:
+./exifcom: field count mismatch (DateTime)
+./exifcom: field count mismatch (PixelXDimension)
+./exifcom: field count mismatch (PixelYDimension)
+exit: 2
+$ exiftime
+Image Created: 2001:12:27 11:39:44
+Image Generated: 2001:12:27 10:39:46
+Image Digitized: 2001:12:27 10:39:46
+stderr:
+./exiftime: field count mismatch (DateTime)
+./exiftime: field count mismatch (PixelXDimension)
+./exiftime: field count mismatch (PixelYDimension)
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: field count mismatch (DateTime)
+./exifcom: field count mismatch (PixelXDimension)
+./exifcom: field count mismatch (PixelYDimension)
+exit: 0
+copy: 3951356311 1659
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:12:27 11:39:44 -> 2002:12:27 11:39:44
+Image Generated: 2001:12:27 10:39:46 -> 2002:12:27 10:39:46
+Image Digitized: 2001:12:27 10:39:46 -> 2002:12:27 10:39:46
+stderr:
+./exiftime: field count mismatch (DateTime)
+./exiftime: field count mismatch (PixelXDimension)
+./exiftime: field count mismatch (PixelYDimension)
+exit: 0
+copy: 2065719041 1659

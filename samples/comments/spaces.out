@@ -1,0 +1,156 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon PowerShot S110
+Maximum Lens Aperture: f/2.8
+Sensing Method: One-Chip Color Area
+Lens Size: 5.41 - 10.81 mm
+Firmware Version: Firmware Version 1.0
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2002:06:12 21:02:07
+Exposure Time: 1/640 sec
+F-Number: f/7.2
+Lens Aperture: f/7.3
+Exposure Bias: -0.7 EV
+Subject Distance: 3.36 m
+Flash: No Flash
+Focal Length: 5.41 mm
+Comment:                                                                              .
+Color Space Information: sRGB
+Image Width: 1600
+Image Height: 1200
+Focus Type: Auto
+Metering Mode: Evaluative
+Sharpness: Normal
+Saturation: Normal
+Contrast: Normal
+Shooting Mode: Manual
+Image Size: Large
+Focus Mode: Single
+Drive Mode: Single
+Flash Mode: Off
+Compression Setting: Fine
+Macro Mode: Normal
+Sequence Number: 1
+White Balance: Daylight
+Exposure Compensation: 2
+Sensor ISO Speed: 143
+Image Number: 112-1263
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 196
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1524
+Bytes of JPEG Data: 3586
+Exif Version: 2.10
+Image Generated: 2002:06:12 21:02:07
+Image Digitized: 2002:06:12 21:02:07
+Meaning of Each Comp: Unknown
+Image Compression Mode: 3
+Shutter Speed: 1/636 sec
+Metering Mode: Pattern
+Focal Plane Horiz Resolution: 7766 dpi
+Focal Plane Vert Resolution: 7741 dpi
+Focal Plane Res Unit: i
+File Source: Digital Still Camera
+Base Zoom Resolution: 1600
+Zoomed Resolution: 1600
+Exposure Mode: Easy Shooting
+ISO Speed Rating: Unknown
+Digital Zoom: None
+Self-Timer Length: 0 sec
+Canon Tag1 Length: 76
+Subject Distance: 3.358 m
+Flash Bias: 0.00 EV
+Canon Tag4 Length: 52
+Image Type: IMG:PowerShot S110 JPEG
+Owner Name: 
+
+Unsupported Properties:
+
+Manufacturer Notes: 902
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 1328
+Canon Tag1 Offset: 1052
+Canon Tag1 Unknown: num 35, val 0x0048
+Canon Tag1 Unknown: num 34, val 0xFFFF
+Canon Tag1 Unknown: num 33, val 0x0001
+Canon Tag1 Unknown: num 32, val 0x0000
+Canon Tag1 Unknown: num 31, val 0x0000
+Canon Tag1 Unknown: num 30, val 0x0000
+Flash Details: num 29, val 0x0000
+Flash Activity: num 28, val 0xFFFF
+Canon Tag1 Unknown: num 27, val 0x00B7
+Canon Tag1 Unknown: num 26, val 0x0062
+Focal Units/mm: num 25, val 0x0020
+Min Focal Length: num 24, val 0x00AD
+Max Focal Length: num 23, val 0x015A
+Canon Tag1 Unknown: num 22, val 0xFFFF
+Canon Tag1 Unknown: num 21, val 0xFFFF
+Autofocus Point: num 19, val 0x3001
+Canon Tag1 Unknown: num 09, val 0x0001
+Canon Tag1 Unknown: num 08, val 0x0000
+Canon Tag1 Unknown: num 06, val 0x0000
+Canon Unknown: 2, 173, 211, 158
+Canon Unknown: 0, 0, 0, 0
+Canon Tag4 Offset: 1144
+Canon Tag4 Unknown: num 25, val 0x0000
+Canon Tag4 Unknown: num 24, val 0x0000
+Canon Tag4 Unknown: num 23, val 0x0000
+Canon Tag4 Unknown: num 22, val 0x012C
+Canon Tag4 Unknown: num 21, val 0x00B7
+Canon Tag4 Unknown: num 20, val 0x0000
+Canon Tag4 Unknown: num 18, val 0x0000
+Canon Tag4 Unknown: num 17, val 0x0000
+Canon Tag4 Unknown: num 16, val 0x0000
+Autofocus Point: num 14, val 0x3003
+Canon Tag4 Unknown: num 13, val 0x0000
+Canon Tag4 Unknown: num 12, val 0x0000
+Canon Tag4 Unknown: num 11, val 0x0000
+Canon Tag4 Unknown: num 10, val 0x0000
+Canon Tag4 Unknown: num 08, val 0x0001
+Canon Tag4 Unknown: num 05, val 0x012A
+Canon Tag4 Unknown: num 04, val 0x00B5
+Canon Tag4 Unknown: num 03, val 0x013F
+Canon Tag4 Unknown: num 01, val 0x0000
+Canon Unknown: 0, 0, 0, 0, 0, 0
+Canon Unknown: 0, 0, 0, 0
+Canon Unknown: 17367040
+Canon Unknown: 3, 1, 140, 137
+Unknown: R98
+Unknown: 808464688
+Unknown: 1600
+Unknown: 1200
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Type: ASCII
+Length: 78
+Comment:                                                                              .
+exit: 0
+$ exiftime
+Image Created: 2002:06:12 21:02:07
+Image Generated: 2002:06:12 21:02:07
+Image Digitized: 2002:06:12 21:02:07
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 3377437179 5655
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:06:12 21:02:07 -> 2003:06:12 21:02:07
+Image Generated: 2002:06:12 21:02:07 -> 2003:06:12 21:02:07
+Image Digitized: 2002:06:12 21:02:07 -> 2003:06:12 21:02:07
+exit: 0
+copy: 3501079988 5655

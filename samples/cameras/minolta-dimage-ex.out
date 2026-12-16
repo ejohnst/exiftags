@@ -1,0 +1,72 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Minolta Co., Ltd.
+Camera Model: Dimage EX
+Maximum Lens Aperture: f/4.0
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Exposure Time: 1/10000 sec
+F-Number: f/1.0
+Lens Aperture: f/1.0
+Exposure Bias: 0 EV
+Subject Distance: 1.00 m
+Metering Mode: Average
+Light Source: Unknown
+Focal Length: 5.00 mm
+Color Space Information: sRGB
+Image Width: 1344
+Image Height: 1008
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 154
+Image Width: 96
+Image Height: 72
+Number of Bits Per Component: 8, 8, 8
+Compression Scheme: Uncompressed
+Pixel Composition: RGB
+Image Data Location: 1700
+Image Orientation: Top, Left-Hand
+Number of Components: 3
+Number of Rows Per Strip: 72
+Bytes per Compressed Strip: 20736
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Data Arrangement: Chunky Format
+Resolution Unit: i
+Exif Version: 2.00
+Image Generated: 1999:01:27 12:13:14
+Meaning of Each Comp: Unknown
+Image Compression Mode: 2.4
+Shutter Speed: 1/16384 sec
+
+Unsupported Properties:
+
+Manufacturer Notes: 480
+Supported FlashPix Version: 808464688
+stderr:
+./exiftags: Minolta maker note version not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/minolta-dimage-ex.jpg: comment not available
+exit: 1
+$ exiftime
+Image Generated: 1999:01:27 12:13:14
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 928604523 22469
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 1999:01:27 12:13:14 -> 2000:01:27 12:13:14
+exit: 0
+copy: 481723453 22469

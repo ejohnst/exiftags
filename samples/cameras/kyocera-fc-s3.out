@@ -1,0 +1,73 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: KYOCERA
+Camera Model: FC-S3
+Camera Software: FC-S3   Ver 1.00
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2001:07:11 11:18:07
+Exposure Program: Normal Program
+ISO Speed Rating: 100
+Shutter Speed: 1/630 sec
+Lens Aperture: f/6.2
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 7.80 mm
+Color Space Information: sRGB
+Image Width: 2048
+Image Height: 1536
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 232
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 56282
+Bytes of JPEG Data: 8192
+Exif Version: 2.10
+Image Generated: 2001:07:11 11:18:07
+Image Digitized: 2001:07:11 11:18:07
+Meaning of Each Comp: Unknown
+Image Compression Mode: 1.6
+
+Unsupported Properties:
+
+Title: 
+Manufacturer Notes: 558
+Comment: 56022
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 56158
+Unknown: R98
+Unknown: 808464688
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+Supported Length: 128
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2001:07:11 11:18:07
+Image Generated: 2001:07:11 11:18:07
+Image Digitized: 2001:07:11 11:18:07
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 2071712908 64507
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:07:11 11:18:07 -> 2002:07:11 11:18:07
+Image Generated: 2001:07:11 11:18:07 -> 2002:07:11 11:18:07
+Image Digitized: 2001:07:11 11:18:07 -> 2002:07:11 11:18:07
+exit: 0
+copy: 4208932934 64507

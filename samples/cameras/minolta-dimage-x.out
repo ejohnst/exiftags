@@ -1,0 +1,101 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: MINOLTA CO.,LTD
+Camera Model: DiMAGE X
+Camera Software: V100-02
+Maximum Lens Aperture: f/2.8
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2002:09:07 11:33:11
+Exposure Time: 10/4699 sec
+F-Number: f/6.6
+Exposure Program: Normal Program
+ISO Speed Rating: 100
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 6.00 mm
+Color Space Information: sRGB
+Image Width: 1280
+Image Height: 960
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 284
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 4084
+Bytes of JPEG Data: 4202
+Exif Version: 2.10
+Image Generated: 2002:09:07 11:33:11
+Image Digitized: 2002:09:07 11:33:11
+Meaning of Each Comp: Unknown
+Image Compression Mode: 4
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+
+Unsupported Properties:
+
+Title: MINOLTA DIGITAL CAMERA
+Manufacturer Notes: 916
+Comment: 666
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 886
+Minolta Maker Note Type: MLT0
+Minolta Unknown: 1234
+Minolta Unknown: 3
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Unknown: 0
+Minolta Print Image Management: 1254
+Minolta Unknown: 1294
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+Supported Length: 117
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2002:09:07 11:33:11
+Image Generated: 2002:09:07 11:33:11
+Image Digitized: 2002:09:07 11:33:11
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 3215093814 9310
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:09:07 11:33:11 -> 2003:09:07 11:33:11
+Image Generated: 2002:09:07 11:33:11 -> 2003:09:07 11:33:11
+Image Digitized: 2002:09:07 11:33:11 -> 2003:09:07 11:33:11
+exit: 0
+copy: 557330091 9310

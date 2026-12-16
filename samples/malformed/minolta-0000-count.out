@@ -1,0 +1,35 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Minolta
+
+Image-Specific Properties:
+
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 46
+Minolta Maker Note Type: MLT0
+Minolta Compressed Image Size: 1
+exit: 0
+$ exifcom -v
+stderr:
+samples/malformed/minolta-0000-count.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/malformed/minolta-0000-count.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2026815737 94
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 2026815737 94

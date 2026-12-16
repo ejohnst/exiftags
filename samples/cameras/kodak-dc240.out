@@ -1,0 +1,75 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: EASTMAN KODAK COMPANY
+Camera Model: KODAK DC240 ZOOM DIGITAL CAMERA
+Maximum Lens Aperture: f/3.7
+Sensing Method: One-Chip Color Area
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 192 dpi
+Vertical Resolution: 192 dpi
+Exposure Time: 1/30 sec
+F-Number: f/4.0
+Lens Aperture: f/4.0
+Exposure Bias: 0 EV
+Metering Mode: Average
+Light Source: Unknown
+Flash: Flash
+Focal Length: 14.00 mm
+Color Space Information: sRGB
+Image Width: 1280
+Image Height: 960
+Exposure Index: 140
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 250
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1480
+Bytes of JPEG Data: 6934
+Exif Version: 2.10
+Image Generated: 1999:05:25 21:00:09
+Image Digitized: 1999:05:25 21:00:09
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/32 sec
+File Source: Other
+Scene Type: Unknown
+
+Unsupported Properties:
+
+Copyright: KODAK DC240 ZOOM DIGITAL CAMERA
+Manufacturer Notes: 712
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 1284
+Unknown: R98
+Unknown: 808529968
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/kodak-dc240.jpg: comment not available
+exit: 1
+$ exiftime
+Image Generated: 1999:05:25 21:00:09
+Image Digitized: 1999:05:25 21:00:09
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2079701053 8447
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 1999:05:25 21:00:09 -> 2000:05:25 21:00:09
+Image Digitized: 1999:05:25 21:00:09 -> 2000:05:25 21:00:09
+exit: 0
+copy: 1508939003 8447

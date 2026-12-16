@@ -1,0 +1,98 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Asahi Optical Co.,Ltd
+Camera Model: PENTAX Optio 330
+Camera Software: Ver1.10
+Maximum Lens Aperture: f/2.6
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2001:09:28 14:03:54
+Exposure Time: 1/500 sec
+F-Number: f/2.6
+Exposure Program: Normal Program
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 7.60 mm
+Color Space Information: sRGB
+Image Width: 2048
+Image Height: 1536
+Quality Level: Fine
+Focusing Mode: Normal
+White Balance: Daylight
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 232
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1144
+Bytes of JPEG Data: 4725
+Exif Version: 2.10
+Image Generated: 2001:09:28 14:03:54
+Image Digitized: 2001:09:28 14:03:54
+Meaning of Each Comp: Unknown
+Image Compression Mode: 4
+File Source: Other
+Recorded Pixels: Unknown
+
+Unsupported Properties:
+
+Manufacturer Notes: 566
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 1020
+Asahi Unknown: 0
+Asahi Unknown: 2
+Asahi Unknown: 2
+Asahi Unknown: 4
+Asahi Unknown: 13
+Asahi Unknown: 167
+Asahi Unknown: 0
+Asahi Unknown: 0
+Asahi Unknown: 0
+Asahi Unknown: 0
+Asahi Unknown: 0
+Asahi Unknown: 0
+Asahi Unknown: 0
+Asahi Unknown: 72418366
+Asahi Unknown: 16
+Asahi Unknown: 16
+Asahi Unknown: 100
+Asahi Unknown: 0
+Asahi Unknown: 1
+Asahi Unknown: 0
+Asahi Unknown: 40
+Asahi Unknown: 1280265760
+Asahi Unknown: 538976288
+Unknown: R98
+Unknown: 808529968
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/pentax-optio-330.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2001:09:28 14:03:54
+Image Generated: 2001:09:28 14:03:54
+Image Digitized: 2001:09:28 14:03:54
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2237704421 5902
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:09:28 14:03:54 -> 2002:09:28 14:03:54
+Image Generated: 2001:09:28 14:03:54 -> 2002:09:28 14:03:54
+Image Digitized: 2001:09:28 14:03:54 -> 2002:09:28 14:03:54
+exit: 0
+copy: 3100905534 5902

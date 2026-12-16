@@ -1,0 +1,56 @@
+Sample files for "make test".
+
+Each .jpg has a .out beside it holding what exiftags, exifcom, and
+exiftime print for it and how they exit; see test.sh.  To add a sample,
+put the JPEG in one of these directories and run "sh test.sh -u".
+
+cameras/	Files from real cameras and scanners, one per maker and
+		distinct set of tags.  They're cut down to what the tools
+		read (the Exif section and frame header); the image is gone
+		and the embedded thumbnail is zeroed.  E-mail addresses in
+		owner names are replaced with "Sample Owner".
+
+comments/	One Canon PowerShot S110 file with its UserComment in each
+		state exifcom cares about, and a Canon EOS D60 file with a
+		comment type exifcom doesn't support.
+
+synthetic/	Hand-built, well-formed files for maker notes with no real
+		sample (Sigma, Leica, Panasonic) and for code the real
+		files don't reach.
+
+malformed/	Files that crashed, hung, or exhausted memory in earlier
+		versions, or that exercise a limit.  The tools must handle
+		each without dying:
+
+    make-at-end-cve-2024-42851	Make string in the last bytes of the TIFF
+				with no NUL.
+    xres-zero, yres-zero	Resolution with a zero denominator (as
+				reported).
+    canon-0093-count		Canon tag claiming 92 million values (as
+				reported).
+    fuzz-60, fuzz-63, fuzz-96	Fuzzed phone camera files from earlier
+				testing.
+    header-{3,8,12}-bytes	Exif section shorter than its own headers.
+    usercomment-nonul		Comment running to the end of the TIFF with
+				no NUL.
+    comment-type-no-nul		Comment type ID with no NUL (exifcom -v).
+    datetime-short-field	15 byte DateTime at the end of the section;
+				exiftime -w mustn't write past it.
+    makernote-short-*		Maker note shorter than the maker's ID
+				string.
+    rational-count0		Rational with a count of zero at the end of
+				the TIFF.
+    srational-min		Signed rational of INT_MIN/-1.
+    nikon-0084-ascii		Lens range arriving as a 5 byte string,
+				too small for the formatted value.
+    *-long			Maker tag arriving as a LONG, leaving no
+				string to format into.
+    *-wild			Maker tag offset far outside the file.
+    canon-0008-ascii		Maker tag arriving with a string already
+				attached.
+    minolta-0000-count		Count that wraps the allocation size.
+    *-count			Maker array count far larger than the file.
+    minolta-0003-end		Settings block running past the end of the
+				TIFF.
+    flood-canon-children	3,800 tags sharing one 8,000 value array.
+    flood-aliased-ifds		2,600 IFDs laid over one field array.

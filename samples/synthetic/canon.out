@@ -1,0 +1,140 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon EOS 10D
+Lens Size: 50.00 - 200.00 mm
+Serial Number: 0420012345
+
+Image-Specific Properties:
+
+Focus Type: Manual
+Metering Mode: Evaluative
+ISO Speed Rating: Auto
+Sharpness: Normal
+Saturation: Normal
+Contrast: Normal
+Digital Zoom: x3.0
+Shooting Mode: Full Auto
+Image Size: Large
+Focus Mode: One-Shot
+Drive Mode: Timed
+Flash Mode: Off
+Compression Setting: Unknown
+Self-Timer Length: 2 sec
+Macro Mode: Unknown
+Subject Distance: 0.250 m
+Flash Bias: 1.00 EV
+White Balance: Daylight
+Exposure Compensation: 100
+Sensor ISO Speed: 0
+Image Number: 123-4567
+Camera Actuations: 132306
+Color Matrix: 0
+
+Other Properties:
+
+Base Zoom Resolution: 150
+Zoomed Resolution: 100
+Exposure Mode: Easy Shooting
+Canon Tag1 Length: 92
+Sequence Number: 0
+Canon Tag4 Length: 54
+Image Type: IMG:EOS JPG
+Custom Function: Shutter button/AE lock button - AF/AE Lock
+Custom Function: Flash sync speed in Av mode - 1/200 (Fixed)
+Custom Function: Shutter release w/o CF card - Yes
+Custom Function: SET button function when shooting - Change Quality
+Custom Function: Shutter release w/o CF card - Yes
+Custom Function: Finder display during exposure - On
+Custom Function: Focusing screen - Ec-A,B,C,CII,CIII,D,H,I,L
+Actuation Counter: 1234
+Actuation Multiplier: 2
+Canon Tag93 Length: 8
+Canon TagA0 Length: 24
+
+Unsupported Properties:
+
+Manufacturer Notes: 70
+Canon Tag1 Offset: 184
+Canon Tag1 Unknown: num 45, val 0x0000
+Canon Tag1 Unknown: num 44, val 0x0000
+Canon Tag1 Unknown: num 43, val 0x0000
+Canon Tag1 Unknown: num 42, val 0x0000
+Canon Tag1 Unknown: num 41, val 0x0000
+Canon Tag1 Unknown: num 40, val 0x0000
+Canon Tag1 Unknown: num 39, val 0x0000
+Canon Tag1 Unknown: num 38, val 0x0000
+Canon Tag1 Unknown: num 35, val 0x0000
+Canon Tag1 Unknown: num 34, val 0x0000
+Canon Tag1 Unknown: num 33, val 0x0000
+Canon Tag1 Unknown: num 32, val 0x0000
+Canon Tag1 Unknown: num 31, val 0x0000
+Canon Tag1 Unknown: num 30, val 0x0000
+Flash Details: num 29, val 0x0000
+Flash Activity: num 28, val 0x0000
+Canon Tag1 Unknown: num 27, val 0x0000
+Canon Tag1 Unknown: num 26, val 0x0000
+Focal Units/mm: num 25, val 0x0001
+Min Focal Length: num 24, val 0x0032
+Max Focal Length: num 23, val 0x00C8
+Canon Tag1 Unknown: num 22, val 0x0000
+Canon Tag1 Unknown: num 21, val 0x0000
+Autofocus Point: num 19, val 0x0000
+Canon Tag1 Unknown: num 09, val 0x0000
+Canon Tag1 Unknown: num 08, val 0x0000
+Canon Tag1 Unknown: num 06, val 0x0000
+Canon Tag4 Offset: 276
+Canon Tag4 Unknown: num 26, val 0x0000
+Canon Tag4 Unknown: num 25, val 0x0000
+Canon Tag4 Unknown: num 24, val 0x0000
+Canon Tag4 Unknown: num 23, val 0x0000
+Canon Tag4 Unknown: num 22, val 0x0000
+Canon Tag4 Unknown: num 21, val 0x0000
+Canon Tag4 Unknown: num 20, val 0x0000
+Canon Tag4 Unknown: num 18, val 0x0000
+Canon Tag4 Unknown: num 17, val 0x0000
+Canon Tag4 Unknown: num 16, val 0x0000
+Autofocus Point: num 14, val 0x0000
+Canon Tag4 Unknown: num 13, val 0x0000
+Canon Tag4 Unknown: num 12, val 0x0000
+Canon Tag4 Unknown: num 11, val 0x0000
+Canon Tag4 Unknown: num 10, val 0x0000
+Canon Tag4 Unknown: num 08, val 0x0000
+Canon Tag4 Unknown: num 05, val 0x0000
+Canon Tag4 Unknown: num 04, val 0x0000
+Canon Tag4 Unknown: num 03, val 0x0000
+Canon Tag4 Unknown: num 01, val 0x0000
+Custom Function: 10, 257, 512, 769, 1024
+Custom Function: 8, 1, 257, 512
+Canon Tag93 Offset: 8, 2, 1234, 0
+Canon Tag93 Unknown: 0
+Canon TagA0 Offset: 368
+Canon TagA0 Unknown: num 11, val 0x0000
+Canon TagA0 Unknown: num 08, val 0x0000
+Canon TagA0 Unknown: num 07, val 0x0000
+Canon TagA0 Unknown: num 06, val 0x0000
+Canon TagA0 Unknown: num 05, val 0x0000
+Canon TagA0 Unknown: num 04, val 0x0000
+Canon TagA0 Unknown: num 03, val 0x0000
+Canon TagA0 Unknown: num 02, val 0x0000
+Canon TagA0 Unknown: num 01, val 0x0000
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/canon.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/synthetic/canon.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3739479954 406
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 3739479954 406

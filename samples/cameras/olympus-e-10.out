@@ -1,0 +1,136 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: OLYMPUS OPTICAL CO.,LTD
+Camera Model: E-10
+Camera Software: 42-0119
+Maximum Lens Aperture: f/2.0
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 144 dpi
+Vertical Resolution: 144 dpi
+Image Created: 2002:02:25 07:40:36
+Exposure Time: 1/640 sec
+F-Number: f/5.0
+Exposure Program: Normal Program
+ISO Speed Rating: 80
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 9.00 mm
+Color Space Information: sRGB
+Image Width: 2240
+Image Height: 1680
+Compression Setting: HQ
+Macro Mode: Normal
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 254
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 6424
+Bytes of JPEG Data: 6683
+Exif Version: 2.10
+Image Generated: 2002:02:25 07:40:36
+Image Digitized: 2002:02:25 07:40:36
+Meaning of Each Comp: Unknown
+File Source: Other
+
+Unsupported Properties:
+
+Title: OLYMPUS DIGITAL CAMERA
+Manufacturer Notes: 620
+Comment: 2764
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 590
+Shooting Mode: 3160
+Panoramic Direction: 0
+Sequence Number: 0
+Picture Mode: 0
+Olympus Unknown: 0
+Digital Zoom: x0.0
+Olympus Unknown: 11.1
+Olympus Unknown: -262, -519, -598, -228, -422, -467
+Firmware Version: D4842
+Camera ID: 3214
+Olympus Unknown: 9.3
+Olympus Unknown: 4
+Olympus Unknown: 4.6
+Olympus Unknown: 9.9
+Olympus Unknown: 3
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 22
+Olympus Unknown: 19
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 1
+Olympus Unknown: 306
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 3434
+Olympus Unknown: 32, 32, 32, 32
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 65536
+Olympus Unknown: 0
+Olympus Unknown: 23724096
+Olympus Unknown: 25690176
+Olympus Unknown: 0
+Olympus Unknown: 1013117
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 0
+Olympus Unknown: 1
+Olympus Unknown: 320
+Olympus Unknown: 24, 1024, 768, 1024, 16, 256
+Olympus Unknown: 655360
+Olympus Unknown: 1792
+Olympus Unknown: 2240
+Olympus Unknown: 1680
+Olympus Unknown: 0
+Olympus Unknown: 3496
+Olympus Unknown: 0
+Olympus Unknown: 3540
+Olympus Unknown: 4
+Unknown: R98
+Unknown: 808529968
+exit: 0
+$ exifcom -v
+Supported Length: 117
+Type:         
+exit: 3
+$ exiftime
+Image Created: 2002:02:25 07:40:36
+Image Generated: 2002:02:25 07:40:36
+Image Digitized: 2002:02:25 07:40:36
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 3554216906 13705
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:02:25 07:40:36 -> 2003:02:25 07:40:36
+Image Generated: 2002:02:25 07:40:36 -> 2003:02:25 07:40:36
+Image Digitized: 2002:02:25 07:40:36 -> 2003:02:25 07:40:36
+exit: 0
+copy: 3002015997 13705

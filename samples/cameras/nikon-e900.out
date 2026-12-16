@@ -1,0 +1,94 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON
+Camera Model: E900
+Camera Software: v88-74
+Maximum Lens Aperture: f/2.3
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 0000:00:00 00:00:00
+Exposure Time: 1/30 sec
+F-Number: f/2.4
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: Flash
+Focal Length: 5.80 mm
+Color Space Information: Uncalibrated
+Image Width: 1280
+Image Height: 960
+Image Quality: SXGA Normal
+Color Mode: Color
+Image Adjustment: Normal
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 270
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1000
+Bytes of JPEG Data: 3916
+Exif Version: 2.00
+Image Generated: 0000:00:00 00:00:00
+Image Digitized: 0000:00:00 00:00:00
+Meaning of Each Comp: Unknown
+Image Compression Mode: 2
+File Source: Digital Still Camera
+
+Unsupported Properties:
+
+Title: 
+Manufacturer Notes: 674
+Supported FlashPix Version: 808464688
+Nikon Unknown: 09.41
+Nikon Unknown: 754
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/nikon-e900.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 0000:00:00 00:00:00
+Image Generated: 0000:00:00 00:00:00
+Image Digitized: 0000:00:00 00:00:00
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1884532610 5081
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+./exiftime: cannot apply adjustment (+1y)
+Usage: ./exiftime [options] file ...
+Displays or adjusts Exif timestamps in the specified files.
+Version: 1.02
+
+Available options:
+  -f	Answer 'yes' to any confirmation prompts.
+  -i	Confirm overwrites (default).
+  -l	List files ordered by timestamp, using image created by default;
+	overrides -v, -w.  Use -t to change timestamp preference.
+  -q	Be quiet when writing timestamps.
+  -s	Set delimiter to provided string (default: ": ").
+  -t[acdg]
+	Display/adjust specified timestamp(s), if they exist:
+	  a: All available timestamps (default);
+	  c: Image created;
+	  g: Image generated; or
+	  d: Image digitized.
+  -v[+|-]val[ymwdHMS]
+	Adjust the timestamp(s) by the given amount.
+  -c[c|d|g]
+	Copy the timestamp to those specified by -t.
+  -w	Write adjusted or copied timestamp(s).
+exit: 1
+copy: 1884532610 5081

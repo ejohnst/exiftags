@@ -1,0 +1,64 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Acme
+Camera Model: Model 9
+Focal Length (35mm Equiv): 80 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2010:04:15 20:15:00
+Exposure Time: 1/250 sec
+F-Number: f/2.8
+ISO Speed Rating: 200
+Lens Aperture: f/2.8
+Exposure Bias: -1/3 EV
+Subject Distance: 2.50 m
+Flash: Flash, Auto
+Focal Length: 50.00 mm
+Comment: hello
+Latitude: N 40° 26' 46.30
+Longitude: W 79° 58' 56.00
+Altitude: 123.40 m
+Time (UTC): 12:05:30
+
+Other Properties:
+
+Resolution Unit: i
+Exif IFD Pointer: 173
+Exif Version: 2.21
+Image Generated: 2010:04:15 20:15:00
+Shutter Speed: 1/256 sec
+Digital Zoom Ratio: Unused
+Focal Plane Horiz Resolution: 4438 dpi
+Focal Plane Res Unit: i
+GPS Info Version: 2.2.0.0
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 487
+exit: 0
+$ exifcom -v
+Supported Length: 16
+Type: ASCII
+Length: 5
+Comment: hello
+exit: 0
+$ exiftime
+Image Created: 2010:04:15 20:15:00
+Image Generated: 2010:04:15 20:15:00
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 438650728 683
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2010:04:15 20:15:00 -> 2011:04:15 20:15:00
+Image Generated: 2010:04:15 20:15:00 -> 2011:04:15 20:15:00
+exit: 0
+copy: 2165623549 683

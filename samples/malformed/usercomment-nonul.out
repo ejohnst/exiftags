@@ -1,0 +1,34 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+
+Image-Specific Properties:
+
+Comment: AAAAAAAA
+
+Other Properties:
+
+
+Unsupported Properties:
+
+exit: 0
+$ exifcom -v
+Supported Length: 8
+Type: ASCII
+Length: 8
+Comment: AAAAAAAA
+exit: 0
+$ exiftime
+stderr:
+samples/malformed/usercomment-nonul.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: truncating comment to fit
+exit: 0
+copy: 582784207 56
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 1773722629 56

@@ -1,0 +1,66 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon ÅOS 1000D
+
+Image-Specific Properties:
+
+
+Other Properties:
+
+
+Unsupported Properties:
+
+Manufacturer Notes: 2
+stderr:
+./exiftags: unknown TIFF field type; discarding (Unknown)
+./exiftags: unknown TIFF field type; discarding (Unknown)
+./exiftags: unknown TIFF field type; discarding (Unknown)
+./exiftags: unknown TIFF field type; discarding (Unknown)
+./exiftags: invalid Exif format (overlapping IFDs)
+./exiftags: skipped spurious bytes in JPEG
+./exiftags: invalid JPEG SOF marker (length mismatch)
+exit: 1
+$ exifcom -v
+stderr:
+./exifcom: unknown TIFF field type; discarding (Unknown)
+./exifcom: unknown TIFF field type; discarding (Unknown)
+./exifcom: unknown TIFF field type; discarding (Unknown)
+./exifcom: unknown TIFF field type; discarding (Unknown)
+samples/malformed/canon-0093-count.jpg: comment not available
+./exifcom: skipped spurious bytes in JPEG
+./exifcom: invalid JPEG SOF marker (length mismatch)
+exit: 1
+$ exiftime
+stderr:
+./exiftime: unknown TIFF field type; discarding (Unknown)
+./exiftime: unknown TIFF field type; discarding (Unknown)
+./exiftime: unknown TIFF field type; discarding (Unknown)
+./exiftime: unknown TIFF field type; discarding (Unknown)
+samples/malformed/canon-0093-count.jpg: no timestamps available
+./exiftime: skipped spurious bytes in JPEG
+./exiftime: invalid JPEG SOF marker (length mismatch)
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: unknown TIFF field type; discarding (Unknown)
+./exifcom: unknown TIFF field type; discarding (Unknown)
+./exifcom: unknown TIFF field type; discarding (Unknown)
+./exifcom: unknown TIFF field type; discarding (Unknown)
+test.tmp/copy.jpg: comment not available
+./exifcom: skipped spurious bytes in JPEG
+./exifcom: invalid JPEG SOF marker (length mismatch)
+exit: 1
+copy: 1003655695 587
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+./exiftime: unknown TIFF field type; discarding (Unknown)
+./exiftime: unknown TIFF field type; discarding (Unknown)
+./exiftime: unknown TIFF field type; discarding (Unknown)
+./exiftime: unknown TIFF field type; discarding (Unknown)
+test.tmp/copy.jpg: no timestamps available
+./exiftime: skipped spurious bytes in JPEG
+./exiftime: invalid JPEG SOF marker (length mismatch)
+exit: 1
+copy: 1003655695 587

@@ -1,0 +1,70 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Eastman Kodak Company
+Camera Model: DC210 Zoom (V05.00)
+Maximum Lens Aperture: f/4.0
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 216 dpi
+Vertical Resolution: 216 dpi
+Exposure Time: 1/30 sec
+F-Number: f/4.0
+Lens Aperture: f/4.0
+Brightness: 1.5 EV
+Exposure Bias: 0 EV
+Subject Distance: Unknown
+Metering Mode: Center Weighted Average
+Light Source: Unknown
+Flash: Flash
+Focal Length: 4.40 mm
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 374
+Image Width: 96
+Image Height: 72
+Number of Bits Per Component: 8, 8, 8
+Compression Scheme: Uncompressed
+Pixel Composition: RGB
+Image Data Location: 928
+Number of Components: 3
+Number of Rows Per Strip: 72
+Bytes per Compressed Strip: 20736
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Exif Version: 1.10
+Image Generated: 2000:10:26 16:46:51
+Meaning of Each Comp: Unknown
+Image Compression Mode: 0
+Shutter Speed: 1/32 sec
+
+Unsupported Properties:
+
+Title: 
+Copyright: 
+Manufacturer Notes: 684
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/kodak-dc210.jpg: comment not available
+exit: 1
+$ exiftime
+Image Generated: 2000:10:26 16:46:51
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2882986025 21699
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 2000:10:26 16:46:51 -> 2001:10:26 16:46:51
+exit: 0
+copy: 3184458088 21699

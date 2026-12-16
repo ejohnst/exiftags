@@ -1,0 +1,97 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: FUJIFILM
+Camera Model: FinePix1400Zoom
+Camera Software: Digital Camera FinePix1400Zoom Ver1.00
+Maximum Lens Aperture: f/3.6
+Sensing Method: One-Chip Color Area
+Maker Note Version: 0130
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2002:08:15 08:14:36
+F-Number: f/3.6
+Exposure Program: Normal Program
+ISO Speed Rating: 125
+Shutter Speed: 1/8 sec
+Lens Aperture: f/3.6
+Brightness: 1.4 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash
+Focal Length: 6.00 mm
+Color Space Information: sRGB
+Image Width: 640
+Image Height: 480
+Sharpness: Normal
+White Balance: Auto
+Flash Mode: Off
+Macro Mode: Off
+Focus Mode: Auto
+Slow Synchro Mode: Off
+Picture Mode: Auto
+Continuous/Bracketing Mode: Off
+Blur Status: Blur Warning
+Focus Status: OK
+Auto Exposure Status: OK
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 276
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1100
+Bytes of JPEG Data: 5651
+Chrominance Comp Positioning: Co-Sited
+Exif Version: 2.10
+Image Generated: 2002:08:15 08:14:36
+Image Digitized: 2002:08:15 08:14:36
+Meaning of Each Comp: Unknown
+Image Compression Mode: 1
+Focal Plane Horiz Resolution: 1227 dpcm
+Focal Plane Vert Resolution: 1227 dpcm
+Focal Plane Res Unit: cm
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+
+Unsupported Properties:
+
+Copyright: 
+Manufacturer Notes: 738
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 952
+Quality Setting: gital Ca
+Flash Strength: 0.9
+Fuji Unknown: 0
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/fujifilm-finepix1400zoom.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2002:08:15 08:14:36
+Image Generated: 2002:08:15 08:14:36
+Image Digitized: 2002:08:15 08:14:36
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2638207350 6784
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2002:08:15 08:14:36 -> 2003:08:15 08:14:36
+Image Generated: 2002:08:15 08:14:36 -> 2003:08:15 08:14:36
+Image Digitized: 2002:08:15 08:14:36 -> 2003:08:15 08:14:36
+exit: 0
+copy: 2642252472 6784

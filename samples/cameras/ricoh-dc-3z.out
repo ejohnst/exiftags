@@ -1,0 +1,57 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: RICOH
+Camera Model: DC-3Z
+Maximum Lens Aperture: f/4.0
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+White Point Chromaticity: 0.4
+Shutter Speed: 1/256 sec
+Lens Aperture: f/4.0
+Brightness: 7.5 EV
+Exposure Bias: 0 EV
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 5.00 mm
+
+Other Properties:
+
+Resolution Unit: i
+Chromaticities of Primary Colors: 0.6
+Color Space Xform Matrix Coeff's: 0.3
+Chrominance Comp Positioning: Co-Sited
+Black and White Ref Point Values: 0
+Exif IFD Pointer: 376
+Exif Version: 1.10
+Image Generated: 1997:02:02 00:50:30
+Meaning of Each Comp: Unknown
+Image Compression Mode: 1
+
+Unsupported Properties:
+
+Copyright: (C)Hendrik Wördehoff
+Manufacturer Notes: 626
+Comment: 690
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Generated: 1997:02:02 00:50:30
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 2938295462 987
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 1997:02:02 00:50:30 -> 1998:02:02 00:50:30
+exit: 0
+copy: 2535496413 987

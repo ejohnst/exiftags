@@ -1,0 +1,129 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Maximum Lens Aperture: f/1.4
+Sensing Method: One-Chip Color Area
+Color Filter Array Pattern: 812
+Focal Length (35mm Equiv): 75 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Exposure Time: 1/30 sec
+F-Number: f/2.5
+Exposure Program: Aperture Priority
+ISO Speed Rating: 100
+Lens Aperture: f/2.5
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 50.00 mm
+Comment: MEDER KYDYRALIEV
+Color Space Information: sRGB
+Image Width: 160
+Image Height: 131
+Rendering: Normal
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Gain Control: None
+Contrast: Normal
+Saturation: High
+Sharpness: Hard
+Subject Distance Range: Unknown
+Latitude: N 35° 36' 57.67
+Longitude: E 139° 41' 50.3
+Altitude: 78.00 m
+Time (UTC): 22:29:14
+Geodetic Survey Data: WGS-84
+GPS Processing Method: HYBRID-FIX
+Date (UTC): 2003:05:24
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 216
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1178
+Bytes of JPEG Data: 5376
+Exif Version: 2.20
+Image Generated: 2003:05:24 22:21:01Z
+Image Digitized: 2007:05:12 21:16:37
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/30 sec
+DateTimeOriginal Second Fraction: 40
+DateTimeDigitized Second Fraction: 40
+File Source: Other
+Scene Type: Unknown
+Digital Zoom Ratio: 1
+GPS Info Version: 2.2.0.0
+Latitude Reference: N
+Longitude Reference: E
+Altitude Reference: 0
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 828
+Unknown: 12163
+Supported FlashPix Version: 808529968
+stderr:
+./exiftags: invalid field offset (Make)
+./exiftags: invalid field offset (Model)
+./exiftags: field count mismatch (DateTime)
+./exiftags: invalid field offset (DateTime)
+./exiftags: invalid field offset (Copyright)
+./exiftags: field count mismatch (DateTimeOriginal)
+exit: 0
+$ exifcom -v
+Supported Length: 16
+Type: ASCII
+Length: 16
+Comment: MEDER KYDYRALIEV
+stderr:
+./exifcom: invalid field offset (Make)
+./exifcom: invalid field offset (Model)
+./exifcom: field count mismatch (DateTime)
+./exifcom: invalid field offset (DateTime)
+./exifcom: invalid field offset (Copyright)
+./exifcom: field count mismatch (DateTimeOriginal)
+exit: 0
+$ exiftime
+Image Generated: 2003:05:24 22:21:01
+Image Digitized: 2007:05:12 21:16:37
+stderr:
+./exiftime: invalid field offset (Make)
+./exiftime: invalid field offset (Model)
+./exiftime: field count mismatch (DateTime)
+./exiftime: invalid field offset (DateTime)
+./exiftime: invalid field offset (Copyright)
+./exiftime: field count mismatch (DateTimeOriginal)
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: invalid field offset (Make)
+./exifcom: invalid field offset (Model)
+./exifcom: field count mismatch (DateTime)
+./exifcom: invalid field offset (DateTime)
+./exifcom: invalid field offset (Copyright)
+./exifcom: field count mismatch (DateTimeOriginal)
+exit: 0
+copy: 1438652866 44547
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 2003:05:24 22:21:01Z -> 2004:05:24 22:21:01
+Image Digitized: 2007:05:12 21:16:37 -> 2008:05:12 21:16:37
+stderr:
+./exiftime: invalid field offset (Make)
+./exiftime: invalid field offset (Model)
+./exiftime: field count mismatch (DateTime)
+./exiftime: invalid field offset (DateTime)
+./exiftime: invalid field offset (Copyright)
+./exiftime: field count mismatch (DateTimeOriginal)
+exit: 0
+copy: 354566043 44547
