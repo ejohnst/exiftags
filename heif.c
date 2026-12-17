@@ -360,6 +360,7 @@ heifexif(FILE *fp, const unsigned char *hdr, unsigned char **buf,
 		return (unsupp());
 	if (!(b = (unsigned char *)malloc(l ? l : 1)))
 		exifdie((const char *)strerror(errno));
+	loc = 0;
 	r = fread(b, 1, l, fp) == l ? metaexif(b, l, &loc, &l) : -1;
 	free(b);
 	if (r < 0)
