@@ -49,7 +49,10 @@
 
 struct makerfun {
 	int val;
+	/* Start of the Make, in lower case. */
 	const char *name;
+	/* Start of the maker note, if it has an ID string. */
+	const char *id;
 	/* Function to parse properties. */
 	void (*propfun)(struct exifprop *, struct exiftags *);
 	/* Function to read IFD. */

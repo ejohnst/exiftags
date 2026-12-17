@@ -39,13 +39,22 @@ Shutter Speed: 1/17 sec
 Subject Area: 2600, 2580, 153, 154
 Scene Type: Unknown
 Lens Specification: 4.2 mm; f/2.2
+Maker Note Version: 4
+Auto Exposure Stable: Yes
+Auto Exposure Target: 222
+Auto Exposure Average: 203
+Autofocus Stable: Yes
+Acceleration Vector: 0.771, 0.044, -0.638 g
+Capture Type: Unknown
 
 Unsupported Properties:
 
 Manufacturer Notes: 508
 Supported FlashPix Version: 808529968
-stderr:
-./exiftags: maker note not supported
+Apple Unknown: 152
+Apple Unknown: 710
+Apple Unknown: 4371
+Apple Unknown: 0
 exit: 0
 $ exifcom -v
 stderr:

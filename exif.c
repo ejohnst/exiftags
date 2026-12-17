@@ -643,17 +643,22 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 			dir = dir->next;
 
 		/*
-		 * Try to process maker note IFDs using the function
-		 * specified for the maker.
+		 * Trust the Make tag; otherwise, identify based on the note's
+		 * ID string.
 		 *
-		 * XXX Note that for this to work right, we have to see
-		 * the manufacturer tag first to figure out makerifd().
-		 */
-
-		/*
 		 * Maker functions read up to 18 bytes of ID string and TIFF
 		 * header ahead of the IFD; no real note is shorter.
 		 */
+
+		if (!makers[t->mkrval].ifdfun &&
+		    !rangesanity(prop->value, 1, 18, md))
+			for (i = 1; makers[i].val != EXIF_MKR_UNKNOWN; i++)
+				if (makers[i].id && !memcmp(btiff +
+				    prop->value, makers[i].id,
+				    strlen(makers[i].id))) {
+					t->mkrval = (short)i;
+					break;
+				}
 
 		if (makers[t->mkrval].ifdfun) {
 			if (!offsanity(prop, 1, dir) &&

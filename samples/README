@@ -11,9 +11,8 @@ cameras/	Files from real cameras and scanners, one per maker and
 
 		Maker notes from Kodak, Konica, Kyocera, Motorola, Ricoh,
 		Seiko Epson, Sony, and Traveler appear here but aren't
-		parsed yet.  Nor is the Apple note in
-		apple-iphone-se-no-make, which has no Make tag to
-		identify it.
+		parsed yet.  apple-iphone-se-no-make has no Make tag; its
+		maker note is recognized by its ID string.
 
 comments/	UserComment tests.
 

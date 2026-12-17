@@ -40,6 +40,6 @@
 
 
 struct makerfun makers[] = {
-	{ 0, "unknown", NULL, NULL },		/* default value */
-	{ EXIF_MKR_UNKNOWN, "unknown", NULL, NULL },
+	{ 0, "unknown", NULL, NULL, NULL },	/* default value */
+	{ EXIF_MKR_UNKNOWN, "unknown", NULL, NULL, NULL },
 };
