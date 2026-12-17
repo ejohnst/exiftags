@@ -1,0 +1,140 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 12 mini
+Camera Software: 18.4.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 47 mm
+Lens Model: iPhone 12 mini back dual wide camera 4.2mm f/1.6
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2025:05:02 17:44:15
+Exposure Time: 1/350 sec
+F-Number: f/1.6
+Exposure Program: Normal Program
+ISO Speed Rating: 32
+Lens Aperture: f/1.6
+Brightness: 6.6 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 4.20 mm
+Color Space Information: Uncalibrated
+Image Width: 4032
+Image Height: 3024
+Exposure Mode: Auto
+White Balance: Auto
+Digital Zoom Ratio: 1.8
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 21:44:14.99
+Date (UTC): 2025:05:02
+Capture Type: Photo
+Color Temperature: 4694 K
+Lens: Main
+
+Other Properties:
+
+Resolution Unit: Inches
+Host Computer: iPhone 12 mini
+Exif IFD Pointer: 228
+Exif Version: 2.32
+Image Generated: 2025:05:02 17:44:15
+Image Digitized: 2025:05:02 17:44:15
+DateTime UTC Offset: -04:00
+DateTimeOriginal UTC Offset: -04:00
+DateTimeDigitized UTC Offset: -04:00
+Shutter Speed: 1/350 sec
+Subject Area: 583, 1737, 331, 329
+DateTimeOriginal Second Fraction: 957
+DateTimeDigitized Second Fraction: 957
+Scene Type: Directly Photographed
+Lens Specification: 1.5 - 4.2 mm; f/1.6 - f/2.4
+Lens Make: Apple
+Composite Image: Composite
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 4.7
+Maker Note Version: 15
+Auto Exposure Stable: Yes
+Auto Exposure Target: 178
+Auto Exposure Average: 174
+Autofocus Stable: Yes
+Acceleration Vector: -0.008, -0.965, -0.233 g
+Focus Distance Range: 0.44 - 0.60 m
+Photos App Feature Flags: 0
+HDR Headroom: 0.831
+Signal to Noise Ratio: 50.200
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 77
+HDR Gain: 0.000
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 2406
+Manufacturer Notes: 770
+Movement Speed: 0
+Image Direction: 155.5
+Destination Direction: 155.5
+Apple Unknown: 584
+Apple Unknown: 1096
+Apple Unknown: 32
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 1240
+Apple Unknown: 2
+Apple Unknown: q825s
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1299
+Apple Unknown: 1307
+Apple Unknown: 3
+Apple Unknown: 1
+Apple Unknown: 1
+Apple Unknown: 4096
+Apple Unknown: 4
+Apple Unknown: 3
+Apple Unknown: 4423
+Apple Unknown: 4
+Apple Unknown: 32506118
+Apple Unknown: 1
+Apple Unknown: 4
+Apple Unknown: 45
+Apple Unknown: 0
+Apple Unknown: 46.8
+Apple Unknown: 1376
+Apple Unknown: 1497
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 234
+Apple Unknown: 1283
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-12-mini.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2025:05:02 17:44:15
+Image Generated: 2025:05:02 17:44:15
+Image Digitized: 2025:05:02 17:44:15
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3439364942 7457
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2025:05:02 17:44:15 -> 2026:05:02 17:44:15
+Image Generated: 2025:05:02 17:44:15 -> 2026:05:02 17:44:15
+Image Digitized: 2025:05:02 17:44:15 -> 2026:05:02 17:44:15
+exit: 0
+copy: 3397638580 7457

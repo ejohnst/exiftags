@@ -23,7 +23,7 @@ Image Height: 1024
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 206
 Image Width: 80
@@ -37,11 +37,11 @@ Number of Rows Per Strip: 60
 Bytes per Compressed Strip: 14400
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Exif Version: 2.00
 Image Generated: 1998:12:01 14:22:36
 Image Digitized: 1998:12:01 14:22:36
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 6
 
 Unsupported Properties:

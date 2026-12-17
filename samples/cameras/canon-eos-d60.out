@@ -37,28 +37,27 @@ Flash Mode: Off
 Compression Setting: Normal
 Macro Mode: Normal
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 160
+Sensor ISO Speed: 100
 Image Number: 104-0474
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 196
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 180 dpi
 Vertical Resolution: 180 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1350
 Bytes of JPEG Data: 7434
 Exif Version: 2.20
 Image Generated: 2002:04:20 15:20:10
 Image Digitized: 2002:04:20 15:20:10
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Focal Plane Horiz Resolution: 3441 dpi
 Focal Plane Vert Resolution: 3437 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 Base Zoom Resolution: 3072
 Zoomed Resolution: 3072
 ISO Speed Rating: Unknown
@@ -67,6 +66,7 @@ Canon Tag1 Length: 92
 Subject Distance: Unknown
 Flash Bias: 0.00 EV
 Sequence Number: 0
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 66
 Image Type: CRW:EOS D60 CMOS RAW IMAGE
 Custom Function: Shutter release w/o CF card - Yes

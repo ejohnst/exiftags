@@ -47,24 +47,24 @@ Date (UTC): 2003:05:24
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 216
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: -65536
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1178
 Bytes of JPEG Data: 5376
 Exif Version: 2.20
 Image Generated: 2003:05:24 22:21:01Z
 Image Digitized: 2007:05:12 21:16:37
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/30 sec
 DateTimeOriginal Second Fraction: 40
 DateTimeDigitized Second Fraction: 40
-File Source: Other
-Scene Type: Unknown
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
 Digital Zoom Ratio: 1
 GPS Info Version: 2.2.0.0
 Latitude Reference: N

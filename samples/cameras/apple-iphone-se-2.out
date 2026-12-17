@@ -1,0 +1,111 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone SE (2nd generation)
+Camera Software: 26.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 32 mm
+Lens Model: iPhone SE (2nd generation) front camera 2.87mm f/2.2
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2025:11:22 18:46:54
+Exposure Time: 1/51 sec
+F-Number: f/2.2
+Exposure Program: Normal Program
+ISO Speed Rating: 160
+Lens Aperture: f/2.2
+Brightness: 2.8 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 2.87 mm
+Color Space Information: Uncalibrated
+Image Width: 3088
+Image Height: 2320
+Exposure Mode: Auto
+White Balance: Auto
+Capture Type: Photo
+Color Temperature: 3156 K
+Lens: Front
+
+Other Properties:
+
+Resolution Unit: Inches
+Host Computer: iPhone SE (2nd generation)
+Exif IFD Pointer: 238
+Exif Version: 2.32
+Image Generated: 2025:11:22 18:46:54
+Image Digitized: 2025:11:22 18:46:54
+DateTime UTC Offset: -05:00
+DateTimeOriginal UTC Offset: -05:00
+DateTimeDigitized UTC Offset: -05:00
+Shutter Speed: 1/51 sec
+DateTimeOriginal Second Fraction: 650
+DateTimeDigitized Second Fraction: 650
+Scene Type: Directly Photographed
+Lens Specification: 2.9 mm; f/2.2
+Lens Make: Apple
+Composite Image: Composite
+Maker Note Version: 16
+Auto Exposure Stable: Yes
+Auto Exposure Target: 214
+Auto Exposure Average: 188
+Autofocus Stable: Yes
+Acceleration Vector: 0.298, -0.806, 0.532 g
+Photos App Feature Flags: 0
+HDR Headroom: 1.000
+Signal to Noise Ratio: 26.011
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 0
+
+Unsupported Properties:
+
+Manufacturer Notes: 748
+Apple Unknown: 452
+Apple Unknown: 964
+Apple Unknown: 0
+Apple Unknown: 1092
+Apple Unknown: 2
+Apple Unknown: q900n
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1151
+Apple Unknown: 2
+Apple Unknown: 2
+Apple Unknown: 0
+Apple Unknown: 372
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 1
+Apple Unknown: 39
+Apple Unknown: 1212
+Apple Unknown: 2
+Apple Unknown: 201
+Apple Unknown: 852
+Apple Unknown: 8871
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-se-2.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2025:11:22 18:46:54
+Image Generated: 2025:11:22 18:46:54
+Image Digitized: 2025:11:22 18:46:54
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3528652883 5089
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2025:11:22 18:46:54 -> 2026:11:22 18:46:54
+Image Generated: 2025:11:22 18:46:54 -> 2026:11:22 18:46:54
+Image Digitized: 2025:11:22 18:46:54 -> 2026:11:22 18:46:54
+exit: 0
+copy: 4147522781 5089

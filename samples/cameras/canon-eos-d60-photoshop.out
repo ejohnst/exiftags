@@ -31,24 +31,24 @@ Scene Capture Type: Standard
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 212
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1046
 Bytes of JPEG Data: 0
 Exif Version: 2.20
 Image Generated: 2002:10:26 19:26:35
 Image Digitized: 2002:10:26 19:26:35
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 3
 Shutter Speed: 1/30 sec
 Focal Plane Horiz Resolution: 3443 dpi
 Focal Plane Vert Resolution: 3442 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 File Source: Digital Still Camera
 
 Unsupported Properties:

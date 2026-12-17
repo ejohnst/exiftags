@@ -23,7 +23,7 @@ Image Height: 864
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 176
 Compression Scheme: JPEG Compression (Thumbnail)
@@ -32,14 +32,14 @@ Camera Model: DCR-PC110E
 Image Orientation: Top, Left-Hand
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Image Created: 2002:01:20 05:27:07
 Offset to JPEG SOI: 685
 Bytes of JPEG Data: 6003
 Exif Version: 2.10
 Image Generated: 2002:01:20 05:27:07
 Image Digitized: 2002:01:20 05:27:07
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 2
 Interoperability Index: R98
 Interoperability Version: 0100

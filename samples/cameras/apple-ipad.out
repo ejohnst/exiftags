@@ -33,24 +33,24 @@ Scene Capture Type: Standard
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 188
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1040
 Bytes of JPEG Data: 4961
 Exif Version: 2.21
 Image Generated: 2014:09:10 19:52:31
 Image Digitized: 2014:09:10 19:52:31
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/15 sec
 Subject Area: 964, 964, 698, 695
 DateTimeOriginal Second Fraction: 626
 DateTimeDigitized Second Fraction: 626
-Scene Type: Unknown
+Scene Type: Directly Photographed
 Lens Specification: 4.3 mm; f/2.4
 Lens Make: Apple
 Maker Note Version: 0

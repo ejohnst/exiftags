@@ -170,8 +170,8 @@ sigma_ifd(u_int32_t offset, struct tiffmeta *md)
 	 * version of some sort.  For now, we'll ignore it...
 	 */
 
-	if (memcmp("SIGMA\0\0\0", md->btiff + offset, 8) ||
-	    memcmp("FOVEON\0\0", md->btiff + offset, 8))
+	if (!memcmp("SIGMA\0\0\0", md->btiff + offset, 8) ||
+	    !memcmp("FOVEON\0\0", md->btiff + offset, 8))
 		return (readifds(offset + 10, sigma_tags, md));
 
 	exifwarn("Sigma maker note version not supported");

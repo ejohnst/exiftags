@@ -1,0 +1,151 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 16 Pro Max
+Camera Software: 18.1.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 24 mm
+Lens Model: iPhone 16 Pro Max back triple camera 6.765mm f/1.78
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2026:03:30 21:12:49
+Exposure Time: 1/9 sec
+F-Number: f/1.8
+Exposure Program: Normal Program
+ISO Speed Rating: 3200
+Lens Aperture: f/1.8
+Brightness: -5.5 EV
+Exposure Bias: 0.1 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 6.76 mm
+Color Space Information: Uncalibrated
+Image Width: 4032
+Image Height: 3024
+Exposure Mode: Auto
+White Balance: Auto
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 01:12:45.78
+Date (UTC): 2026:03:31
+Capture Type: Manual Focus
+Color Temperature: 5229 K
+Lens: Main
+
+Other Properties:
+
+Resolution Unit: Inches
+Host Computer: iPhone 16 Pro Max
+Exif IFD Pointer: 232
+Exif Version: 2.32
+Image Generated: 2026:03:30 21:12:49
+Image Digitized: 2026:03:30 21:12:49
+DateTime UTC Offset: -04:00
+DateTimeOriginal UTC Offset: -04:00
+DateTimeDigitized UTC Offset: -04:00
+Shutter Speed: 1/9 sec
+Subject Area: 2012, 1508, 2217, 1330
+DateTimeOriginal Second Fraction: 365
+DateTimeDigitized Second Fraction: 365
+Scene Type: Directly Photographed
+Lens Specification: 2.2 - 15.7 mm; f/1.8 - f/2.8
+Lens Make: Apple
+Composite Image: Composite Captured When Shooting
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 19.1
+Maker Note Version: 15
+Auto Exposure Stable: Yes
+Auto Exposure Target: 89
+Auto Exposure Average: 91
+Autofocus Stable: Yes
+Acceleration Vector: -1.020, -0.015, 0.045 g
+Focus Distance Range: 0.24 - 0.54 m
+Image Stabilization Mode: 2
+Photos App Feature Flags: 0
+HDR Headroom: 1.010
+Signal to Noise Ratio: 16.443
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 40
+HDR Gain: 0.633
+Autofocus Measured Depth: 951
+Autofocus Confidence: 100
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 2792
+Manufacturer Notes: 786
+Composite Source Images: 655360
+Composite Source Exposure Times: 2734
+Movement Speed: 0
+Image Direction: 338.6
+Destination Direction: 338.6
+Apple Unknown: 704
+Apple Unknown: 1216
+Apple Unknown: -3
+Apple Unknown: 4
+Apple Unknown: 3
+Apple Unknown: 1360
+Apple Unknown: 2097152
+Apple Unknown: q750n
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1419
+Apple Unknown: 1427
+Apple Unknown: 3
+Apple Unknown: 1
+Apple Unknown: 20480
+Apple Unknown: 10
+Apple Unknown: 9
+Apple Unknown: 2
+Apple Unknown: 8
+Apple Unknown: 0
+Apple Unknown: 128
+Apple Unknown: 0
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 39.7
+Apple Unknown: 1496
+Apple Unknown: 1617
+Apple Unknown: -9
+Apple Unknown: 1660
+Apple Unknown: 0
+Apple Unknown: 2307
+Apple Unknown: 1769
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-16-pro-max.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2026:03:30 21:12:49
+Image Generated: 2026:03:30 21:12:49
+Image Digitized: 2026:03:30 21:12:49
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2500841817 98483
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2026:03:30 21:12:49 -> 2027:03:30 21:12:49
+Image Generated: 2026:03:30 21:12:49 -> 2027:03:30 21:12:49
+Image Digitized: 2026:03:30 21:12:49 -> 2027:03:30 21:12:49
+exit: 0
+copy: 3933084733 98483

@@ -1,0 +1,135 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 14 Pro
+Camera Software: 26.6.2
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 77 mm
+Lens Model: iPhone 14 Pro back triple camera 9mm f/2.8
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2026:09:13 10:40:06
+Exposure Time: 1/99 sec
+F-Number: f/2.8
+Exposure Program: Normal Program
+ISO Speed Rating: 64
+Lens Aperture: f/2.8
+Brightness: 5.0 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 9.00 mm
+Color Space Information: Uncalibrated
+Image Width: 4032
+Image Height: 3024
+Exposure Mode: Auto
+White Balance: Auto
+Digital Zoom Ratio: 1.0
+Capture Type: Scene
+Color Temperature: 5488 K
+Lens: Telephoto
+
+Other Properties:
+
+Resolution Unit: Inches
+Host Computer: iPhone 14 Pro
+Exif IFD Pointer: 236
+Exif Version: 2.32
+Image Generated: 2026:09:13 10:40:06
+Image Digitized: 2026:09:13 10:40:06
+DateTime UTC Offset: -04:00
+DateTimeOriginal UTC Offset: -04:00
+DateTimeDigitized UTC Offset: -04:00
+Shutter Speed: 1/99 sec
+Subject Area: 1294, 2412, 148, 148
+DateTimeOriginal Second Fraction: 572
+DateTimeDigitized Second Fraction: 572
+Scene Type: Directly Photographed
+Lens Specification: 2.2 - 9.0 mm; f/1.8 - f/2.8
+Lens Make: Apple
+Composite Image: Composite
+Maker Note Version: 16
+Auto Exposure Stable: No
+Auto Exposure Target: 195
+Auto Exposure Average: 178
+Autofocus Stable: Yes
+Acceleration Vector: -0.023, -0.990, -0.115 g
+Focus Distance Range: 0.09 - 0.14 m
+Photos App Feature Flags: 0
+HDR Headroom: 0.558
+Signal to Noise Ratio: 36.184
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 61
+HDR Gain: 0.000
+Autofocus Measured Depth: 1491
+Autofocus Confidence: 0
+Lens Focal Length (35mm Equiv): 77 mm
+
+Unsupported Properties:
+
+Unknown: 512
+Unknown: 512
+Manufacturer Notes: 778
+Apple Unknown: 692
+Apple Unknown: 1204
+Apple Unknown: 2
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 1348
+Apple Unknown: 8194
+Apple Unknown: q825s
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1407
+Apple Unknown: 1415
+Apple Unknown: 3
+Apple Unknown: 1
+Apple Unknown: 4169
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 118
+Apple Unknown: 0
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 1476
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 32.3
+Apple Unknown: 1558
+Apple Unknown: 1679
+Apple Unknown: -3
+Apple Unknown: 2
+Apple Unknown: 0
+Apple Unknown: 1811
+Apple Unknown: 6510
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-14-pro.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2026:09:13 10:40:06
+Image Generated: 2026:09:13 10:40:06
+Image Digitized: 2026:09:13 10:40:06
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2846591144 6835
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2026:09:13 10:40:06 -> 2027:09:13 10:40:06
+Image Generated: 2026:09:13 10:40:06 -> 2027:09:13 10:40:06
+Image Digitized: 2026:09:13 10:40:06 -> 2027:09:13 10:40:06
+exit: 0
+copy: 4192231298 6835

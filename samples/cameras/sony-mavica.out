@@ -26,7 +26,7 @@ Image Height: 1200
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 224
 Compression Scheme: JPEG Compression (Thumbnail)
@@ -35,14 +35,14 @@ Camera Model: MAVICA
 Image Orientation: Top, Left-Hand
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Image Created: 2000:08:01 10:21:46
 Offset to JPEG SOI: 797
 Bytes of JPEG Data: 2543
 Exif Version: 2.10
 Image Generated: 2000:08:01 10:21:46
 Image Digitized: 2000:08:01 10:21:46
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 2
 File Source: Digital Still Camera
 Scene Type: Directly Photographed

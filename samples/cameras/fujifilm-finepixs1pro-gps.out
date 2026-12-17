@@ -33,23 +33,23 @@ Geodetic Survey Data: WGS84
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Black and White Ref Point Values: 0
 Exif IFD Pointer: 376
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1038
 Bytes of JPEG Data: 3662
 Exif Version: 2.00
 Image Generated: 2002:07:13 15:58:28
 Image Digitized: 2002:07:13 15:58:28
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Focal Plane Horiz Resolution: 12 dpi
 Focal Plane Vert Resolution: 12 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 File Source: Other
 Scene Type: Unknown
 GPS Info Version: 2.0.0.0

@@ -27,19 +27,19 @@ Image Adjustment: Normal
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 270
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1000
 Bytes of JPEG Data: 3916
 Exif Version: 2.00
 Image Generated: 0000:00:00 00:00:00
 Image Digitized: 0000:00:00 00:00:00
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 2
 File Source: Digital Still Camera
 

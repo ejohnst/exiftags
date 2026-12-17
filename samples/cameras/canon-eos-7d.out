@@ -44,13 +44,12 @@ Flash Mode: External Flash
 Compression Setting: Fine
 Macro Mode: Normal
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 288
+Sensor ISO Speed: 1600
 Color Matrix: 34
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chromaticities of Primary Colors: 0.6
 Color Space Xform Matrix Coeff's: 0.3
 Chrominance Comp Positioning: Co-Sited
@@ -58,7 +57,7 @@ Exif IFD Pointer: 348
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 8936
 Bytes of JPEG Data: 5162
 ISO Speed Rating: 1600
@@ -67,7 +66,7 @@ Recommended Exposure Index: 1600
 Exif Version: 2.30
 Image Generated: 2014:05:24 16:10:35
 Image Digitized: 2014:05:24 16:10:35
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/64 sec
 Metering Mode: Pattern
 DateTime Second Fraction: 00
@@ -75,7 +74,7 @@ DateTimeOriginal Second Fraction: 00
 DateTimeDigitized Second Fraction: 00
 Focal Plane Horiz Resolution: 5715 dpi
 Focal Plane Vert Resolution: 5808 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 White Balance: Auto
 Owner Name: 
 Body Serial Number: 0000000000
@@ -90,6 +89,7 @@ Canon Tag1 Length: 98
 Subject Distance: Unknown
 Flash Bias: 0.00 EV
 Sequence Number: 0
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 68
 Image Type: Canon EOS 7D
 Owner Name: 

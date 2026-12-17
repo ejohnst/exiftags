@@ -43,11 +43,11 @@ Exposure Time: 233/500000 sec
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 235
 Image Width: 250
-Resolution Unit: i
+Resolution Unit: Inches
 Image Height: 187
 Vertical Resolution: 72 dpi
 Image Orientation: Top, Left-Hand
@@ -65,7 +65,7 @@ Scene Type: Directly Photographed
 Digital Zoom Ratio: 1
 Shutter Speed: 1/2150 sec
 Image Generated: 2016:06:22 15:39:33
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Exif Version: 2.10
 
 Unsupported Properties:

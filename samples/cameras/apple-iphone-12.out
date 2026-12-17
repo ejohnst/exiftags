@@ -1,0 +1,146 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 12
+Camera Software: 17.2.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 39 mm
+Lens Model: iPhone 12 back dual wide camera 4.2mm f/1.6
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2024:02:11 12:03:01
+Exposure Time: 1/60 sec
+F-Number: f/1.6
+Exposure Program: Normal Program
+ISO Speed Rating: 250
+Lens Aperture: f/1.6
+Brightness: 1.8 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 4.20 mm
+Color Space Information: Uncalibrated
+Image Width: 2048
+Image Height: 1560
+Exposure Mode: Auto
+White Balance: Auto
+Digital Zoom Ratio: 1.5
+Scene Capture Type: Standard
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 17:02:57
+Date (UTC): 2024:02:11
+Capture Type: Scene
+Color Temperature: 4408 K
+Lens: Main
+
+Other Properties:
+
+Resolution Unit: Inches
+Host Computer: iPhone 12
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 228
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: Inches
+Offset to JPEG SOI: 2792
+Bytes of JPEG Data: 10904
+Exif Version: 2.32
+Image Generated: 2024:02:11 12:03:01
+Image Digitized: 2024:02:11 12:03:01
+DateTime UTC Offset: -05:00
+DateTimeOriginal UTC Offset: -05:00
+DateTimeDigitized UTC Offset: -05:00
+Meaning of Each Comp: Y, Cb, Cr
+Shutter Speed: 1/60 sec
+Subject Area: 2008, 1510, 2323, 1391
+DateTimeOriginal Second Fraction: 378
+DateTimeDigitized Second Fraction: 378
+Scene Type: Directly Photographed
+Lens Specification: 1.5 - 4.2 mm; f/1.6 - f/2.4
+Lens Make: Apple
+Composite Image: Composite
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 35
+Maker Note Version: 14
+Auto Exposure Stable: Yes
+Auto Exposure Target: 196
+Auto Exposure Average: 198
+Autofocus Stable: Yes
+Acceleration Vector: 1.000, 0.009, 0.096 g
+Focus Distance Range: 0.30 - 1.89 m
+Photos App Feature Flags: 0
+HDR Headroom: 0.500
+Signal to Noise Ratio: 34.581
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 45
+HDR Gain: 0.000
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 2388
+Manufacturer Notes: 806
+Supported FlashPix Version: 808529968
+Movement Speed: 0
+Image Direction: 142.1
+Destination Direction: 142.1
+Apple Unknown: 536
+Apple Unknown: 1048
+Apple Unknown: 21
+Apple Unknown: 4
+Apple Unknown: 1
+Apple Unknown: 1192
+Apple Unknown: 8194
+Apple Unknown: q825s
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1251
+Apple Unknown: 1259
+Apple Unknown: 3
+Apple Unknown: 1
+Apple Unknown: 12288
+Apple Unknown: 5
+Apple Unknown: 4
+Apple Unknown: 301
+Apple Unknown: 4
+Apple Unknown: 2557959
+Apple Unknown: 0
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 32.4
+Apple Unknown: 1328
+Apple Unknown: 1449
+Apple Unknown: 5
+Apple Unknown: 1
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-12.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2024:02:11 12:03:01
+Image Generated: 2024:02:11 12:03:01
+Image Digitized: 2024:02:11 12:03:01
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3927877518 13731
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2024:02:11 12:03:01 -> 2025:02:11 12:03:01
+Image Generated: 2024:02:11 12:03:01 -> 2025:02:11 12:03:01
+Image Digitized: 2024:02:11 12:03:01 -> 2025:02:11 12:03:01
+exit: 0
+copy: 1558753142 13731

@@ -1,0 +1,153 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 17 Pro
+Camera Software: 27.0.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 24 mm
+Lens Model: iPhone 17 Pro back triple camera 6.765mm f/1.78
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2026:10:10 13:58:18
+Exposure Time: 1/60 sec
+F-Number: f/1.8
+Exposure Program: Normal Program
+ISO Speed Rating: 800
+Lens Aperture: f/1.8
+Brightness: 0.3 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 6.76 mm
+Color Space Information: Uncalibrated
+Image Width: 5712
+Image Height: 4284
+Exposure Mode: Auto
+White Balance: Auto
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 18:58:18
+Date (UTC): 2026:10:10
+Capture Type: Scene
+Color Temperature: 4622 K
+Lens: Main
+
+Other Properties:
+
+Resolution Unit: Inches
+Host Computer: iPhone 17 Pro
+Exif IFD Pointer: 248
+Exif Version: 2.32
+Image Generated: 2026:10:10 13:58:18
+Image Digitized: 2026:10:10 13:58:18
+DateTime UTC Offset: -05:00
+DateTimeOriginal UTC Offset: -05:00
+DateTimeDigitized UTC Offset: -05:00
+Shutter Speed: 1/60 sec
+Subject Area: 2242, 3001, 628, 630
+DateTimeOriginal Second Fraction: 594
+DateTimeDigitized Second Fraction: 594
+Scene Type: Directly Photographed
+Lens Specification: 6.8 - 16.9 mm; f/1.8 - f/2.8
+Lens Make: Apple
+Composite Image: Composite
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 7.5
+Maker Note Version: 17
+Auto Exposure Stable: Yes
+Auto Exposure Target: 191
+Auto Exposure Average: 192
+Autofocus Stable: Yes
+Acceleration Vector: -0.024, -0.978, -0.174 g
+Focus Distance Range: 0.72 - 1.40 m
+Content ID: 00000000-0000-0000-0000-000000000000
+Luminance Noise Amplitude: 0.023
+Photos App Feature Flags: 1
+HDR Headroom: 0.990
+Signal to Noise Ratio: 34.483
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 72
+HDR Gain: 0.001
+Autofocus Measured Depth: 86
+Autofocus Confidence: 100
+Lens Focal Length (35mm Equiv): 24 mm
+
+Unsupported Properties:
+
+Unknown: 640
+Unknown: 896
+GPS Info IFD Pointer: 2792
+Manufacturer Notes: 778
+Movement Speed: 10340/129593
+Image Direction: 358.3
+Destination Direction: 358.3
+Apple Unknown: 728
+Apple Unknown: 1240
+Apple Unknown: -3
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 1421
+Apple Unknown: 19013666
+Apple Unknown: q750n
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1488
+Apple Unknown: 1496
+Apple Unknown: 3
+Apple Unknown: 1
+Apple Unknown: 87
+Apple Unknown: 8
+Apple Unknown: 1
+Apple Unknown: 174
+Apple Unknown: 0
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 40.4
+Apple Unknown: 1565
+Apple Unknown: 1694
+Apple Unknown: -6
+Apple Unknown: 2
+Apple Unknown: 1737
+Apple Unknown: 181
+Apple Unknown: 2307
+Apple Unknown: 1840
+Apple Unknown: 13479
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-17-pro.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2026:10:10 13:58:18
+Image Generated: 2026:10:10 13:58:18
+Image Digitized: 2026:10:10 13:58:18
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1225862702 7341
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2026:10:10 13:58:18 -> 2027:10:10 13:58:18
+Image Generated: 2026:10:10 13:58:18 -> 2027:10:10 13:58:18
+Image Digitized: 2026:10:10 13:58:18 -> 2027:10:10 13:58:18
+exit: 0
+copy: 1569400028 7341

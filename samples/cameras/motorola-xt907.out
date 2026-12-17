@@ -35,7 +35,7 @@ Sharpness: Soft
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 174
 Image Width: 512
@@ -43,13 +43,13 @@ Image Height: 384
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1022
 Bytes of JPEG Data: 40182
 Exif Version: 2.20
 Image Generated: 2016:06:23 08:37:39
 Image Digitized: 2016:06:23 08:37:39
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/910 sec
 Digital Zoom Ratio: 1
 Interoperability Index: R98

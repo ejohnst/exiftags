@@ -1,0 +1,129 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 15
+Camera Software: 26.5
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 26 mm
+Lens Model: iPhone 15 back dual wide camera 5.96mm f/1.6
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2026:06:06 09:56:14
+Exposure Time: 1/1845 sec
+F-Number: f/1.6
+Exposure Program: Normal Program
+ISO Speed Rating: 50
+Lens Aperture: f/1.6
+Brightness: 8.8 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 5.96 mm
+Color Space Information: Uncalibrated
+Image Width: 5712
+Image Height: 4284
+Exposure Mode: Auto
+White Balance: Auto
+Capture Type: Scene
+Color Temperature: 5334 K
+Lens: Main
+
+Other Properties:
+
+Resolution Unit: Inches
+Host Computer: iPhone 15
+Exif IFD Pointer: 226
+Exif Version: 2.32
+Image Generated: 2026:06:06 09:56:14
+Image Digitized: 2026:06:06 09:56:14
+DateTime UTC Offset: -04:00
+DateTimeOriginal UTC Offset: -04:00
+DateTimeDigitized UTC Offset: -04:00
+Shutter Speed: 1/1845 sec
+Subject Area: 2853, 2140, 3142, 1881
+DateTimeOriginal Second Fraction: 751
+DateTimeDigitized Second Fraction: 751
+Scene Type: Directly Photographed
+Lens Specification: 1.5 - 6.0 mm; f/1.6 - f/2.4
+Lens Make: Apple
+Composite Image: Composite
+Maker Note Version: 16
+Auto Exposure Stable: Yes
+Auto Exposure Target: 180
+Auto Exposure Average: 187
+Autofocus Stable: Yes
+Acceleration Vector: -0.996, 0.014, -0.113 g
+Focus Distance Range: 0.49 - 0.75 m
+Content ID: 00000000-0000-0000-0000-000000000000
+Photos App Feature Flags: 0
+HDR Headroom: 1.010
+Signal to Noise Ratio: 59.346
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 64
+HDR Gain: 1.549
+Lens Focal Length (35mm Equiv): 26 mm
+
+Unsupported Properties:
+
+Unknown: 640
+Unknown: 896
+Manufacturer Notes: 756
+Apple Unknown: 632
+Apple Unknown: 1144
+Apple Unknown: -3
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 1325
+Apple Unknown: 139266
+Apple Unknown: q750n
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1384
+Apple Unknown: 1392
+Apple Unknown: 3
+Apple Unknown: 1
+Apple Unknown: 33523
+Apple Unknown: 4
+Apple Unknown: 128
+Apple Unknown: 0
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 1453
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 38.0
+Apple Unknown: 1535
+Apple Unknown: 1656
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 0
+Apple Unknown: 2308
+Apple Unknown: 3845
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-15.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2026:06:06 09:56:14
+Image Generated: 2026:06:06 09:56:14
+Image Digitized: 2026:06:06 09:56:14
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1987138901 6779
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2026:06:06 09:56:14 -> 2027:06:06 09:56:14
+Image Generated: 2026:06:06 09:56:14 -> 2027:06:06 09:56:14
+Image Digitized: 2026:06:06 09:56:14 -> 2027:06:06 09:56:14
+exit: 0
+copy: 3092682233 6779

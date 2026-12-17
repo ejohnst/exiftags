@@ -46,15 +46,14 @@ Flash Mode: Off
 Compression Setting: Unknown
 Macro Mode: Normal
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 300
+Sensor ISO Speed: 2075
 Color Matrix: 33
 
 Other Properties:
 
 Image Data Location: 60888
 Bytes per Compressed Strip: 2550651
-Resolution Unit: i
+Resolution Unit: Inches
 Exif IFD Pointer: 434
 Offset to JPEG SOI: 48684
 Bytes of JPEG Data: 12203
@@ -75,7 +74,7 @@ ISO Speed Rating: 2000
 Exif Version: 2.21
 Image Generated: 2010:09:25 14:29:13
 Image Digitized: 2010:09:25 14:29:13
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/41 sec
 Metering Mode: Pattern
 DateTime Second Fraction: 33
@@ -83,7 +82,7 @@ DateTimeOriginal Second Fraction: 33
 DateTimeDigitized Second Fraction: 33
 Focal Plane Horiz Resolution: 4286 dpi
 Focal Plane Vert Resolution: 4356 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 White Balance: Auto
 GPS Info Version: 2.2.0.0
 Lens Size: 28.00 mm
@@ -95,6 +94,7 @@ Canon Tag1 Length: 98
 Subject Distance: Unknown
 Flash Bias: 0.00 EV
 Sequence Number: 0
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 68
 Image Type: Canon EOS 7D
 Owner Name: 

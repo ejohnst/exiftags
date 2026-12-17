@@ -51,6 +51,7 @@
 
 #define EXIF_T_EXIFIFD		0x8769
 #define EXIF_T_GPSIFD		0x8825
+#define EXIF_T_COMPCONFIG	0x9101
 #define EXIF_T_MAKERNOTE	0x927c
 #define EXIF_T_INTEROP		0xa005
 
@@ -129,6 +130,7 @@ struct ifdoff {
 
 extern struct fieldtype ftypes[];
 extern struct descrip ucomment[];
+extern struct descrip compconfig[];
 extern struct descrip flash_fire[];
 extern struct descrip flash_return[];
 extern struct descrip flash_mode[];

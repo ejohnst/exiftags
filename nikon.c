@@ -216,7 +216,7 @@ static struct exiftag nikon_tags1[] = {
 	  "Flash Setting", NULL },
 	{ 0x0009, TIFF_ASCII, 0, ED_IMG, "NikonAutoFlash",
 	  "Auto Flash Mode", NULL },
-	{ 0x000b, TIFF_SSHORT, 1, ED_UNK, "NikonWhiteBalBias",
+	{ 0x000b, TIFF_SSHORT, 0, ED_UNK, "NikonWhiteBalBias",
 	  "White Balance Bias", NULL },
 	{ 0x000f, TIFF_ASCII, 0, ED_IMG, "NikonISOSelect",
 	  "ISO Selection", NULL },
@@ -318,6 +318,7 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 	char *c1, *c2, *c3;
 	int32_t sn, sd;
 	char buf[5];
+	unsigned char b[4];
 
 	switch (prop->tag) {
 
@@ -366,13 +367,16 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 		prop->override = EXIF_T_WHITEBAL;
 		break;
 
-	/* Flash [bracket] compensation.  Four values here; we only know one. */
+	/*
+	 * Flash [bracket] compensation.  Four bytes here; we only know the
+	 * first, a signed number of sixths.
+	 */
 
 	case 0x0012:
 	case 0x0018:
+		byte4exif(prop->value, b, t->mkrmd.order);
 		exifstralloc(&prop->str, 10);
-		snprintf(prop->str, 9, "%.1f EV",
-		    (int16_t)(prop->value >> 24) / 6.0);
+		snprintf(prop->str, 9, "%.1f EV", (signed char)b[0] / 6.0);
 		break;
 
 	/* AE bracket compensation. */
@@ -398,7 +402,7 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 
 	case 0x0083:
 		prop->str = finddescr(nikon_lenstype,
-		    (u_int16_t)((prop->value >> 24) & 0xff));
+		    (u_int16_t)(prop->value & 0xff));
 		break;
 
 	/* Lens range. */
@@ -535,9 +539,7 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 
 	case 0x0089:
 		/* XXX Shouldn't be necessary. */
-		if (prop->type == TIFF_BYTE)
-			prop->value = (prop->value >> 24) & 0xff;
-		else if (prop->type == TIFF_SHORT)
+		if (prop->type == TIFF_SHORT)
 			prop->value = (prop->value >> 8) & 0xff;
 
 		/* Bits 0 & 1. */
@@ -599,7 +601,7 @@ nikon_prop1(struct exifprop *prop, struct exiftags *t)
 
 	case 0x0094:
 		c1 = NULL;
-		switch (prop->value) {
+		switch ((int16_t)prop->value) {
 		case -3:
 			c1 = "Black & White";
 			exifstralloc(&prop->str, strlen(c1) + 1);

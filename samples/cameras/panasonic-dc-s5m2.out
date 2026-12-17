@@ -50,14 +50,14 @@ Noise Reduction: Standard
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 778
 Compression Scheme: JPEG Compression (Thumbnail)
 Image Orientation: Top, Left-Hand
 Horizontal Resolution: 180 dpi
 Vertical Resolution: 180 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 32244
 Bytes of JPEG Data: 7550
 Chrominance Comp Positioning: Co-Sited
@@ -69,7 +69,7 @@ Image Digitized: 2025:05:04 17:41:40
 DateTime UTC Offset: +01:00
 DateTimeOriginal UTC Offset: +01:00
 DateTimeDigitized UTC Offset: +01:00
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 2
 Comment: 
 DateTime Second Fraction: 731

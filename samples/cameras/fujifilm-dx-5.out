@@ -16,7 +16,7 @@ Flash: Flash
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chromaticities of Primary Colors: 0.6
 Color Space Xform Matrix Coeff's: 0.3
 Chrominance Comp Positioning: Co-Sited
@@ -34,14 +34,14 @@ Bytes per Compressed Strip: 9600
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
 Image Data Arrangement: Chunky Format
-Resolution Unit: i
+Resolution Unit: Inches
 Color Space Xform Matrix Coeff's: 0.3
 Chrominance Comp Samp Ratio: YCbCr4:2:0
 Chrominance Comp Positioning: Co-Sited
 Black and White Ref Point Values: 0
 Exif Version: 1.10
 Image Generated:     :  :     :  :
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 1.4
 
 Unsupported Properties:

@@ -47,14 +47,14 @@ Noise Reduction: Standard
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 634
 Compression Scheme: JPEG Compression (Thumbnail)
 Image Orientation: Top, Left-Hand
 Horizontal Resolution: 180 dpi
 Vertical Resolution: 180 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 9716
 Bytes of JPEG Data: 6777
 Chrominance Comp Positioning: Co-Sited
@@ -62,7 +62,7 @@ Sensitivity Type: Standard Output Sensitivity
 Exif Version: 2.30
 Image Generated: 2015:04:05 11:42:46
 Image Digitized: 2015:04:05 11:42:46
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 4
 File Source: Digital Still Camera
 Scene Type: Directly Photographed

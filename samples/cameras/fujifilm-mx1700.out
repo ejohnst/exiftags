@@ -29,25 +29,25 @@ Image Height: 480
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 258
 Compression Scheme: JPEG Compression (Thumbnail)
 Image Orientation: Top, Left-Hand
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 856
 Bytes of JPEG Data: 4354
 Chrominance Comp Positioning: Co-Sited
 Exif Version: 2.10
 Image Generated: 2000:09:02 14:30:10
 Image Digitized: 2000:09:02 14:30:10
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 2
 Focal Plane Horiz Resolution: 1087 dpcm
 Focal Plane Vert Resolution: 1087 dpcm
-Focal Plane Res Unit: cm
+Focal Plane Res Unit: Centimeters
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
 Interoperability Index: R98

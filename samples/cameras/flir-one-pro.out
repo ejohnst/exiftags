@@ -1,0 +1,88 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Teledyne FLIR
+Camera Model: FLIR ONE Pro (gen 3)
+Camera Software: Common_fileformat
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2024:12:26 11:02:59
+Subject Distance: 1.00 m
+Color Space Information: sRGB
+Image Width: 1080
+Image Height: 1440
+Unique Image ID: 00000000000000000000000000000000
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 16:02:59
+Geodetic Survey Data: WGS84
+Date (UTC): 2024:12:26
+
+Other Properties:
+
+Resolution Unit: Inches
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 236
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: Inches
+Offset to JPEG SOI: 2115
+Bytes of JPEG Data: 1359
+Image Generated: 2024:12:26 11:02:59
+Image Digitized: 2024:12:26 11:02:59
+Meaning of Each Comp: Cr, Cb, Y
+Digital Zoom Ratio: 1
+GPS Info Version: 2.2.0.0
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Image Direction Ref: Magnetic North
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 1734
+Manufacturer Notes: 434
+GPS Degree of Precision: 0
+Image Direction: 0
+stderr:
+./exiftags: field type mismatch (ExifVersion)
+./exiftags: maker note not supported
+./exiftags: field type mismatch (FlashPixVersion)
+exit: 0
+$ exifcom -v
+stderr:
+./exifcom: field type mismatch (ExifVersion)
+./exifcom: field type mismatch (FlashPixVersion)
+samples/cameras/flir-one-pro.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2024:12:26 11:02:59
+Image Generated: 2024:12:26 11:02:59
+Image Digitized: 2024:12:26 11:02:59
+stderr:
+./exiftime: field type mismatch (ExifVersion)
+./exiftime: field type mismatch (FlashPixVersion)
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: field type mismatch (ExifVersion)
+./exifcom: field type mismatch (FlashPixVersion)
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 4020350596 3508
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2024:12:26 11:02:59 -> 2025:12:26 11:02:59
+Image Generated: 2024:12:26 11:02:59 -> 2025:12:26 11:02:59
+Image Digitized: 2024:12:26 11:02:59 -> 2025:12:26 11:02:59
+stderr:
+./exiftime: field type mismatch (ExifVersion)
+./exiftime: field type mismatch (FlashPixVersion)
+exit: 0
+copy: 2803559255 3508

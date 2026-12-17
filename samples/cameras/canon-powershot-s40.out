@@ -44,31 +44,30 @@ Compression Setting: Superfine
 Macro Mode: Normal
 Subject Distance: 3.780 m
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 128
+Sensor ISO Speed: 50
 Image Number: 100-0008
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 196
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 180 dpi
 Vertical Resolution: 180 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 2036
 Bytes of JPEG Data: 3477
 Exif Version: 2.20
 Image Generated: 2002:12:12 20:03:26
 Image Digitized: 2002:12:12 20:03:26
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 5
 Shutter Speed: 1/8 sec
 Metering Mode: Pattern
 Focal Plane Horiz Resolution: 22160 dpi
 Focal Plane Vert Resolution: 22160 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 File Source: Digital Still Camera
 White Balance: Auto
 Base Zoom Resolution: 2272
@@ -78,6 +77,7 @@ Self-Timer Length: 0 sec
 Canon Tag1 Length: 80
 Flash Bias: 0.00 EV
 Sequence Number: 0
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 54
 Image Type: IMG:PowerShot S40 JPEG
 Interoperability Index: R98

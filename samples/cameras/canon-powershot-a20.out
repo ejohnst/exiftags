@@ -38,31 +38,30 @@ Compression Setting: Fine
 Macro Mode: Normal
 Sequence Number: 1
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 143
+Sensor ISO Speed: 69
 Image Number: 320-2023
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 196
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 180 dpi
 Vertical Resolution: 180 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1524
 Bytes of JPEG Data: 4150
 Exif Version: 2.10
 Image Generated: 2001:04:21 11:06:44
 Image Digitized: 2001:04:21 11:06:44
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 3
 Shutter Speed: 1/251 sec
 Metering Mode: Pattern
 Focal Plane Horiz Resolution: 7766 dpi
 Focal Plane Vert Resolution: 7741 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 File Source: Digital Still Camera
 Base Zoom Resolution: 1600
 Zoomed Resolution: 1600
@@ -73,6 +72,7 @@ Self-Timer Length: 0 sec
 Canon Tag1 Length: 76
 Subject Distance: 156.860 m
 Flash Bias: 0.00 EV
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 52
 Image Type: ST*:Stitch assist mode
 Owner Name: 

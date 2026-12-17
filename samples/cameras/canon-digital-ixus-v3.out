@@ -34,29 +34,27 @@ Flash Mode: Off
 Compression Setting: Unknown
 Macro Mode: Normal
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 0
 Image Number: 100-0073
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 196
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 180 dpi
 Vertical Resolution: 180 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1310
 Bytes of JPEG Data: 7932
 Exif Version: 2.20
 Image Generated: 2002:11:23 21:24:23
 Image Digitized: 2002:11:23 21:24:23
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/2 sec
 Focal Plane Horiz Resolution: 9893 dpi
 Focal Plane Vert Resolution: 9846 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 Base Zoom Resolution: 2048
 Zoomed Resolution: 2048
 Exposure Mode: Easy Shooting
@@ -66,6 +64,8 @@ Canon Tag1 Length: 92
 Subject Distance: Unknown
 Flash Bias: 0.00 EV
 Sequence Number: 0
+Exposure Compensation: 0.00 EV
+Sensor ISO Speed: 0
 Canon Tag4 Length: 66
 Image Type: IMG:DIGITAL IXUS v3 JPEG
 Owner Name: 

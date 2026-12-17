@@ -25,7 +25,7 @@ Image Height: 872
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chromaticities of Primary Colors: 0.6
 Color Space Xform Matrix Coeff's: 0.3
 Chrominance Comp Positioning: Centered
@@ -34,16 +34,16 @@ Exif IFD Pointer: 386
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 862
 Bytes of JPEG Data: 1521
 Exif Version: 2.00
 Image Generated: 2000:03:11 01:29:41
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 1.5
 Focal Plane Horiz Resolution: 5770 dpi
 Focal Plane Vert Resolution: 5770 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 
 Unsupported Properties:
 

@@ -41,30 +41,29 @@ Flash Mode: Off
 Compression Setting: Normal
 Macro Mode: Unknown
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 160
+Sensor ISO Speed: 100
 Camera Actuations: 1695
 Color Matrix: 1
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 196
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 3886
 Bytes of JPEG Data: 7800
 Exif Version: 2.20
 Image Generated: 2003:01:31 09:10:05
 Image Digitized: 2003:01:31 09:10:05
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/83 sec
 Focal Plane Horiz Resolution: 2886 dpi
 Focal Plane Vert Resolution: 2885 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 White Balance: Auto
 Lens Size: 24.00 mm
 Base Zoom Resolution: 0
@@ -75,6 +74,7 @@ Canon Tag1 Length: 92
 Subject Distance: Unknown
 Flash Bias: 0.00 EV
 Sequence Number: 0
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 66
 Image Type: Canon EOS-1DS
 Image Number: 000-0000

@@ -38,36 +38,36 @@ Compression Setting: Fine
 Macro Mode: Normal
 Sequence Number: 1
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 140
+Sensor ISO Speed: 65
 Image Number: 101-0163
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 184
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 180 dpi
 Vertical Resolution: 180 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1524
 Bytes of JPEG Data: 5342
 Exif Version: 2.10
 Image Generated: 2001:06:09 15:17:32
 Image Digitized: 2001:06:09 15:17:32
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 3
 Shutter Speed: 1/350 sec
 Metering Mode: Center Weighted Average
 Focal Plane Horiz Resolution: 3106 dpi
 Focal Plane Vert Resolution: 3096 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 File Source: Digital Still Camera
 ISO Speed Rating: Unknown
 Digital Zoom: None
 Self-Timer Length: 0 sec
 Canon Tag1 Length: 38
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 30
 Image Type: IMG:JPEG file
 Interoperability Index: R98

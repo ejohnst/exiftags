@@ -38,7 +38,7 @@ Image Data Location: 328
 Number of Components: 3
 Number of Rows Per Strip: 1
 Bytes per Compressed Strip: 10696
-Resolution Unit: i
+Resolution Unit: Inches
 Exif IFD Pointer: 40380
 Exif Version: 2.21
 Image Generated: 2010:09:26 06:57:03
@@ -48,7 +48,7 @@ DateTimeOriginal Second Fraction: 29
 DateTimeDigitized Second Fraction: 29
 Focal Plane Horiz Resolution: 4286 dpi
 Focal Plane Vert Resolution: 4356 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 
 Unsupported Properties:
 

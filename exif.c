@@ -115,6 +115,9 @@ readtag(struct field *afield, int ifdseq, struct ifd *dir, struct exiftags *t,
 	if ((prop->type == TIFF_SHORT || prop->type == TIFF_SSHORT) &&
 	    prop->count <= 1)
 		prop->value = exif2byte(afield->value, dir->md.order);
+	else if ((prop->type == TIFF_BYTE || prop->type == TIFF_SBYTE ||
+	    prop->type == TIFF_UNDEF) && prop->count <= 1)
+		prop->value = afield->value[0];
 	else
 		prop->value = exif4byte(afield->value, dir->md.order);
 
@@ -141,7 +144,10 @@ readtag(struct field *afield, int ifdseq, struct ifd *dir, struct exiftags *t,
 
 	for (j = 0; ftypes[j].type && ftypes[j].type != prop->type; j++);
 	if (!ftypes[j].type) {
-		exifwarn2("unknown TIFF field type; discarding", prop->name);
+		/* No type and no count is an empty entry; nothing lost. */
+		if (prop->type || prop->count)
+			exifwarn2("unknown TIFF field type; discarding",
+			    prop->name);
 		free(prop);
 		return;
 	}
@@ -341,7 +347,8 @@ postprop(struct exifprop *prop, struct exiftags *t)
 		if (!(val = exif4byte(t->md.btiff + prop->value + 4, o)))
 			break;
 		val = exif4byte(t->md.btiff + prop->value, o) / val;
-		snprintf(prop->str, 31, "%d dp%s", val, tmpprop->str);
+		snprintf(prop->str, 31, "%d dp%s", val, tmpprop->value == 2 ?
+		    "i" : (tmpprop->value == 3 ? "cm" : ""));
 		prop->str[31] = '\0';
 		break;
 
@@ -355,9 +362,19 @@ postprop(struct exifprop *prop, struct exiftags *t)
 		fval = (float)exif4sbyte(t->md.btiff + prop->value, o) /
 		    (float)exif4sbyte(t->md.btiff + prop->value + 4, o);
 		if (isnan(fval)) fval = 0;
-		/* 1 / (2^speed) */
-		snprintf(prop->str, 31, "1/%d",
-		    (int)floor(pow(2, (double)fval) + 0.5));
+		/*
+		 * 1 / (2^speed), or seconds for a 1s and longer.  A value
+		 * far out of range is invalid (super long exposure).
+		 */
+		if (fval >= 0.5 && fval < 31)
+			snprintf(prop->str, 31, "1/%d",
+			    (int)floor(pow(2, (double)fval) + 0.5));
+		else if (fval < 0.5 && fval > -31)
+			snprintf(prop->str, 31, "%.1f", pow(2, -(double)fval));
+		else {
+			prop->lvl = ED_BAD;
+			break;
+		}
 		prop->str[31] = '\0';
 		/* FALLTHROUGH */
 
@@ -566,6 +583,18 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 
 	if (prop->lvl == ED_BAD)
 		return;
+
+	/* The component configuration is four bytes, one per component. */
+
+	if (prop->tagset == tags && prop->tag == EXIF_T_COMPCONFIG) {
+		byte4exif(prop->value, (unsigned char *)buf, o);
+		exifstralloc(&prop->str, 32);
+		for (i = 0; i < 4; i++)
+			if (buf[i])
+				catdescr(prop->str, compconfig,
+				    (unsigned char)buf[i], 32);
+		return;
+	}
 
 	/* Set description if we have a lookup table. */
 
@@ -809,6 +838,7 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 		if (prop->count < 5) {
 			exifstralloc(&prop->str, 5);
 			byte4exif(prop->value, (unsigned char *)prop->str, o);
+			prop->str[prop->count] = '\0';
 			return;
 		}
 
@@ -874,12 +904,12 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 		for (i = 0; i < prop->count; i++) {
 			if (prop->type == TIFF_SHORT)
 				snprintf(prop->str + strlen(prop->str),
-				    len - strlen(prop->str) - 1, "%d, ",
+				    len - strlen(prop->str), "%d, ",
 				    exif2byte(btiff + prop->value +
 				    (i * 2), o));
 			else
 				snprintf(prop->str + strlen(prop->str),
-				    len - strlen(prop->str) - 1, "%d, ",
+				    len - strlen(prop->str), "%d, ",
 				    exif2sbyte(btiff + prop->value +
 				    (i * 2), o));
 		}

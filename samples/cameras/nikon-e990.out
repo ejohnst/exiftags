@@ -37,19 +37,19 @@ Auto Focus: Center
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 284
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 300 dpi
 Vertical Resolution: 300 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 4084
 Bytes of JPEG Data: 8680
 Exif Version: 2.10
 Image Generated: 2000:12:30 10:18:16
 Image Digitized: 2000:12:30 10:18:16
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 3
 File Source: Digital Still Camera
 Scene Type: Directly Photographed

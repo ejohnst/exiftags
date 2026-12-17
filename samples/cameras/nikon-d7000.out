@@ -53,7 +53,7 @@ Camera Actuations: 63705
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Photographer: 
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 338
@@ -64,7 +64,7 @@ Sensitivity Type: Recommended Exposure Index
 Exif Version: 2.30
 Image Generated: 2016:08:17 14:12:39
 Image Digitized: 2016:08:17 14:12:39
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 4
 Comment: 
 DateTime Second Fraction: 59
@@ -76,7 +76,7 @@ White Balance: Auto
 Digital Zoom Ratio: 1
 GPS Info Version: 2.3.0.0
 Nikon Note Version: 2.10
-Flash Used: No
+Flash Used: Fired
 Digital Vari-Program: 
 Interoperability Index: R98
 Interoperability Version: 0100
@@ -123,8 +123,6 @@ Nikon Unknown: 11138
 Nikon Unknown: 11170
 Nikon Unknown: 16711680
 Nikon Unknown: 11342
-stderr:
-./exiftags: field count mismatch (NikonWhiteBalBias)
 exit: 0
 $ exifcom -v
 Supported Length: 36

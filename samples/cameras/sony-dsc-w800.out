@@ -36,7 +36,7 @@ Sharpness: Normal
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 308
 Compression Scheme: JPEG Compression (Thumbnail)
@@ -45,13 +45,13 @@ Camera Model: DSC-W800
 Image Orientation: Top, Left-Hand
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 7648
 Bytes of JPEG Data: 7550
 Exif Version: 2.30
 Image Generated: 2016:03:17 09:48:15
 Image Digitized: 2016:03:17 09:48:15
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 3.3
 Shutter Speed: 1/60 sec
 File Source: Digital Still Camera

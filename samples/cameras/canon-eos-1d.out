@@ -42,32 +42,31 @@ Flash Mode: Off
 Compression Setting: Fine
 Macro Mode: Normal
 White Balance: Manual Temperature
-Exposure Compensation: 3
-Sensor ISO Speed: 192
+Sensor ISO Speed: 200
 Camera Actuations: 8943
 Color Matrix: 5
 Color Temperature: 6500 K
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 178
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 8871
 Bytes of JPEG Data: 14061
 Exif Version: 2.20
 Image Generated: 2003:01:21 17:59:53
 Image Digitized: 2003:01:21 17:59:53
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/25 sec
 Metering Mode: Pattern
 Focal Plane Horiz Resolution: 2209 dpi
 Focal Plane Vert Resolution: 2209 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 White Balance: Manual
 ISO Speed Rating: Unknown
 Digital Zoom: None
@@ -76,6 +75,7 @@ Canon Tag1 Length: 64
 Subject Distance: Unknown
 Flash Bias: 0.00 EV
 Sequence Number: 0
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 54
 Image Type: Canon EOS-1D
 Custom Function: AI servo tracking sensitivity - Standard

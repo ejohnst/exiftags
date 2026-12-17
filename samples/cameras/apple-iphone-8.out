@@ -1,0 +1,118 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 8
+Camera Software: 13.3.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 75 mm
+Lens Model: iPhone 8 back camera 3.99mm f/1.8
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2020:02:24 09:09:47
+Exposure Time: 1/15 sec
+F-Number: f/1.8
+Exposure Program: Normal Program
+ISO Speed Rating: 40
+Lens Aperture: f/1.8
+Brightness: 2.5 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Auto
+Focal Length: 3.99 mm
+Color Space Information: Uncalibrated
+Image Width: 640
+Image Height: 480
+Exposure Mode: Auto
+White Balance: Auto
+Digital Zoom Ratio: 2.7
+Scene Capture Type: Standard
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+
+Other Properties:
+
+Resolution Unit: Inches
+Exif IFD Pointer: 194
+Exif Version: 2.31
+Image Generated: 2020:02:24 09:09:47
+Image Digitized: 2020:02:24 09:09:47
+DateTime UTC Offset: -05:00
+DateTimeOriginal UTC Offset: -05:00
+DateTimeDigitized UTC Offset: -05:00
+Meaning of Each Comp: Y, Cb, Cr
+Shutter Speed: 1/15 sec
+Subject Area: 2523, 858, 534, 537
+DateTimeOriginal Second Fraction: 498
+DateTimeDigitized Second Fraction: 498
+Scene Type: Directly Photographed
+Lens Specification: 4.0 mm; f/1.8
+Lens Make: Apple
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 65
+Maker Note Version: 11
+Auto Exposure Stable: Yes
+Auto Exposure Target: 208
+Auto Exposure Average: 204
+Autofocus Stable: Yes
+Acceleration Vector: -0.959, 0.049, -0.219 g
+Focus Distance Range: 32.33 - 58.76 m
+Image Stabilization Mode: 2
+Content ID: 00000000-0000-0000-0000-000000000000
+Capture Type: Unknown
+Photos App Feature Flags: 0
+HDR Headroom: 0.000
+Signal to Noise Ratio: 0.000
+Photo ID: 00000000-0000-0000-0000-000000000000
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 2040
+Manufacturer Notes: 760
+Supported FlashPix Version: 808529968
+Movement Speed: 0
+Image Direction: 46.8
+Destination Direction: 46.8
+Apple Unknown: 332
+Apple Unknown: 890
+Apple Unknown: 30
+Apple Unknown: 4
+Apple Unknown: 1
+Apple Unknown: XxXXXxXxxxXXxxXXxxxXX0xX00Xx
+Apple Unknown: 8192
+Apple Unknown: 0
+Apple Unknown: q825s
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 0
+Apple Unknown: 0
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-8.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2020:02:24 09:09:47
+Image Generated: 2020:02:24 09:09:47
+Image Digitized: 2020:02:24 09:09:47
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 142857247 2323
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2020:02:24 09:09:47 -> 2021:02:24 09:09:47
+Image Generated: 2020:02:24 09:09:47 -> 2021:02:24 09:09:47
+Image Digitized: 2020:02:24 09:09:47 -> 2021:02:24 09:09:47
+exit: 0
+copy: 1104317307 2323

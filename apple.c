@@ -173,6 +173,7 @@ void
 apple_prop(struct exifprop *prop, struct exiftags *t)
 {
 	double v[3], tmp;
+	struct exifprop *tmpprop;
 
 	switch (prop->tag) {
 
@@ -186,10 +187,22 @@ apple_prop(struct exifprop *prop, struct exiftags *t)
 		    v[2]);
 		break;
 
+	/*
+	 * ProRAW came with note version 12 (iOS 14).  Capture type 1 turns
+	 * up before that, meaning something else.
+	 */
+
+	case 0x0014:
+		if (prop->value == 1 && (tmpprop = findprop(t->props,
+		    apple_tags, 0x0001)) && (int32_t)tmpprop->value < 12) {
+			exifstralloc(&prop->str, 8);
+			strcpy(prop->str, "Unknown");
+		}
+		/* FALLTHROUGH */
+
 	/* A value we can't describe isn't worth showing by default. */
 
 	case 0x000a:
-	case 0x0014:
 	case 0x004a:
 		if (prop->str && !strcmp(prop->str, "Unknown"))
 			prop->lvl = ED_VRB;

@@ -1,0 +1,151 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON CORPORATION
+Camera Model: NIKON D800
+Camera Software: Ver.1.01
+Maximum Lens Aperture: f/4.0
+Sensing Method: One-Chip Color Area
+Color Filter Array Pattern: 980
+Focal Length (35mm Equiv): 85 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Image Created: 2025:09:20 07:54:21
+Exposure Time: 1/160 sec
+F-Number: f/4.0
+Exposure Program: Manual
+ISO Speed Rating: 200
+Exposure Bias: 0 EV
+Metering Mode: Spot
+Light Source: Unknown
+Flash: No Flash, Compulsory
+Focal Length: 85.00 mm
+Color Space Information: sRGB
+Image Width: 7360
+Image Height: 4912
+Rendering: Normal
+Exposure Mode: Manual
+Scene Capture Type: Standard
+Gain Control: None
+Contrast: Normal
+Saturation: Normal
+Sharpness: Normal
+Subject Distance Range: Unknown
+ISO Speed Used: 200
+Image Quality: FINE
+White Balance: AUTO1
+Focus Mode: AF-S
+Flash Compensation: 0.0 EV
+ISO Speed Requested: 200
+Flash Bracket Compensation: 0.0 EV
+AE Bracket Compensation: 0.0 EV
+Lens Type: Nikon G Series
+Lens Range: 70.0 - 300.0 mm; f/4.0 - f/5.6
+Shooting/Bracketing Mode: Single Frame/Off
+Noise Reduction: OFF
+Camera Actuations: 37836
+
+Other Properties:
+
+Resolution Unit: Inches
+Photographer: 
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 348
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Resolution Unit: Inches
+Offset to JPEG SOI: 39444
+Bytes of JPEG Data: 8922
+Chrominance Comp Positioning: Co-Sited
+Sensitivity Type: Recommended Exposure Index
+Exif Version: 2.30
+Image Generated: 2025:09:20 07:54:21
+Image Digitized: 2025:09:20 07:54:21
+Meaning of Each Comp: Y, Cb, Cr
+Image Compression Mode: 4
+Comment: 
+DateTime Second Fraction: 30
+DateTimeOriginal Second Fraction: 30
+DateTimeDigitized Second Fraction: 30
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+White Balance: Auto
+Digital Zoom Ratio: 1
+GPS Info Version: 2.3.0.0
+Nikon Note Version: 2.10
+Flash Setting: 
+Auto Flash Mode: 
+Flash Used: No
+Interoperability Index: R98
+Interoperability Version: 0100
+
+Unsupported Properties:
+
+Copyright: 
+GPS Info IFD Pointer: 39316
+Manufacturer Notes: 996
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 39284
+White Balance Bias: 0
+Nikon Unknown: 2.1
+Nikon Unknown: 67072
+Nikon Unknown: -117371904
+Nikon Unknown: 13146
+Nikon Unknown: 0, 0, 7360, 4912
+Nikon Unknown: 67072
+Nikon Unknown: 0, 7424, 4924, 7424, 4924, 0, 0
+Nikon Unknown: 67072
+Nikon Unknown: 0000000
+Nikon Unknown: 1
+Nikon Unknown: 802
+Nikon Unknown: 7
+Nikon Unknown: 810
+Nikon Unknown: -23592703
+Nikon Unknown: 870
+Nikon Unknown: 3
+Nikon Unknown: 886
+Nikon Unknown: 902
+Nikon Unknown: 1478
+Nikon Unknown: 1486
+Nikon Unknown: 1
+Nikon Unknown: 1191250944
+Nikon Unknown: 1526
+Nikon Unknown: 11990
+Nikon Unknown: 12802
+Nikon Unknown: 12838
+Nikon Unknown: 9747415
+Nikon Unknown: 0
+Nikon Unknown: 12858
+Nikon Unknown: 12910
+Nikon Unknown: 4
+Nikon Unknown: 12926
+Nikon Unknown: 12934
+Nikon Unknown: 12966
+Nikon Unknown: 16711680
+Nikon Unknown: 13138
+exit: 0
+$ exifcom -v
+Supported Length: 36
+Type: ASCII
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2025:09:20 07:54:21
+Image Generated: 2025:09:20 07:54:21
+Image Digitized: 2025:09:20 07:54:21
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 3322564443 65559
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2025:09:20 07:54:21 -> 2026:09:20 07:54:21
+Image Generated: 2025:09:20 07:54:21 -> 2026:09:20 07:54:21
+Image Digitized: 2025:09:20 07:54:21 -> 2026:09:20 07:54:21
+exit: 0
+copy: 4097056291 65559

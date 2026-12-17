@@ -1006,11 +1006,21 @@ canon_prop04(struct exifprop *aprop, struct exifprop *prop,
 	int d;
 
 	switch (aprop->tag) {
-	case 6:
-		/* Calculate sensor speed (ISO units). */
+	case 2:
+		/* Calculate sensor speed (ISO units); zero is unknown. */
+		if (!v) {
+			aprop->lvl = ED_VRB;
+			break;
+		}
 		exifstralloc(&aprop->str, 32);
 		snprintf(aprop->str, 31, "%d", (int)(exp(calcev(NULL, 0, v) *
 		    log(2)) * 100.0 / 32.0 + 0.5));
+		break;
+
+	case 6:
+		exifstralloc(&aprop->str, 16);
+		if (calcev(aprop->str, 15, v) == 0.0)
+			aprop->lvl = ED_VRB;
 		break;
 		
 	case 7:

@@ -1,0 +1,82 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: SONY
+Camera Model: ILCE-7M3
+Camera Software: Adobe Lightroom 10.5.1 (iOS)
+Maximum Lens Aperture: f/2.8
+Focal Length (35mm Equiv): 32 mm
+Lens Model: 24-70mm F2.8 DG DN | Art 019
+
+Image-Specific Properties:
+
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Image Created: 2025:09:20 13:30:30
+Exposure Time: 1/1000 sec
+F-Number: f/4.0
+Exposure Program: Manual
+ISO Speed Rating: 1000
+Lens Aperture: f/4.0
+Brightness: 7.9 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: No Flash, Compulsory
+Focal Length: 32.50 mm
+Color Space Information: sRGB
+Rendering: Normal
+Exposure Mode: Manual
+White Balance: Auto
+Scene Capture Type: Standard
+Contrast: Normal
+Saturation: Normal
+Sharpness: Normal
+
+Other Properties:
+
+Resolution Unit: Inches
+Exif IFD Pointer: 192
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: Inches
+Offset to JPEG SOI: 910
+Bytes of JPEG Data: 15089
+Sensitivity Type: Recommended Exposure Index
+Recommended Exposure Index: 1000
+Exif Version: 2.31
+Image Generated: 2025:09:19 17:06:02
+Image Digitized: 2025:09:19 17:06:02
+DateTime UTC Offset: -05:00
+DateTimeOriginal UTC Offset: -06:00
+DateTimeDigitized UTC Offset: -06:00
+Shutter Speed: 1/1000 sec
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+Digital Zoom Ratio: 1
+Lens Specification: 24.0 - 70.0 mm; f/2.8
+
+Unsupported Properties:
+
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/sony-ilce-7m3-lightroom.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2025:09:20 13:30:30
+Image Generated: 2025:09:19 17:06:02
+Image Digitized: 2025:09:19 17:06:02
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 4257410150 16032
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2025:09:20 13:30:30 -> 2026:09:20 13:30:30
+Image Generated: 2025:09:19 17:06:02 -> 2026:09:19 17:06:02
+Image Digitized: 2025:09:19 17:06:02 -> 2026:09:19 17:06:02
+exit: 0
+copy: 497767794 16032

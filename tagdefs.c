@@ -132,9 +132,9 @@ struct descrip planarconfigs[] = {
 /* Resolution units. */
 
 struct descrip resunits[] = {
-	{ 2,	"i" },
-	{ 3,	"cm" },
-	{ -1,	"" },
+	{ 2,	"Inches" },
+	{ 3,	"Centimeters" },
+	{ -1,	"Unknown" },
 };
 
 
@@ -550,11 +550,11 @@ struct exiftag tags[] = {
 	    "ComponentsConfiguration", "Meaning of Each Comp", compconfig },
 	{ 0x9102, TIFF_RTNL,  1,  ED_VRB,
 	    "CompressedBitsPerPixel", "Image Compression Mode", NULL },
-	{ 0x9010, TIFF_ASCII, 7,  ED_VRB,		/* 2.31 */
+	{ 0x9010, TIFF_ASCII, 0,  ED_VRB,		/* 2.31 */
 	    "OffsetTime", "DateTime UTC Offset", NULL },
-	{ 0x9011, TIFF_ASCII, 7,  ED_VRB,		/* 2.31 */
+	{ 0x9011, TIFF_ASCII, 0,  ED_VRB,		/* 2.31 */
 	    "OffsetTimeOriginal", "DateTimeOriginal UTC Offset", NULL },
-	{ 0x9012, TIFF_ASCII, 7,  ED_VRB,		/* 2.31 */
+	{ 0x9012, TIFF_ASCII, 0,  ED_VRB,		/* 2.31 */
 	    "OffsetTimeDigitized", "DateTimeDigitized UTC Offset", NULL },
 	{ 0x9201, TIFF_SRTNL, 1,  ED_IMG,		/* s */
 	    "ShutterSpeedValue", "Shutter Speed", NULL },

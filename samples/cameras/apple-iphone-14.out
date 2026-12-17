@@ -1,0 +1,134 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 14
+Camera Software: 16.6.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 26 mm
+Lens Model: iPhone 14 back dual wide camera 5.7mm f/1.5
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2023:10:22 11:18:16
+Exposure Time: 1/957 sec
+F-Number: f/1.5
+Exposure Program: Normal Program
+ISO Speed Rating: 50
+Lens Aperture: f/1.5
+Brightness: 8.0 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 5.70 mm
+Color Space Information: Uncalibrated
+Image Width: 4032
+Image Height: 3024
+Exposure Mode: Auto
+White Balance: Auto
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Capture Type: Scene
+Color Temperature: 5451 K
+Lens: Main
+
+Other Properties:
+
+Resolution Unit: Inches
+Host Computer: iPhone 14
+Exif IFD Pointer: 240
+Exif Version: 2.32
+Image Generated: 2023:10:22 11:18:16
+Image Digitized: 2023:10:22 11:18:16
+DateTime UTC Offset: -04:00
+DateTimeOriginal UTC Offset: -04:00
+DateTimeDigitized UTC Offset: -04:00
+Shutter Speed: 1/957 sec
+Subject Area: 1753, 1269, 244, 247
+DateTimeOriginal Second Fraction: 497
+DateTimeDigitized Second Fraction: 497
+Scene Type: Directly Photographed
+Lens Specification: 1.5 - 5.7 mm; f/1.5 - f/2.4
+Lens Make: Apple
+Composite Image: Composite
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 142.8
+Maker Note Version: 14
+Auto Exposure Stable: Yes
+Auto Exposure Target: 192
+Auto Exposure Average: 196
+Autofocus Stable: Yes
+Acceleration Vector: 0.046, -0.918, -0.383 g
+Focus Distance Range: 0.06 - 1.65 m
+Content ID: 00000000-0000-0000-0000-000000000000
+Photos App Feature Flags: 0
+HDR Headroom: 0.895
+Signal to Noise Ratio: 56.133
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 61
+HDR Gain: 0.000
+
+Unsupported Properties:
+
+Unknown: 512
+Unknown: 512
+GPS Info IFD Pointer: 2272
+Manufacturer Notes: 770
+Movement Speed: 0
+Image Direction: 302.3
+Destination Direction: 302.3
+Apple Unknown: 524
+Apple Unknown: 1036
+Apple Unknown: 24
+Apple Unknown: 4
+Apple Unknown: 1
+Apple Unknown: 1217
+Apple Unknown: 8194
+Apple Unknown: q825s
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1276
+Apple Unknown: 1284
+Apple Unknown: 3
+Apple Unknown: 1
+Apple Unknown: 17154
+Apple Unknown: 4
+Apple Unknown: 115
+Apple Unknown: 0
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 1345
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-14.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2023:10:22 11:18:16
+Image Generated: 2023:10:22 11:18:16
+Image Digitized: 2023:10:22 11:18:16
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 237531490 6161
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2023:10:22 11:18:16 -> 2024:10:22 11:18:16
+Image Generated: 2023:10:22 11:18:16 -> 2024:10:22 11:18:16
+Image Digitized: 2023:10:22 11:18:16 -> 2024:10:22 11:18:16
+exit: 0
+copy: 3171636571 6161

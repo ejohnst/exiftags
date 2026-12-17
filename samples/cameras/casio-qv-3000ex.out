@@ -35,21 +35,21 @@ Sensitivity: Normal
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 210
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 914
 Bytes of JPEG Data: 4486
 Exif Version: 2.10
 Image Generated: 2001:03:14 08:46:51
 Image Digitized: 2001:03:14 08:46:51
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 3.6
-File Source: Other
+File Source: Digital Still Camera
 Object Distance: 179
 Interoperability Index: R98
 Interoperability Version: 0100

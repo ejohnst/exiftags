@@ -21,7 +21,7 @@ Focal Length: 5.00 mm
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chromaticities of Primary Colors: 0.6
 Color Space Xform Matrix Coeff's: 0.3
 Chrominance Comp Positioning: Co-Sited
@@ -29,7 +29,7 @@ Black and White Ref Point Values: 0
 Exif IFD Pointer: 376
 Exif Version: 1.10
 Image Generated: 1997:02:02 00:50:30
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 1
 
 Unsupported Properties:

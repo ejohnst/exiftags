@@ -62,7 +62,7 @@ static struct descrip fuji_white[] = {
 	{ 512,	"Cloudy" },
 	{ 768,	"Daylight Color Fluorescence" },
 	{ 769,	"Daywhite Color Fluorescence" },
-	{ 769,	"White Fluorescence" },
+	{ 770,	"White Fluorescence" },
 	{ 1024,	"Incandescence" },
 	{ 3840,	"Custom" },
 	{ -1,	"Unknown" },
@@ -219,7 +219,7 @@ struct ifd *
 fuji_ifd(u_int32_t offset, struct tiffmeta *md)
 {
 	struct ifd *myifd;
-	int fujilen, fujioff;
+	int fujilen;
 
 	fujilen = strlen("FUJIFILM");
 
@@ -227,13 +227,15 @@ fuji_ifd(u_int32_t offset, struct tiffmeta *md)
 	 * The Fuji maker note appears to be in Intel byte order
 	 * regardless of the rest of the file (!).  Also, it seems that
 	 * Fuji maker notes start with an ID string, followed by an IFD
-	 * offset relative to the MakerNote tag.
+	 * offset.  That and the offsets within are relative to the start
+	 * of the note.
 	 */
 
 	if (!strncmp((const char *)(md->btiff + offset), "FUJIFILM", fujilen)) {
-		fujioff = exif2byte(md->btiff + offset + fujilen, LITTLE);
 		md->order = LITTLE;
-		readifd(offset + fujioff, &myifd, fuji_tags, md);
+		md->btiff += offset;
+		readifd(exif4byte(md->btiff + fujilen, LITTLE), &myifd,
+		    fuji_tags, md);
 	} else
 		readifd(offset, &myifd, fuji_tags, md);
 

@@ -48,14 +48,14 @@ Exposure Program: Program AE
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 364
 Compression Scheme: JPEG Compression (Thumbnail)
 Image Orientation: Top, Left-Hand
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 13592
 Bytes of JPEG Data: 4501
 Chrominance Comp Positioning: Centered
@@ -63,7 +63,7 @@ Exposure Program: Normal Program
 Exif Version: 2.20
 Image Generated: 2002:11:11 11:01:09
 Image Digitized: 2002:11:11 11:01:09
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Metering Mode: Pattern
 Subject Area: 960, 960, 320, 192
 White Balance: Auto

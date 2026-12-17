@@ -1,0 +1,209 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon PowerShot SX720 HS
+Maximum Lens Aperture: f/3.5
+Sensing Method: One-Chip Color Area
+Lens Size: 4.30 - 172.00 mm
+Firmware Version: Firmware Version 1.01
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2025:07:24 10:40:14
+Exposure Time: 1/400 sec
+F-Number: f/4.0
+Lens Aperture: f/4.0
+Exposure Bias: 0 EV
+Flash: No Flash, Compulsory
+Focal Length: 5.61 mm
+Color Space Information: sRGB
+Image Width: 5184
+Image Height: 3888
+Rendering: Normal
+Exposure Mode: Auto
+Scene Capture Type: Standard
+Focus Type: Auto
+Metering Mode: Evaluative
+ISO Speed Rating: Auto
+Sharpness: Normal
+Saturation: Normal
+Contrast: Normal
+Shooting Mode: Unknown
+Image Size: Large
+Focus Mode: Single
+Drive Mode: Single
+Flash Mode: Off
+Compression Setting: Fine
+Macro Mode: Normal
+Subject Distance: 65.530 m
+White Balance: Auto
+Sensor ISO Speed: 200
+Image Number: 145-2296
+
+Other Properties:
+
+Resolution Unit: Inches
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 246
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Resolution Unit: Inches
+Offset to JPEG SOI: 20468
+Bytes of JPEG Data: 8007
+ISO Speed Rating: 160
+Sensitivity Type: SOS and REI
+Exif Version: 2.30
+Image Generated: 2025:07:24 10:40:14
+Image Digitized: 2025:07:24 10:40:14
+Meaning of Each Comp: Y, Cb, Cr
+Image Compression Mode: 3
+Shutter Speed: 1/403 sec
+Metering Mode: Pattern
+DateTime Second Fraction: 65
+DateTimeOriginal Second Fraction: 65
+DateTimeDigitized Second Fraction: 65
+Focal Plane Horiz Resolution: 21159 dpi
+Focal Plane Vert Resolution: 21130 dpi
+Focal Plane Res Unit: Inches
+File Source: Digital Still Camera
+White Balance: Auto
+Digital Zoom Ratio: 1
+Owner Name: 
+GPS Info Version: 2.3.0.0
+Base Zoom Resolution: 5184
+Zoomed Resolution: 5184
+Exposure Mode: Easy Shooting
+Digital Zoom: None
+Self-Timer Length: 0 sec
+Canon Tag1 Length: 100
+Flash Bias: 0.00 EV
+Sequence Number: 0
+Exposure Compensation: 0.00 EV
+Canon Tag4 Length: 68
+Image Type: IMG:PowerShot SX720 HS JPEG
+Interoperability Index: R98
+Interoperability Version: 0100
+Related Image Width: 5184
+Related Image Height: 3888
+
+Unsupported Properties:
+
+Title: 
+GPS Info IFD Pointer: 9364
+Manufacturer Notes: 800
+Comment: 8990
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 9254
+Canon Tag1 Offset: 1202
+Canon Tag1 Unknown: num 49, val 0xFFFF
+Canon Tag1 Unknown: num 48, val 0xFFFF
+Canon Tag1 Unknown: num 47, val 0x00C8
+Canon Tag1 Unknown: num 46, val 0xFFFF
+Canon Tag1 Unknown: num 45, val 0x0000
+Canon Tag1 Unknown: num 44, val 0x0000
+Canon Tag1 Unknown: num 43, val 0x7FFF
+Canon Tag1 Unknown: num 42, val 0x7FFF
+Canon Tag1 Unknown: num 41, val 0x0000
+Canon Tag1 Unknown: num 40, val 0xFFFF
+Canon Tag1 Unknown: num 39, val 0x0000
+Canon Tag1 Unknown: num 38, val 0x0000
+Canon Tag1 Unknown: num 35, val 0x0000
+Canon Tag1 Unknown: num 34, val 0x0101
+Canon Tag1 Unknown: num 33, val 0xFFFF
+Canon Tag1 Unknown: num 32, val 0x0001
+Canon Tag1 Unknown: num 31, val 0x0000
+Canon Tag1 Unknown: num 30, val 0x0000
+Flash Details: num 29, val 0x0000
+Flash Activity: num 28, val 0xFFFF
+Canon Tag1 Unknown: num 27, val 0x00C0
+Canon Tag1 Unknown: num 26, val 0x0074
+Focal Units/mm: num 25, val 0x0064
+Min Focal Length: num 24, val 0x01AE
+Max Focal Length: num 23, val 0x4330
+Canon Tag1 Unknown: num 22, val 0xFFFF
+Canon Tag1 Unknown: num 21, val 0x7FFF
+Autofocus Point: num 19, val 0x4006
+Canon Tag1 Unknown: num 09, val 0x0001
+Canon Tag1 Unknown: num 08, val 0xFFFF
+Canon Tag1 Unknown: num 06, val 0x0000
+Canon Unknown: 0, 0, 0, 0
+Canon Tag4 Offset: 1310
+Canon Tag4 Unknown: num 33, val 0x0000
+Canon Tag4 Unknown: num 32, val 0x0000
+Canon Tag4 Unknown: num 31, val 0x0000
+Canon Tag4 Unknown: num 30, val 0x0000
+Canon Tag4 Unknown: num 29, val 0x0000
+Canon Tag4 Unknown: num 28, val 0x0000
+Canon Tag4 Unknown: num 27, val 0x0000
+Canon Tag4 Unknown: num 26, val 0x00FA
+Canon Tag4 Unknown: num 25, val 0x0010
+Canon Tag4 Unknown: num 24, val 0x0000
+Canon Tag4 Unknown: num 23, val 0x0000
+Canon Tag4 Unknown: num 22, val 0x0115
+Canon Tag4 Unknown: num 21, val 0x0080
+Canon Tag4 Unknown: num 20, val 0x0000
+Canon Tag4 Unknown: num 18, val 0x0001
+Canon Tag4 Unknown: num 17, val 0x0000
+Canon Tag4 Unknown: num 16, val 0x0000
+Autofocus Point: num 14, val 0x0000
+Canon Tag4 Unknown: num 13, val 0x0000
+Canon Tag4 Unknown: num 12, val 0x0000
+Canon Tag4 Unknown: num 11, val 0x0000
+Canon Tag4 Unknown: num 10, val 0x0005
+Canon Tag4 Unknown: num 08, val 0x0000
+Canon Tag4 Unknown: num 05, val 0x0115
+Canon Tag4 Unknown: num 04, val 0x0080
+Canon Tag4 Unknown: num 03, val 0x010E
+Canon Tag4 Unknown: num 01, val 0xFFF3
+Canon Unknown: 1428
+Canon Unknown: 67436544
+Canon Unknown: 0, 0, 0, 0
+Canon Unknown: 5436
+Canon Unknown: 1
+Canon Unknown: 0
+Canon Unknown: 5692
+Canon Unknown: 16843520
+Canon Unknown: 5724
+Canon Unknown: 5862
+Canon Unknown: 6278
+Canon Unknown: 6286
+Canon Unknown: 6346
+Canon Unknown: 0
+Canon Unknown: 6362
+Canon Unknown: 6426
+Canon Unknown: 12, 1, 65535, 65535, 65535, 65535
+Canon Unknown: 6506
+Canon Unknown: 6534
+Canon Unknown: 6550
+Canon Unknown: 6566
+Canon Unknown: 6574
+Canon Unknown: 6582
+Canon Unknown: 8864
+Canon Unknown: 0
+Canon Unknown: 8962
+Canon Unknown: 0
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2025:07:24 10:40:14
+Image Generated: 2025:07:24 10:40:14
+Image Digitized: 2025:07:24 10:40:14
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 3799989759 28695
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2025:07:24 10:40:14 -> 2026:07:24 10:40:14
+Image Generated: 2025:07:24 10:40:14 -> 2026:07:24 10:40:14
+Image Digitized: 2025:07:24 10:40:14 -> 2026:07:24 10:40:14
+exit: 0
+copy: 379495428 28695

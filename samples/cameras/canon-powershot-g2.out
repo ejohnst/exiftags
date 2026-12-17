@@ -43,25 +43,24 @@ Compression Setting: Unknown
 Macro Mode: Normal
 Subject Distance: 74.160 m
 White Balance: Auto
-Exposure Compensation: 3
-Sensor ISO Speed: 128
+Sensor ISO Speed: 50
 Image Number: 101-0129
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 196
 Exif Version: 2.20
 Image Generated: 2003:01:09 19:07:57
 Image Digitized: 2003:01:09 19:07:57
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 5
 Shutter Speed: 1/636 sec
 Metering Mode: Center Weighted Average
 Focal Plane Horiz Resolution: 8114 dpi
 Focal Plane Vert Resolution: 8114 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 File Source: Digital Still Camera
 White Balance: Auto
 Digital Zoom Ratio: 1
@@ -72,6 +71,7 @@ Self-Timer Length: 0 sec
 Canon Tag1 Length: 80
 Flash Bias: 0.00 EV
 Sequence Number: 0
+Exposure Compensation: 0.00 EV
 Canon Tag4 Length: 54
 Image Type: CRW:High definition CCD image
 Interoperability Index: THM

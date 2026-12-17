@@ -10,9 +10,9 @@ cameras/	Files from real cameras and scanners, one per maker and
 		image and thumbnail to save space and sensitive info
 		replaced (GPS, e-mail addresses, etc.).
 
-		Maker notes from Kodak, Konica, Kyocera, Motorola, Ricoh,
-		Seiko Epson, Sony, and Traveler appear here but aren't
-		parsed yet.  apple-iphone-se-no-make has no Make tag; its
+		Maker notes from FLIR, Kodak, Konica, Kyocera, Motorola,
+		Ricoh, Seiko Epson, Sony, and Traveler appear here but
+		aren't parsed yet.  apple-iphone-se-no-make has no Make tag; its
 		maker note is recognized by its ID string.
 
 		panasonic-dc-s5m2 is cut down from a public domain (CC0)

@@ -25,19 +25,19 @@ Image Height: 1536
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 232
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 56282
 Bytes of JPEG Data: 8192
 Exif Version: 2.10
 Image Generated: 2001:07:11 11:18:07
 Image Digitized: 2001:07:11 11:18:07
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 1.6
 Interoperability Index: R98
 Interoperability Version: 0100

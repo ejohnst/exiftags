@@ -23,7 +23,7 @@ Focal Length: 4.40 mm
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 374
 Image Width: 96
@@ -37,10 +37,10 @@ Number of Rows Per Strip: 72
 Bytes per Compressed Strip: 20736
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Exif Version: 1.10
 Image Generated: 2000:10:26 16:46:51
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Image Compression Mode: 0
 Shutter Speed: 1/32 sec
 

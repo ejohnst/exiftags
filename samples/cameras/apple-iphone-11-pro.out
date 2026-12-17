@@ -38,7 +38,7 @@ Capture Type: Photo
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 210
 Exif Version: 2.31
@@ -47,12 +47,12 @@ Image Digitized: 2019:10:13 14:21:16
 DateTime UTC Offset: -04:00
 DateTimeOriginal UTC Offset: -04:00
 DateTimeDigitized UTC Offset: -04:00
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Shutter Speed: 1/266 sec
 Subject Area: 2002, 1505, 2213, 1324
 DateTimeOriginal Second Fraction: 960
 DateTimeDigitized Second Fraction: 960
-Scene Type: Unknown
+Scene Type: Directly Photographed
 Lens Specification: 1.5 - 6.0 mm; f/1.8 - f/2.4
 Lens Make: Apple
 Latitude Reference: N

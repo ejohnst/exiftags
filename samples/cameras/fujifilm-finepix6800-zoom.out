@@ -42,22 +42,22 @@ Auto Exposure Status: OK
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Co-Sited
 Exif IFD Pointer: 240
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1044
 Bytes of JPEG Data: 3364
 Exif Version: 2.10
 Image Generated: 2002:05:14 18:14:07
 Image Digitized: 2002:05:14 18:14:07
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Focal Plane Horiz Resolution: 1674 dpcm
 Focal Plane Vert Resolution: 1671 dpcm
-Focal Plane Res Unit: cm
+Focal Plane Res Unit: Centimeters
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
 Interoperability Index: R98
@@ -69,8 +69,8 @@ Copyright:
 Manufacturer Notes: 666
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 920
-Quality Setting: 15 00:06
-Flash Strength: 1743005/269488144
+Quality Setting: NORMAL
+Flash Strength: 0
 Fuji Unknown: 1
 Fuji Unknown: 0
 exit: 0

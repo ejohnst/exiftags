@@ -17,24 +17,24 @@ Image Height: 1024
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 265
 Compression Scheme: JPEG Compression (Thumbnail)
 Image Orientation: Top, Left-Hand
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 936
 Bytes of JPEG Data: 10933
 Chrominance Comp Positioning: Centered
 Exif Version: 2.00
 Image Digitized: 2001:01:11 03:28:39
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 Spatial Frequency Response: 423
 Focal Plane Horiz Resolution: 1131 dpi
 Focal Plane Vert Resolution: 1131 dpi
-Focal Plane Res Unit: i
+Focal Plane Res Unit: Inches
 
 Unsupported Properties:
 

@@ -38,19 +38,19 @@ Noise Reduction: FPNR
 
 Other Properties:
 
-Resolution Unit: i
+Resolution Unit: Inches
 Chrominance Comp Positioning: Centered
 Exif IFD Pointer: 216
 Compression Scheme: JPEG Compression (Thumbnail)
 Horizontal Resolution: 72 dpi
 Vertical Resolution: 72 dpi
-Resolution Unit: i
+Resolution Unit: Inches
 Offset to JPEG SOI: 1494
 Bytes of JPEG Data: 6077
 Exif Version: 2.10
 Image Generated: 2002:08:29 17:31:40
 Image Digitized: 2002:08:29 17:31:40
-Meaning of Each Comp: Unknown
+Meaning of Each Comp: Y, Cb, Cr
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
 Nikon Note Version: 0.0
