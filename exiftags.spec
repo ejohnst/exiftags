@@ -2,7 +2,7 @@ Summary: A digital camera image meta-data (Exif) parser.
 Name: exiftags
 Version: 1.02
 Release: 1
-License: BSD
+License: BSD-4-Clause AND BSD-2-Clause
 Group: Applications/Multimedia
 Source: https://johnst.org/sw/exiftags/exiftags-%{version}.tar.gz
 URL: https://johnst.org/sw/exiftags/
@@ -46,6 +46,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(-,root,root)
+%license LICENSE
 %doc README CHANGES
 
 %{_bindir}/*
