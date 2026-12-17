@@ -6,6 +6,7 @@ Camera Model: iPad
 Camera Software: 7.1.1
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 60 mm
+Lens Model: iPad back camera 4.28mm f/2.4
 
 Image-Specific Properties:
 
@@ -50,6 +51,8 @@ Subject Area: 964, 964, 698, 695
 DateTimeOriginal Second Fraction: 626
 DateTimeDigitized Second Fraction: 626
 Scene Type: Unknown
+Lens Specification: 4.3 mm; f/2.4
+Lens Make: Apple
 Maker Note Version: 0
 Auto Exposure Stable: No
 Auto Exposure Target: 211
@@ -60,9 +63,6 @@ Unsupported Properties:
 
 Manufacturer Notes: 674
 Supported FlashPix Version: 808529968
-Unknown: 4.3
-Unknown: Apple
-Unknown: iPad back camera 4.28mm f/2.4
 Apple Unknown: 92
 exit: 0
 $ exifcom -v

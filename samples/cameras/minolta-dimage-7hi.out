@@ -92,6 +92,8 @@ Interval Time: n/a
 Bracketing Step: n/a
 Exposure Time: 1/512
 Flash Mode: n/a
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -130,8 +132,6 @@ Minolta Unknown: 0
 Minolta Unknown: 0
 Minolta Unknown: 2
 Minolta Unknown: 2
-Unknown: R98
-Unknown: 808529968
 exit: 0
 $ exifcom -v
 stderr:

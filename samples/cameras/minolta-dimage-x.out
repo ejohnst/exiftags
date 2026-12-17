@@ -43,6 +43,8 @@ Meaning of Each Comp: Unknown
 Image Compression Mode: 4
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -77,8 +79,6 @@ Minolta Unknown: 0
 Minolta Unknown: 0
 Minolta Print Image Management: 1254
 Minolta Unknown: 1294
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 Supported Length: 117

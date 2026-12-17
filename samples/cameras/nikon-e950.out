@@ -50,6 +50,8 @@ Image Compression Mode: 4
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
 Digital Zoom: None
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -62,8 +64,6 @@ Nikon Unknown: 08.00
 Focus: 0
 Nikon Unknown: 
 Nikon Unknown: 1104
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 Supported Length: 117

@@ -135,6 +135,7 @@ extern struct descrip flash_mode[];
 extern struct descrip flash_func[];
 extern struct descrip flash_redeye[];
 extern struct descrip filesrcs[];
+extern struct exiftag interoptags[];
 
 
 /*

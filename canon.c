@@ -1266,6 +1266,12 @@ canon_prop(struct exifprop *prop, struct exiftags *t)
 
 	switch (prop->tag) {
 
+	/* Lens name. */
+
+	case 0x0095:
+		prop->override = EXIF_T_LENSMODEL;
+		break;
+
 	/* Various image data. */
 
 	case 0x0001:
@@ -1403,6 +1409,7 @@ canon_prop(struct exifprop *prop, struct exiftags *t)
 	case 0x000c:
 		exifstralloc(&prop->str, 11);
 		snprintf(prop->str, 11, "%010d", prop->value);
+		prop->override = EXIF_T_BODYSERIAL;
 		break;
 
 	/* Custom functions. */

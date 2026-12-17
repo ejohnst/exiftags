@@ -6,6 +6,7 @@ Camera Model: iPhone 5s
 Camera Software: 7.0.6
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 30 mm
+Lens Model: iPhone 5s back camera 4.12mm f/2.2
 
 Image-Specific Properties:
 
@@ -41,6 +42,8 @@ Subject Area: 919, 1552, 456, 457
 DateTimeOriginal Second Fraction: 795
 DateTimeDigitized Second Fraction: 795
 Scene Type: Unknown
+Lens Specification: 4.1 mm; f/2.2
+Lens Make: Apple
 Maker Note Version: 0
 Auto Exposure Stable: Yes
 Auto Exposure Target: 107
@@ -51,9 +54,6 @@ Unsupported Properties:
 
 Manufacturer Notes: 642
 Supported FlashPix Version: 808529968
-Unknown: 4.1
-Unknown: Apple
-Unknown: iPhone 5s back camera 4.12mm f/2.2
 Apple Unknown: 104
 Apple Unknown: 662
 exit: 0

@@ -70,6 +70,10 @@ Self-Timer Length: 0 sec
 Canon Tag1 Length: 38
 Canon Tag4 Length: 30
 Image Type: IMG:JPEG file
+Interoperability Index: R98
+Interoperability Version: 0100
+Related Image Width: 640
+Related Image Height: 480
 
 Unsupported Properties:
 
@@ -96,10 +100,6 @@ Canon Tag4 Unknown: num 03, val 0x0102
 Canon Tag4 Unknown: num 01, val 0x0000
 Canon Unknown: 0, 0, 0, 0, 0, 0
 Canon Unknown: 100925440
-Unknown: R98
-Unknown: 808464688
-Unknown: 640
-Unknown: 480
 exit: 0
 $ exifcom -v
 Supported Length: 128

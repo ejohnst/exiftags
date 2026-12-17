@@ -56,6 +56,8 @@ Image Compression Mode: 3.3
 Shutter Speed: 1/60 sec
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -65,8 +67,6 @@ Unknown: 280
 Manufacturer Notes: 814
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 7472
-Unknown: R98
-Unknown: 808464688
 stderr:
 ./exiftags: maker note not supported
 exit: 0

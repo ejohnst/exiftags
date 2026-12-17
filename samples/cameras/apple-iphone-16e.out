@@ -6,6 +6,7 @@ Camera Model: iPhone 16e
 Camera Software: 26.6
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 26 mm
+Lens Model: iPhone 16e back camera 4.2mm f/1.64
 
 Image-Specific Properties:
 
@@ -40,21 +41,29 @@ Camera Type: Back Normal
 Other Properties:
 
 Resolution Unit: i
+Host Computer: iPhone 16e
 Exif IFD Pointer: 218
 Exif Version: 2.32
 Image Generated: 2026:08:02 11:24:38
 Image Digitized: 2026:08:02 11:24:38
+DateTime UTC Offset: -04:00
+DateTimeOriginal UTC Offset: -04:00
+DateTimeDigitized UTC Offset: -04:00
 Shutter Speed: 1/799 sec
 Subject Area: 2422, 2007, 604, 604
 DateTimeOriginal Second Fraction: 923
 DateTimeDigitized Second Fraction: 923
 Scene Type: Unknown
+Lens Specification: 4.2 mm; f/1.6
+Lens Make: Apple
+Composite Image: Composite
 Latitude Reference: N
 Longitude Reference: W
 Altitude Reference: 0
 GPS Speed Reference: km/h
 GPS Image Direction Ref: True North
 GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 2.1
 Maker Note Version: 16
 Auto Exposure Stable: Yes
 Auto Exposure Target: 183
@@ -72,20 +81,11 @@ HDR Gain: 0.003
 
 Unsupported Properties:
 
-Unknown: iPhone 16e
 GPS Info IFD Pointer: 2546
-Unknown: -04:00
-Unknown: -04:00
-Unknown: -04:00
 Manufacturer Notes: 748
-Unknown: 4.2
-Unknown: Apple
-Unknown: iPhone 16e back camera 4.2mm f/1.64
-Unknown: 2
 Movement Speed: 0.3
 Image Direction: 134.8
 Destination Direction: 134.8
-Unknown: 2.1
 Apple Unknown: 656
 Apple Unknown: 1168
 Apple Unknown: 44

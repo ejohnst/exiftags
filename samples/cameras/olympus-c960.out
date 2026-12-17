@@ -45,6 +45,8 @@ Meaning of Each Comp: Unknown
 Image Compression Mode: 1
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -59,8 +61,6 @@ Olympus Unknown: 6.6
 Olympus Unknown: -283, -524, -571, -267, -485, -518
 Firmware Version: SR874
 Camera ID: 926
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 Supported Length: 117

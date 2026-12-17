@@ -44,14 +44,14 @@ Meaning of Each Comp: Unknown
 Shutter Speed: 1/181 sec
 File Source: Other
 Scene Type: Unknown
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
 Manufacturer Notes: 968
 Supported FlashPix Version: 808529968
 Interoperability IFD Pointer: 1900
-Unknown: R98
-Unknown: 808529968
 stderr:
 ./exiftags: maker note not supported
 exit: 0

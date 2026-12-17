@@ -41,13 +41,13 @@ Image Generated: 2002:01:20 05:27:07
 Image Digitized: 2002:01:20 05:27:07
 Meaning of Each Comp: Unknown
 Image Compression Mode: 2
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 474
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 stderr:

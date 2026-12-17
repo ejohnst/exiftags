@@ -48,6 +48,8 @@ Image Compression Mode: 1.7
 File Source: Digital Still Camera
 Shooting Mode: 978
 Sequence Number: 1
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -58,8 +60,6 @@ Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 862
 Sanyo Unknown: 0
 Data Dump: 998
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 Supported Length: 117

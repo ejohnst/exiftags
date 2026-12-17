@@ -219,6 +219,41 @@ readtags(struct ifd *dir, int seq, struct exiftags *t, int domkr)
 
 
 /*
+ * Format a lens specification: the focal length range and the widest
+ * aperture at each end of it.  Zero means unknown.
+ */
+static void
+lensspec(struct exifprop *prop, struct exiftags *t)
+{
+	int i;
+	u_int32_t d;
+	double v[4];
+	unsigned char *b = t->md.btiff + prop->value;
+
+	if (prop->count != 4 || rangesanity(prop->value, 4, 8, &t->md))
+		return;
+
+	for (i = 0; i < 4; i++, b += 8) {
+		d = exif4byte(b + 4, t->md.order);
+		v[i] = d ? (double)exif4byte(b, t->md.order) / (double)d : 0;
+	}
+
+	exifstralloc(&prop->str, 64);
+	if (v[1] && v[1] != v[0])
+		snprintf(prop->str, 64, "%.1f - %.1f mm", v[0], v[1]);
+	else
+		snprintf(prop->str, 64, "%.1f mm", v[0]);
+
+	i = strlen(prop->str);
+	if (v[3] && v[3] != v[2])
+		snprintf(prop->str + i, 64 - i, "; f/%.1f - f/%.1f", v[2],
+		    v[3]);
+	else if (v[2])
+		snprintf(prop->str + i, 64 - i, "; f/%.1f", v[2]);
+}
+
+
+/*
  * Post-process property values.  By now we've got all of the standard
  * Exif tags read in (but not maker tags), so it's safe to work out
  * dependencies between tags.
@@ -404,6 +439,19 @@ postprop(struct exifprop *prop, struct exiftags *t)
 		snprintf(prop->str, 15, "%d mm", prop->value);
 		break;
 
+	case EXIF_T_LENSSPEC:
+		lensspec(prop, t);
+		break;
+
+	/* A lens made by the camera's maker goes without saying. */
+
+	case EXIF_T_LENSMAKE:
+		if ((tmpprop = findprop(h, tags, EXIF_T_EQUIPMAKE)) &&
+		    tmpprop->str && prop->str &&
+		    !strcmp(tmpprop->str, prop->str))
+			prop->lvl = ED_VRB;
+		break;
+
 	/*
 	 * XXX This really should be in parsetag() to guarantee that it's
 	 * done before we process the maker notes.  However, I haven't seen
@@ -506,6 +554,16 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 		return;
 	}
 
+	/* The interoperability version is four characters (e.g., "0100"). */
+
+	if (prop->tagset == interoptags && prop->tag == 0x0002) {
+		exifstralloc(&prop->str, 5);
+		byte4exif(prop->value, (unsigned char *)prop->str, o);
+		for (c = prop->str; *c; c++)
+			if (!isprint((unsigned char)*c)) *c = '_';
+		return;
+	}
+
 	/* XXX Probably shouldn't process this switch for non-standard tags. */
 
 	switch (prop->tag) {
@@ -529,11 +587,13 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 			readifd(prop->value, &dir->next, tags, md);
 		else
 #endif
-			if (prop->tag == EXIF_T_GPSIFD) {
+			if (prop->tag == EXIF_T_GPSIFD)
 				dir->next = readifds(prop->value, gpstags, md);
-			} else {
+			else if (prop->tag == EXIF_T_INTEROP)
+				dir->next = readifds(prop->value, interoptags,
+				    md);
+			else
 				dir->next = readifds(prop->value, tags, md);
-			}
 
 		if (!dir->next) {
 

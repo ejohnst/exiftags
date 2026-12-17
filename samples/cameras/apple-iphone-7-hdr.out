@@ -6,6 +6,7 @@ Camera Model: iPhone 7
 Camera Software: 11.1.2
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 28 mm
+Lens Model: iPhone 7 back camera 3.99mm f/1.8
 
 Image-Specific Properties:
 
@@ -51,12 +52,15 @@ Subject Area: 2015, 1511, 2217, 1330
 DateTimeOriginal Second Fraction: 178
 DateTimeDigitized Second Fraction: 178
 Scene Type: Unknown
+Lens Specification: 4.0 mm; f/1.8
+Lens Make: Apple
 Latitude Reference: N
 Longitude Reference: W
 Altitude Reference: 0
 GPS Speed Reference: km/h
 GPS Image Direction Ref: True North
 GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 16
 Maker Note Version: 9
 Auto Exposure Stable: Yes
 Auto Exposure Target: 149
@@ -73,13 +77,9 @@ Unsupported Properties:
 GPS Info IFD Pointer: 1778
 Manufacturer Notes: 712
 Supported FlashPix Version: 808529968
-Unknown: 4.0
-Unknown: Apple
-Unknown: iPhone 7 back camera 3.99mm f/1.8
 Movement Speed: 163/3104
 Image Direction: 129.2
 Destination Direction: 129.2
-Unknown: 16
 Apple Unknown: 248
 Apple Unknown: 806
 Apple Unknown: 37

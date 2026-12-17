@@ -159,6 +159,10 @@ typedef __int32 int32_t;
 #define EXIF_T_CONTRAST		0xa408
 #define EXIF_T_SATURATION	0xa409
 #define EXIF_T_SHARPNESS	0xa40a
+#define EXIF_T_BODYSERIAL	0xa431
+#define EXIF_T_LENSSPEC		0xa432
+#define EXIF_T_LENSMAKE		0xa433
+#define EXIF_T_LENSMODEL	0xa434
 
 
 /* Byte order. */

@@ -58,6 +58,7 @@ Resolution Unit: i
 Offset to JPEG SOI: 9716
 Bytes of JPEG Data: 6777
 Chrominance Comp Positioning: Co-Sited
+Sensitivity Type: Standard Output Sensitivity
 Exif Version: 2.30
 Image Generated: 2015:04:05 11:42:46
 Image Digitized: 2015:04:05 11:42:46
@@ -68,13 +69,14 @@ Scene Type: Directly Photographed
 White Balance: Auto
 Digital Zoom Ratio: Unused
 Contrast: Normal
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
 Unknown: 234
 Unknown: 442
 Unknown: 506
-Unknown: 1
 Manufacturer Notes: 1148
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 9032
@@ -161,8 +163,6 @@ Panasonic Unknown: 1
 Panasonic Unknown: 1
 Panasonic Unknown: 1
 Panasonic Unknown: 9999:99:99 00:00:00
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 stderr:

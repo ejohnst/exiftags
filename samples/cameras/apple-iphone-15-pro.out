@@ -6,6 +6,7 @@ Camera Model: iPhone 15 Pro
 Camera Software: 27.2.1
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 48 mm
+Lens Model: iPhone 15 Pro back triple camera 6.765mm f/1.78
 
 Image-Specific Properties:
 
@@ -40,20 +41,28 @@ Camera Type: Back Normal
 Other Properties:
 
 Resolution Unit: i
+Host Computer: iPhone 15 Pro
 Exif IFD Pointer: 224
 Exif Version: 2.32
 Image Generated: 2026:12:12 17:46:08
 Image Digitized: 2026:12:12 17:46:08
+DateTime UTC Offset: -05:00
+DateTimeOriginal UTC Offset: -05:00
+DateTimeDigitized UTC Offset: -05:00
 Shutter Speed: 1/40 sec
 Subject Area: 2297, 670, 427, 426
 DateTimeOriginal Second Fraction: 573
 DateTimeDigitized Second Fraction: 573
 Scene Type: Unknown
+Lens Specification: 2.2 - 9.0 mm; f/1.8 - f/2.8
+Lens Make: Apple
+Composite Image: Composite
 Latitude Reference: N
 Longitude Reference: W
 Altitude Reference: 0
 GPS Image Direction Ref: True North
 GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 3.5
 Maker Note Version: 17
 Auto Exposure Stable: Yes
 Auto Exposure Target: 208
@@ -73,19 +82,10 @@ Autofocus Confidence: 100
 
 Unsupported Properties:
 
-Unknown: iPhone 15 Pro
 GPS Info IFD Pointer: 2594
-Unknown: -05:00
-Unknown: -05:00
-Unknown: -05:00
 Manufacturer Notes: 754
-Unknown: 2.2
-Unknown: Apple
-Unknown: iPhone 15 Pro back triple camera 6.765mm f/1.78
-Unknown: 2
 Image Direction: 163.1
 Destination Direction: 163.1
-Unknown: 3.5
 Apple Unknown: 716
 Apple Unknown: 1228
 Apple Unknown: 9

@@ -43,6 +43,8 @@ Meaning of Each Comp: Unknown
 Image Compression Mode: 2
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -51,8 +53,6 @@ Manufacturer Notes: 916
 Comment: 666
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 886
-Unknown: R98
-Unknown: 808464688
 stderr:
 ./exiftags: maker note not supported
 exit: 0

@@ -60,6 +60,7 @@ Exif IFD Pointer: 338
 Compression Scheme: JPEG Compression (Thumbnail)
 Offset to JPEG SOI: 36996
 Bytes of JPEG Data: 4948
+Sensitivity Type: Recommended Exposure Index
 Exif Version: 2.30
 Image Generated: 2016:08:17 14:12:39
 Image Digitized: 2016:08:17 14:12:39
@@ -77,12 +78,13 @@ GPS Info Version: 2.3.0.0
 Nikon Note Version: 2.10
 Flash Used: No
 Digital Vari-Program: 
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
 Copyright: 
 GPS Info IFD Pointer: 36936
-Unknown: 2
 Manufacturer Notes: 924
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 36890
@@ -121,8 +123,6 @@ Nikon Unknown: 11138
 Nikon Unknown: 11170
 Nikon Unknown: 16711680
 Nikon Unknown: 11342
-Unknown: R98
-Unknown: 808464688
 stderr:
 ./exiftags: field count mismatch (NikonWhiteBalBias)
 exit: 0

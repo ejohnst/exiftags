@@ -52,6 +52,8 @@ Image Digitized: 2016:06:23 08:37:39
 Meaning of Each Comp: Unknown
 Shutter Speed: 1/910 sec
 Digital Zoom Ratio: 1
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -59,8 +61,6 @@ GPS Info IFD Pointer: 898
 Manufacturer Notes: 688
 Supported FlashPix Version: 808529968
 Interoperability IFD Pointer: 868
-Unknown: R98
-Unknown: 808529968
 stderr:
 ./exiftags: maker note not supported
 ./exiftags: field type mismatch (SceneType)

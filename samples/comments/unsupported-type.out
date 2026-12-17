@@ -95,6 +95,10 @@ Custom Function: AF-assist light - Auto
 Custom Function: Tv/Av and exposure level - 1/3 Stop
 Custom Function: Mirror lockup - Disabled
 Custom Function: Shutter/AE lock buttons - AF/AE Lock
+Interoperability Index: R98
+Interoperability Version: 0100
+Related Image Width: 3072
+Related Image Height: 2048
 
 Unsupported Properties:
 
@@ -161,10 +165,6 @@ Canon Unknown: 1732
 Canon Unknown: 10, 579, 1021, 1027, 577
 Canon Unknown: 16, 3523, 0, 0, 0, 0, 0, 0
 Canon Unknown: 1784
-Unknown: R98
-Unknown: 808464688
-Unknown: 3072
-Unknown: 2048
 exit: 0
 $ exifcom -v
 Supported Length: 256

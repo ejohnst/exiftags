@@ -57,14 +57,14 @@ Shutter Speed: 1/64 sec
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
 Digital Zoom Ratio: Unused
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
 Manufacturer Notes: 910
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 13816
-Unknown: R98
-Unknown: 808464688
 stderr:
 ./exiftags: maker note not supported
 exit: 0

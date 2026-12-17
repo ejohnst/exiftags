@@ -42,6 +42,8 @@ Exif Version: 2.10
 Image Generated: 2002:05:16 15:43:26
 Image Digitized: 2002:05:16 15:43:26
 Meaning of Each Comp: Unknown
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -99,8 +101,6 @@ Minolta Unknown: 13796
 Minolta Compressed Image Size: 1826901
 Minolta Unknown: 1846695
 Minolta Print Image Management: 14150
-Unknown: R98
-Unknown: 808529968
 stderr:
 ./exiftags: Minolta maker note not fully supported
 exit: 0

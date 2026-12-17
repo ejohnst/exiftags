@@ -6,6 +6,7 @@ Camera Model: iPhone 5c
 Camera Software: 7.0.4
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 33 mm
+Lens Model: iPhone 5c front camera 2.15mm f/2.4
 
 Image-Specific Properties:
 
@@ -52,6 +53,8 @@ Shutter Speed: 1/30 sec
 DateTimeOriginal Second Fraction: 367
 DateTimeDigitized Second Fraction: 367
 Scene Type: Unknown
+Lens Specification: 2.1 mm; f/2.4
+Lens Make: Apple
 Latitude Reference: N
 Longitude Reference: W
 Altitude Reference: 0
@@ -67,9 +70,6 @@ Unsupported Properties:
 GPS Info IFD Pointer: 928
 Manufacturer Notes: 658
 Supported FlashPix Version: 808529968
-Unknown: 2.1
-Unknown: Apple
-Unknown: iPhone 5c front camera 2.15mm f/2.4
 Image Direction: 33.2
 Apple Unknown: 92
 exit: 0

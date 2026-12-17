@@ -6,6 +6,7 @@ Camera Model: iPhone 11 Pro
 Camera Software: 13.1.2
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 26 mm
+Lens Model: iPhone 11 Pro back triple camera 4.25mm f/1.8
 
 Image-Specific Properties:
 
@@ -43,18 +44,24 @@ Exif IFD Pointer: 210
 Exif Version: 2.31
 Image Generated: 2019:10:13 14:21:16
 Image Digitized: 2019:10:13 14:21:16
+DateTime UTC Offset: -04:00
+DateTimeOriginal UTC Offset: -04:00
+DateTimeDigitized UTC Offset: -04:00
 Meaning of Each Comp: Unknown
 Shutter Speed: 1/266 sec
 Subject Area: 2002, 1505, 2213, 1324
 DateTimeOriginal Second Fraction: 960
 DateTimeDigitized Second Fraction: 960
 Scene Type: Unknown
+Lens Specification: 1.5 - 6.0 mm; f/1.8 - f/2.4
+Lens Make: Apple
 Latitude Reference: N
 Longitude Reference: W
 Altitude Reference: 0
 GPS Speed Reference: km/h
 GPS Image Direction Ref: True North
 GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 8.0
 Maker Note Version: 11
 Auto Exposure Stable: Yes
 Auto Exposure Target: 175
@@ -70,18 +77,11 @@ Photo ID: 00000000-0000-0000-0000-000000000000
 Unsupported Properties:
 
 GPS Info IFD Pointer: 1976
-Unknown: -04:00
-Unknown: -04:00
-Unknown: -04:00
 Manufacturer Notes: 764
 Supported FlashPix Version: 808529968
-Unknown: 1.5
-Unknown: Apple
-Unknown: iPhone 11 Pro back triple camera 4.25mm f/1.8
 Movement Speed: 0.1
 Image Direction: 160.4
 Destination Direction: 160.4
-Unknown: 8.0
 Apple Unknown: 320
 Apple Unknown: 878
 Apple Unknown: 17

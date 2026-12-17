@@ -62,6 +62,8 @@ Resolution Unit: i
 Offset to JPEG SOI: 8936
 Bytes of JPEG Data: 5162
 ISO Speed Rating: 1600
+Sensitivity Type: Recommended Exposure Index
+Recommended Exposure Index: 1600
 Exif Version: 2.30
 Image Generated: 2014:05:24 16:10:35
 Image Digitized: 2014:05:24 16:10:35
@@ -75,6 +77,10 @@ Focal Plane Horiz Resolution: 5715 dpi
 Focal Plane Vert Resolution: 5808 dpi
 Focal Plane Res Unit: i
 White Balance: Auto
+Owner Name: 
+Body Serial Number: 0000000000
+Lens Specification: 28.0 mm
+Lens Model: EF28mm f/1.8 USM
 Lens Size: 28.00 mm
 Base Zoom Resolution: 0
 Zoomed Resolution: 0
@@ -91,20 +97,18 @@ Actuation Counter: 0
 Actuation Multiplier: 0
 Canon Tag93 Length: 60
 Canon TagA0 Length: 28
+Interoperability Index: R03
+Interoperability Version: 0100
+Related Image Width: 5184
+Related Image Height: 3456
 
 Unsupported Properties:
 
 Copyright: 
-Unknown: 2
-Unknown: 1600
 Manufacturer Notes: 1292
 Comment: 910
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 8788
-Unknown: 
-Unknown: 0000000000
-Unknown: 28
-Unknown: EF28mm f/1.8 USM
 Gamma Coefficient: 2.2
 Canon Tag1 Offset: 1766
 Canon Tag1 Unknown: num 48, val 0xFFFF
@@ -235,10 +239,6 @@ Canon Unknown: 8693
 Canon Unknown: 8721
 Canon Unknown: 8729
 Canon Unknown: 8757
-Unknown: R03
-Unknown: 808464688
-Unknown: 5184
-Unknown: 3456
 exit: 0
 $ exifcom -v
 Supported Length: 256

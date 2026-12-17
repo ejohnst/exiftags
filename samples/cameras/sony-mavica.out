@@ -46,14 +46,14 @@ Meaning of Each Comp: Unknown
 Image Compression Mode: 2
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
 Title: 
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 582
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 stderr:

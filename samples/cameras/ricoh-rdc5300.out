@@ -37,6 +37,8 @@ Image Generated: 2000:05:31 21:50:40
 Image Digitized: 2000:05:31 21:50:40
 Meaning of Each Comp: Unknown
 Image Compression Mode: 3
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -46,8 +48,6 @@ Comment: 658
 Supported FlashPix Version: 808529968
 Related Audio File: 
 Interoperability IFD Pointer: 936
-Unknown: R98
-Unknown: 808529968
 stderr:
 ./exiftags: maker note not supported
 exit: 0

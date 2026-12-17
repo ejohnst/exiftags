@@ -57,6 +57,8 @@ Nikon Note Version: 0.0
 ISO Speed Used: 0
 Focus Distance: n/a
 Digital Zoom: None
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -67,8 +69,6 @@ Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 886
 Nikon Unknown: 8.8
 Nikon Unknown: 1226
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 Supported Length: 117

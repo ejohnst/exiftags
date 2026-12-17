@@ -60,6 +60,8 @@ Focal Plane Vert Resolution: 1671 dpcm
 Focal Plane Res Unit: cm
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -71,8 +73,6 @@ Quality Setting: 15 00:06
 Flash Strength: 1743005/269488144
 Fuji Unknown: 1
 Fuji Unknown: 0
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 stderr:

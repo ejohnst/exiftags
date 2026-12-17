@@ -74,6 +74,10 @@ Flash Bias: 0.00 EV
 Sequence Number: 0
 Canon Tag4 Length: 54
 Image Type: CRW:High definition CCD image
+Interoperability Index: THM
+Interoperability Version: 0100
+Related Image Width: 2272
+Related Image Height: 1704
 
 Unsupported Properties:
 
@@ -130,10 +134,6 @@ Canon Unknown: 0, 0, 0, 0, 0, 0
 Canon Unknown: 0, 0, 0, 0
 Canon Unknown: 17825792
 Canon Unknown: 1350
-Unknown: THM
-Unknown: 808464688
-Unknown: 2272
-Unknown: 1704
 exit: 0
 $ exifcom -v
 Supported Length: 256

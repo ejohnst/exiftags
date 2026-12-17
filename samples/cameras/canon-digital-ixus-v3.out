@@ -69,6 +69,10 @@ Sequence Number: 0
 Canon Tag4 Length: 66
 Image Type: IMG:DIGITAL IXUS v3 JPEG
 Owner Name: 
+Interoperability Index: R98
+Interoperability Version: 0100
+Related Image Width: 614
+Related Image Height: 460
 
 Unsupported Properties:
 
@@ -132,10 +136,6 @@ Canon Tag4 Unknown: num 05, val 0x0018
 Canon Tag4 Unknown: num 04, val 0x005F
 Canon Tag4 Unknown: num 03, val 0x0000
 Canon Tag4 Unknown: num 01, val 0x0000
-Unknown: R98
-Unknown: 808464688
-Unknown: 614
-Unknown: 460
 exit: 0
 $ exifcom -v
 Supported Length: 256

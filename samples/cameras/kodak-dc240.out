@@ -43,6 +43,8 @@ Meaning of Each Comp: Unknown
 Shutter Speed: 1/32 sec
 File Source: Other
 Scene Type: Unknown
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -50,8 +52,6 @@ Copyright: KODAK DC240 ZOOM DIGITAL CAMERA
 Manufacturer Notes: 712
 Supported FlashPix Version: 808529968
 Interoperability IFD Pointer: 1284
-Unknown: R98
-Unknown: 808529968
 stderr:
 ./exiftags: maker note not supported
 exit: 0

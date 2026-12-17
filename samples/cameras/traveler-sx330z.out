@@ -39,6 +39,8 @@ Image Generated: 2002:01:20 13:52:46
 Image Digitized: 2002:01:20 13:52:44
 Meaning of Each Comp: Unknown
 Image Compression Mode: 0.1
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -46,8 +48,6 @@ Title: TRAVELER DIGITAL CAMERA
 Manufacturer Notes: 536
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 886
-Unknown: R98
-Unknown: 808464688
 stderr:
 ./exiftags: maker note not supported
 exit: 0

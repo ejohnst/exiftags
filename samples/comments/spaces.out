@@ -77,6 +77,10 @@ Flash Bias: 0.00 EV
 Canon Tag4 Length: 52
 Image Type: IMG:PowerShot S110 JPEG
 Owner Name: 
+Interoperability Index: R98
+Interoperability Version: 0100
+Related Image Width: 1600
+Related Image Height: 1200
 
 Unsupported Properties:
 
@@ -129,10 +133,6 @@ Canon Unknown: 0, 0, 0, 0, 0, 0
 Canon Unknown: 0, 0, 0, 0
 Canon Unknown: 17367040
 Canon Unknown: 3, 1, 140, 137
-Unknown: R98
-Unknown: 808464688
-Unknown: 1600
-Unknown: 1200
 exit: 0
 $ exifcom -v
 Supported Length: 256

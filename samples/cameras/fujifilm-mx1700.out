@@ -50,14 +50,14 @@ Focal Plane Vert Resolution: 1087 dpcm
 Focal Plane Res Unit: cm
 File Source: Digital Still Camera
 Scene Type: Directly Photographed
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
 Copyright: 
 Supported FlashPix Version: 808464688
 Interoperability IFD Pointer: 708
-Unknown: R98
-Unknown: 808464688
 exit: 0
 $ exifcom -v
 stderr:

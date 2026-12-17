@@ -6,6 +6,7 @@ Camera Model: iPhone X
 Camera Software: 11.1
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 28 mm
+Lens Model: iPhone X back dual camera 4mm f/1.8
 
 Image-Specific Properties:
 
@@ -49,12 +50,15 @@ Subject Area: 639, 2027, 512, 511
 DateTimeOriginal Second Fraction: 980
 DateTimeDigitized Second Fraction: 980
 Scene Type: Unknown
+Lens Specification: 4.0 - 6.0 mm; f/1.8 - f/2.4
+Lens Make: Apple
 Latitude Reference: N
 Longitude Reference: W
 Altitude Reference: 0
 GPS Speed Reference: km/h
 GPS Image Direction Ref: True North
 GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 65
 Maker Note Version: 9
 Auto Exposure Stable: Yes
 Auto Exposure Target: 188
@@ -71,13 +75,9 @@ Unsupported Properties:
 GPS Info IFD Pointer: 1754
 Manufacturer Notes: 698
 Supported FlashPix Version: 808529968
-Unknown: 4
-Unknown: Apple
-Unknown: iPhone X back dual camera 4mm f/1.8
 Movement Speed: 0
 Image Direction: 187.0
 Destination Direction: 187.0
-Unknown: 65
 Apple Unknown: 236
 Apple Unknown: 794
 Apple Unknown: 16

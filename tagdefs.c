@@ -395,7 +395,31 @@ struct descrip subjdist[] = {
 };
 
 
-/* Exif 2.2 tags. */
+/* Sensitivity type. */
+
+struct descrip senstypes[] = {
+	{ 1,	"Standard Output Sensitivity" },
+	{ 2,	"Recommended Exposure Index" },
+	{ 3,	"ISO Speed" },
+	{ 4,	"SOS and REI" },
+	{ 5,	"SOS and ISO Speed" },
+	{ 6,	"REI and ISO Speed" },
+	{ 7,	"SOS, REI, and ISO Speed" },
+	{ -1,	"Unknown" },
+};
+
+
+/* Composite image. */
+
+struct descrip composite[] = {
+	{ 1,	"Not Composite" },
+	{ 2,	"Composite" },
+	{ 3,	"Composite Captured When Shooting" },
+	{ -1,	"Unknown" },
+};
+
+
+/* Exif 2.2, 2.3, 2.31, 2.32 tags. */
 
 struct exiftag tags[] = {
 	{ 0x0100, TIFF_UNKN,  1,  ED_IMG, 		/* columns */
@@ -444,6 +468,8 @@ struct exiftag tags[] = {
 	    "DateTime", "Image Created", NULL },
 	{ 0x013b, TIFF_ASCII, 0,  ED_CAM,
 	    "Artist", "Photographer", NULL },
+	{ 0x013c, TIFF_ASCII, 0,  ED_VRB,		/* TIFF 6.0 */
+	    "HostComputer", "Host Computer", NULL },
 	{ 0x013e, TIFF_RTNL,  2,  ED_IMG,
 	    "WhitePoint", "White Point Chromaticity", NULL },
 	{ 0x013f, TIFF_RTNL,  6,  ED_VRB,
@@ -492,6 +518,18 @@ struct exiftag tags[] = {
 	    "ISOSpeedRatings", "ISO Speed Rating", NULL },
 	{ 0x8828, TIFF_UNDEF, 0,  ED_CAM,
 	    "OECF", "Opto-Electric Conversion Factor", NULL },
+	{ 0x8830, TIFF_SHORT, 1,  ED_VRB,		/* 2.3 */
+	    "SensitivityType", "Sensitivity Type", senstypes },
+	{ 0x8831, TIFF_LONG,  1,  ED_VRB,		/* 2.3 */
+	    "StandardOutputSensitivity", "Standard Output Sensitivity", NULL },
+	{ 0x8832, TIFF_LONG,  1,  ED_VRB,		/* 2.3 */
+	    "RecommendedExposureIndex", "Recommended Exposure Index", NULL },
+	{ 0x8833, TIFF_LONG,  1,  ED_VRB,		/* 2.3 */
+	    "ISOSpeed", "ISO Speed", NULL },
+	{ 0x8834, TIFF_LONG,  1,  ED_VRB,		/* 2.3 */
+	    "ISOSpeedLatitudeyyy", "ISO Speed Latitude yyy", NULL },
+	{ 0x8835, TIFF_LONG,  1,  ED_VRB,		/* 2.3 */
+	    "ISOSpeedLatitudezzz", "ISO Speed Latitude zzz", NULL },
 	{ 0x9000, TIFF_UNDEF, 4,  ED_VRB,
 	    "ExifVersion", "Exif Version", NULL },
 	{ 0x9003, TIFF_ASCII, 20, ED_VRB,
@@ -502,6 +540,12 @@ struct exiftag tags[] = {
 	    "ComponentsConfiguration", "Meaning of Each Comp", compconfig },
 	{ 0x9102, TIFF_RTNL,  1,  ED_VRB,
 	    "CompressedBitsPerPixel", "Image Compression Mode", NULL },
+	{ 0x9010, TIFF_ASCII, 7,  ED_VRB,		/* 2.31 */
+	    "OffsetTime", "DateTime UTC Offset", NULL },
+	{ 0x9011, TIFF_ASCII, 7,  ED_VRB,		/* 2.31 */
+	    "OffsetTimeOriginal", "DateTimeOriginal UTC Offset", NULL },
+	{ 0x9012, TIFF_ASCII, 7,  ED_VRB,		/* 2.31 */
+	    "OffsetTimeDigitized", "DateTimeDigitized UTC Offset", NULL },
 	{ 0x9201, TIFF_SRTNL, 1,  ED_IMG,		/* s */
 	    "ShutterSpeedValue", "Shutter Speed", NULL },
 	{ 0x9202, TIFF_RTNL,  1,  ED_IMG,
@@ -534,6 +578,18 @@ struct exiftag tags[] = {
 	    "SubsecTimeOrginal", "DateTimeOriginal Second Fraction", NULL },
 	{ 0x9292, TIFF_ASCII, 0,  ED_VRB,
 	    "SubsecTimeDigitized", "DateTimeDigitized Second Fraction", NULL },
+	{ 0x9400, TIFF_SRTNL, 1,  ED_IMG,		/* 2.31 */
+	    "Temperature", "Temperature (C)", NULL },
+	{ 0x9401, TIFF_RTNL,  1,  ED_IMG,		/* 2.31 */
+	    "Humidity", "Humidity (%)", NULL },
+	{ 0x9402, TIFF_RTNL,  1,  ED_IMG,		/* 2.31 */
+	    "Pressure", "Pressure (hPa)", NULL },
+	{ 0x9403, TIFF_SRTNL, 1,  ED_IMG,		/* 2.31 */
+	    "WaterDepth", "Water Depth (m)", NULL },
+	{ 0x9404, TIFF_RTNL,  1,  ED_IMG,		/* 2.31 */
+	    "Acceleration", "Acceleration (mGal)", NULL },
+	{ 0x9405, TIFF_SRTNL, 1,  ED_IMG,		/* 2.31 */
+	    "CameraElevationAngle", "Camera Elevation Angle (deg)", NULL },
 	{ 0xa000, TIFF_UNDEF, 4,  ED_UNK,
 	    "FlashPixVersion", "Supported FlashPix Version", NULL },
 	{ 0xa001, TIFF_SHORT, 1,  ED_IMG,
@@ -594,8 +650,46 @@ struct exiftag tags[] = {
 	    "SubjectDistRange", "Subject Distance Range", subjdist },
 	{ 0xa420, TIFF_ASCII, 33, ED_IMG,
 	    "ImageUniqueID", "Unique Image ID", NULL },
+	{ 0xa430, TIFF_ASCII, 0,  ED_CAM,		/* 2.3 */
+	    "CameraOwnerName", "Owner Name", NULL },
+	{ 0xa431, TIFF_ASCII, 0,  ED_CAM,		/* 2.3 */
+	    "BodySerialNumber", "Body Serial Number", NULL },
+	{ 0xa432, TIFF_RTNL,  4,  ED_VRB,		/* 2.3 */
+	    "LensSpecification", "Lens Specification", NULL },
+	{ 0xa433, TIFF_ASCII, 0,  ED_CAM,		/* 2.3 */
+	    "LensMake", "Lens Make", NULL },
+	{ 0xa434, TIFF_ASCII, 0,  ED_CAM,		/* 2.3 */
+	    "LensModel", "Lens Model", NULL },
+	{ 0xa435, TIFF_ASCII, 0,  ED_CAM,		/* 2.3 */
+	    "LensSerialNumber", "Lens Serial Number", NULL },
+	{ 0xa460, TIFF_SHORT, 1,  ED_VRB,		/* 2.32 */
+	    "CompositeImage", "Composite Image", composite },
+	{ 0xa461, TIFF_SHORT, 2,  ED_UNK,		/* 2.32 */
+	    "SourceImageNumberOfCompositeImage", "Composite Source Images",
+	    NULL },
+	{ 0xa462, TIFF_UNDEF, 0,  ED_UNK,		/* 2.32 */
+	    "SourceExposureTimesOfCompositeImage",
+	    "Composite Source Exposure Times", NULL },
 	{ 0xa500, TIFF_RTNL,  1,  ED_UNK,
 	    "GammaCoefficient", "Gamma Coefficient", NULL },
+	{ 0xffff, TIFF_UNKN,  0,  ED_UNK,
+	    "Unknown", NULL, NULL },
+};
+
+
+/* Interoperability IFD tags (Exif 2.1). */
+
+struct exiftag interoptags[] = {
+	{ 0x0001, TIFF_ASCII, 0,  ED_VRB,
+	    "InteroperabilityIndex", "Interoperability Index", NULL },
+	{ 0x0002, TIFF_UNDEF, 4,  ED_VRB,
+	    "InteroperabilityVersion", "Interoperability Version", NULL },
+	{ 0x1000, TIFF_ASCII, 0,  ED_VRB,
+	    "RelatedImageFileFormat", "Related Image Format", NULL },
+	{ 0x1001, TIFF_UNKN,  1,  ED_VRB,
+	    "RelatedImageWidth", "Related Image Width", NULL },
+	{ 0x1002, TIFF_UNKN,  1,  ED_VRB,
+	    "RelatedImageLength", "Related Image Height", NULL },
 	{ 0xffff, TIFF_UNKN,  0,  ED_UNK,
 	    "Unknown", NULL, NULL },
 };

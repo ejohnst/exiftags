@@ -1,0 +1,68 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Acme
+Camera Model: Model 9
+Owner Name: An Owner
+Body Serial Number: B123456
+Lens Make: Lensmake
+Lens Model: 24-105mm F3.5-5.6
+Lens Serial Number: L654321
+
+Image-Specific Properties:
+
+ISO Speed Rating: 400
+Temperature (C): -5.5
+Humidity (%): 45.5
+Pressure (hPa): 1013.2
+Water Depth (m): 12.5
+Acceleration (mGal): 980.6
+Camera Elevation Angle (deg): -15
+
+Other Properties:
+
+Host Computer: Computer
+Exif IFD Pointer: 98
+Sensitivity Type: Recommended Exposure Index
+Standard Output Sensitivity: 400
+Recommended Exposure Index: 400
+ISO Speed: 400
+ISO Speed Latitude yyy: 200
+ISO Speed Latitude zzz: 800
+Exif Version: 2.32
+Image Generated: 2020:01:02 03:04:05
+DateTime UTC Offset: +09:00
+DateTimeOriginal UTC Offset: +09:00
+DateTimeDigitized UTC Offset: -03:30
+Lens Specification: 24.0 - 105.0 mm; f/3.5 - f/5.6
+Composite Image: Composite Captured When Shooting
+GPS Info Version: 2.3.0.0
+Horizontal Positioning Error (m): 4.8
+Interoperability Index: R03
+Interoperability Version: 0100
+Related Image Width: 6000
+Related Image Height: 4000
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 675
+Interoperability IFD Pointer: 529
+Composite Source Images: 131075
+Composite Source Exposure Times: 667
+exit: 0
+$ exifcom -v
+stderr:
+samples/synthetic/standard-2.32.jpg: comment not available
+exit: 1
+$ exiftime
+Image Generated: 2020:01:02 03:04:05
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 512616623 727
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 2020:01:02 03:04:05 -> 2021:01:02 03:04:05
+exit: 0
+copy: 1086173894 727

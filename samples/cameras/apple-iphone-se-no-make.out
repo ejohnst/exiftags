@@ -3,6 +3,8 @@ Camera-Specific Properties:
 
 Sensing Method: One-Chip Color Area
 Focal Length (35mm Equiv): 29 mm
+Lens Make: Apple
+Lens Model: iPhone SE back camera 4.15mm f/2.2
 
 Image-Specific Properties:
 
@@ -36,14 +38,12 @@ Meaning of Each Comp: Unknown
 Shutter Speed: 1/17 sec
 Subject Area: 2600, 2580, 153, 154
 Scene Type: Unknown
+Lens Specification: 4.2 mm; f/2.2
 
 Unsupported Properties:
 
 Manufacturer Notes: 508
 Supported FlashPix Version: 808529968
-Unknown: 4.2
-Unknown: Apple
-Unknown: iPhone SE back camera 4.15mm f/2.2
 stderr:
 ./exiftags: maker note not supported
 exit: 0

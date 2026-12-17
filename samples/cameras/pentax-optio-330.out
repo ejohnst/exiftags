@@ -44,6 +44,8 @@ Meaning of Each Comp: Unknown
 Image Compression Mode: 4
 File Source: Other
 Recorded Pixels: Unknown
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -73,8 +75,6 @@ Asahi Unknown: 0
 Asahi Unknown: 40
 Asahi Unknown: 1280265760
 Asahi Unknown: 538976288
-Unknown: R98
-Unknown: 808529968
 exit: 0
 $ exifcom -v
 stderr:

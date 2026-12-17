@@ -83,6 +83,10 @@ Custom Function: AF-assist light - Auto
 Custom Function: Tv/Av and exposure level - 1/2 Stop
 Custom Function: Mirror lockup - Disabled
 Custom Function: Shutter/AE lock buttons - AF/AE Lock
+Interoperability Index: R98
+Interoperability Version: 0100
+Related Image Width: 3072
+Related Image Height: 2048
 
 Unsupported Properties:
 
@@ -149,10 +153,6 @@ Canon Tag4 Unknown: num 01, val 0x0000
 Custom Function: 890
 Custom Function: Canon D30/D60 Custom Unknown 0 - 0
 Canon Unknown: 23494656
-Unknown: R98
-Unknown: 808464688
-Unknown: 3072
-Unknown: 2048
 exit: 0
 $ exifcom -v
 Supported Length: 256

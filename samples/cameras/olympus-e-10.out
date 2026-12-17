@@ -42,6 +42,8 @@ Image Generated: 2002:02:25 07:40:36
 Image Digitized: 2002:02:25 07:40:36
 Meaning of Each Comp: Unknown
 File Source: Other
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -113,8 +115,6 @@ Olympus Unknown: 3496
 Olympus Unknown: 0
 Olympus Unknown: 3540
 Olympus Unknown: 4
-Unknown: R98
-Unknown: 808529968
 exit: 0
 $ exifcom -v
 Supported Length: 117

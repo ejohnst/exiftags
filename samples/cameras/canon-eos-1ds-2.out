@@ -103,6 +103,10 @@ Actuation Counter: 1695
 Actuation Multiplier: 0
 Canon Tag93 Length: 18
 Canon TagA0 Length: 24
+Interoperability Index: R98
+Interoperability Version: 0100
+Related Image Width: 4064
+Related Image Height: 2704
 
 Unsupported Properties:
 
@@ -199,10 +203,6 @@ Canon Unknown: 12, 0, 0, 0, 65535, 65535
 Canon Unknown: 3282
 Canon Unknown: 3306
 Canon Unknown: 3402
-Unknown: R98
-Unknown: 808464688
-Unknown: 4064
-Unknown: 2704
 exit: 0
 $ exifcom -v
 Supported Length: 256

@@ -43,6 +43,8 @@ malformed/	Files that crashed, hung, or exhausted memory in earlier
     rational-count0		Rational with a count of zero at the end of
 				the TIFF.
     srational-min		Signed rational of INT_MIN/-1.
+    lensspec-end		Lens specification running past the end of
+				the TIFF.
     nikon-0084-ascii		Lens range arriving as a 5 byte string,
 				too small for the formatted value.
     *-long			Maker tag arriving as a LONG, leaving no

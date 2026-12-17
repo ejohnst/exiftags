@@ -51,6 +51,8 @@ Meaning of Each Comp: Unknown
 Image Compression Mode: 0.5
 File Source: Other
 Digital Zoom Ratio: Unused
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -90,8 +92,6 @@ Casio Unknown: 0
 Casio Unknown: 0
 Casio Unknown: 0
 Casio Unknown: 0
-Unknown: R98
-Unknown: 808529968
 stderr:
 ./exiftags: Casio maker note version not supported
 exit: 0

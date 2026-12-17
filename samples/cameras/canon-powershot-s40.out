@@ -80,6 +80,10 @@ Flash Bias: 0.00 EV
 Sequence Number: 0
 Canon Tag4 Length: 54
 Image Type: IMG:PowerShot S40 JPEG
+Interoperability Index: R98
+Interoperability Version: 0100
+Related Image Width: 2272
+Related Image Height: 1704
 
 Unsupported Properties:
 
@@ -136,10 +140,6 @@ Canon Unknown: 0, 0, 0, 0, 0, 0
 Canon Unknown: 0, 0, 0, 0
 Canon Unknown: 17891328
 Canon Unknown: 1350
-Unknown: R98
-Unknown: 808464688
-Unknown: 2272
-Unknown: 1704
 exit: 0
 $ exifcom -v
 Supported Length: 256

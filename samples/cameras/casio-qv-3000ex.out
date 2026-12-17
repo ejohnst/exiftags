@@ -51,6 +51,8 @@ Meaning of Each Comp: Unknown
 Image Compression Mode: 3.6
 File Source: Other
 Object Distance: 179
+Interoperability Index: R98
+Interoperability Version: 0100
 
 Unsupported Properties:
 
@@ -66,8 +68,6 @@ Casio Unknown: 1
 Casio Unknown: 8978524
 Casio Unknown: 16
 Casio Unknown: 16
-Unknown: R98
-Unknown: 808529968
 exit: 0
 $ exifcom -v
 stderr:

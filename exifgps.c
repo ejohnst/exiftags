@@ -95,7 +95,7 @@ static struct descrip gps_bear[] = {
 };
 
 
-/* GPS info version 2.2.0.0 tags. */
+/* GPS info version 2.2.0.0, 2.3 tags. */
 
 struct exiftag gpstags[] = {
 	{ 0x0000, TIFF_BYTE,  4,  ED_VRB,
@@ -160,6 +160,8 @@ struct exiftag gpstags[] = {
 	    "GPSDateStamp", "Date (UTC)", NULL },
 	{ 0x001e, TIFF_SHORT, 1,  ED_IMG,
 	    "GPSDifferental", "GPS Differential Correction", gps_diff },
+	{ 0x001f, TIFF_RTNL,  1,  ED_VRB,		/* Exif 2.3 */
+	    "GPSHPositioningError", "Horizontal Positioning Error (m)", NULL },
 	{ 0xffff, TIFF_UNKN,  0,  ED_UNK,
 	    "Unknown", NULL, NULL },
 };
