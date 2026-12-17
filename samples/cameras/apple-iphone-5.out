@@ -1,0 +1,83 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 5
+Camera Software: 6.1.4
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 33 mm
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2013:09:12 14:43:30
+Exposure Time: 1/40 sec
+F-Number: f/2.4
+Exposure Program: Normal Program
+ISO Speed Rating: 64
+Lens Aperture: f/2.4
+Brightness: 4.6 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 4.13 mm
+Color Space Information: sRGB
+Image Width: 3264
+Image Height: 2448
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 18:43:26.78
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 204
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 890
+Bytes of JPEG Data: 6116
+Exif Version: 2.21
+Image Generated: 2013:09:12 14:43:30
+Image Digitized: 2013:09:12 14:43:30
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/40 sec
+Subject Area: 1631, 1223, 881, 881
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Image Direction Ref: True North
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 594
+Supported FlashPix Version: 808529968
+Image Direction: 280.5
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-5.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2013:09:12 14:43:30
+Image Generated: 2013:09:12 14:43:30
+Image Digitized: 2013:09:12 14:43:30
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1129072006 8215
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2013:09:12 14:43:30 -> 2014:09:12 14:43:30
+Image Generated: 2013:09:12 14:43:30 -> 2014:09:12 14:43:30
+Image Digitized: 2013:09:12 14:43:30 -> 2014:09:12 14:43:30
+exit: 0
+copy: 78319783 8215

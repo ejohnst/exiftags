@@ -33,6 +33,9 @@ Longitude: W 123° 45' 6
 Altitude: 100.00 m
 Time (UTC): 15:24:38.00
 Date (UTC): 2026:08:02
+Capture Type: Scene
+Color Temperature: 5291 K
+Camera Type: Back Normal
 
 Other Properties:
 
@@ -52,6 +55,20 @@ Altitude Reference: 0
 GPS Speed Reference: km/h
 GPS Image Direction Ref: True North
 GPS Dest Bearing Ref: True North
+Maker Note Version: 16
+Auto Exposure Stable: Yes
+Auto Exposure Target: 183
+Auto Exposure Average: 187
+Autofocus Stable: Yes
+Acceleration Vector: -0.991, 0.018, -0.095 g
+Focus Distance Range: 0.15 - 1.39 m
+Content ID: 00000000-0000-0000-0000-000000000000
+Photos App Feature Flags: 0
+HDR Headroom: 1.010
+Signal to Noise Ratio: 54.126
+Photo ID: 00000000-0000-0000-0000-000000000000
+Focus Position: 81
+HDR Gain: 0.003
 
 Unsupported Properties:
 
@@ -69,8 +86,42 @@ Movement Speed: 0.3
 Image Direction: 134.8
 Destination Direction: 134.8
 Unknown: 2.1
-stderr:
-./exiftags: maker note not supported
+Apple Unknown: 656
+Apple Unknown: 1168
+Apple Unknown: 44
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 1349
+Apple Unknown: 139266
+Apple Unknown: q750n
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1408
+Apple Unknown: 1416
+Apple Unknown: 3
+Apple Unknown: 24212
+Apple Unknown: 8
+Apple Unknown: 145
+Apple Unknown: 2
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 1477
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 2
+Apple Unknown: 57.4
+Apple Unknown: 1559
+Apple Unknown: 1680
+Apple Unknown: 0
+Apple Unknown: 1
+Apple Unknown: 157
+Apple Unknown: 2434
+Apple Unknown: 0
+Apple Unknown: 1651534953
+Apple Unknown: 36372
+Apple Unknown: 26
 exit: 0
 $ exifcom -v
 stderr:

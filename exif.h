@@ -93,6 +93,7 @@ typedef __int32 int32_t;
 #define TIFF_SRTNL	10
 #define TIFF_FLOAT	11
 #define TIFF_DBL	12
+#define TIFF_LONG8	16	/* BigTIFF; used in Apple maker notes. */
 
 
 /* Dump level. */

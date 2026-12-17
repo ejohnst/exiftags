@@ -1,0 +1,87 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPad
+Camera Software: 7.1.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 60 mm
+
+Image-Specific Properties:
+
+Image Orientation: Left-Hand, Bottom
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2014:09:10 19:52:31
+Exposure Time: 1/15 sec
+F-Number: f/2.4
+Exposure Program: Normal Program
+ISO Speed Rating: 800
+Lens Aperture: f/2.4
+Brightness: -2.7 EV
+Metering Mode: Pattern
+Flash: No Flash Function
+Focal Length: 4.28 mm
+Color Space Information: sRGB
+Image Width: 1936
+Image Height: 1936
+Exposure Mode: Auto
+White Balance: Auto
+Digital Zoom Ratio: 1.3
+Scene Capture Type: Standard
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 188
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1040
+Bytes of JPEG Data: 4961
+Exif Version: 2.21
+Image Generated: 2014:09:10 19:52:31
+Image Digitized: 2014:09:10 19:52:31
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/15 sec
+Subject Area: 964, 964, 698, 695
+DateTimeOriginal Second Fraction: 626
+DateTimeDigitized Second Fraction: 626
+Scene Type: Unknown
+Maker Note Version: 0
+Auto Exposure Stable: No
+Auto Exposure Target: 211
+Auto Exposure Average: 61
+Autofocus Stable: Yes
+
+Unsupported Properties:
+
+Manufacturer Notes: 674
+Supported FlashPix Version: 808529968
+Unknown: 4.3
+Unknown: Apple
+Unknown: iPad back camera 4.28mm f/2.4
+Apple Unknown: 92
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-ipad.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2014:09:10 19:52:31
+Image Generated: 2014:09:10 19:52:31
+Image Digitized: 2014:09:10 19:52:31
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 4057614313 8215
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2014:09:10 19:52:31 -> 2015:09:10 19:52:31
+Image Generated: 2014:09:10 19:52:31 -> 2015:09:10 19:52:31
+Image Digitized: 2014:09:10 19:52:31 -> 2015:09:10 19:52:31
+exit: 0
+copy: 3853705036 8215

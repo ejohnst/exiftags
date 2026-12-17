@@ -1,0 +1,109 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone X
+Camera Software: 11.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 28 mm
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2017:11:23 15:31:36
+Exposure Time: 1/30 sec
+F-Number: f/1.8
+Exposure Program: Normal Program
+ISO Speed Rating: 500
+Lens Aperture: f/1.8
+Brightness: -0.3 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 4.00 mm
+Color Space Information: Uncalibrated
+Image Width: 4032
+Image Height: 3024
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 20:31:32.72
+Date (UTC): 2017:11:23
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 204
+Exif Version: 2.21
+Image Generated: 2017:11:23 15:31:36
+Image Digitized: 2017:11:23 15:31:36
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/30 sec
+Subject Area: 639, 2027, 512, 511
+DateTimeOriginal Second Fraction: 980
+DateTimeDigitized Second Fraction: 980
+Scene Type: Unknown
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Maker Note Version: 9
+Auto Exposure Stable: Yes
+Auto Exposure Target: 188
+Auto Exposure Average: 186
+Autofocus Stable: Yes
+Acceleration Vector: -0.080, -0.945, -0.318 g
+Focus Distance Range: 8.08 - 49.85 m
+Content ID: 00000000-0000-0000-0000-000000000000
+Capture Type: Unknown
+Photos App Feature Flags: 0
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 1754
+Manufacturer Notes: 698
+Supported FlashPix Version: 808529968
+Unknown: 4
+Unknown: Apple
+Unknown: iPhone X back dual camera 4mm f/1.8
+Movement Speed: 0
+Image Direction: 187.0
+Destination Direction: 187.0
+Unknown: 65
+Apple Unknown: 236
+Apple Unknown: 794
+Apple Unknown: 16
+Apple Unknown: 4
+Apple Unknown: 1
+Apple Unknown: 8192
+Apple Unknown: 0
+Apple Unknown: q750n
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-x.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2017:11:23 15:31:36
+Image Generated: 2017:11:23 15:31:36
+Image Digitized: 2017:11:23 15:31:36
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2307684134 19744
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2017:11:23 15:31:36 -> 2018:11:23 15:31:36
+Image Generated: 2017:11:23 15:31:36 -> 2018:11:23 15:31:36
+Image Digitized: 2017:11:23 15:31:36 -> 2018:11:23 15:31:36
+exit: 0
+copy: 3015112104 19744

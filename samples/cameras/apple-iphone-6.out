@@ -1,0 +1,106 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 6
+Camera Software: 8.1.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 29 mm
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2014:11:21 12:27:24
+Exposure Time: 1/30 sec
+F-Number: f/2.2
+Exposure Program: Normal Program
+ISO Speed Rating: 200
+Lens Aperture: f/2.2
+Brightness: 1.3 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 4.15 mm
+Color Space Information: sRGB
+Image Width: 3264
+Image Height: 2448
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 17:27:24.10
+Date (UTC): 2014:11:21
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 204
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1980
+Bytes of JPEG Data: 8310
+Exif Version: 2.21
+Image Generated: 2014:11:21 12:27:24
+Image Digitized: 2014:11:21 12:27:24
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/30 sec
+Subject Area: 1631, 1223, 1795, 1077
+DateTimeOriginal Second Fraction: 193
+DateTimeDigitized Second Fraction: 193
+Scene Type: Unknown
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Maker Note Version: 2
+Auto Exposure Stable: No
+Auto Exposure Target: 145
+Auto Exposure Average: 151
+Autofocus Stable: Yes
+Acceleration Vector: 0.037, -0.949, -0.236 g
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 1596
+Manufacturer Notes: 698
+Supported FlashPix Version: 808529968
+Unknown: 4.2
+Unknown: Apple
+Unknown: iPhone 6 back camera 4.15mm f/2.2
+Movement Speed: 0
+Image Direction: 156.6
+Destination Direction: 336.6
+Apple Unknown: 140
+Apple Unknown: 698
+Apple Unknown: 275
+Apple Unknown: 4
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-6.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2014:11:21 12:27:24
+Image Generated: 2014:11:21 12:27:24
+Image Digitized: 2014:11:21 12:27:24
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3003552334 12311
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2014:11:21 12:27:24 -> 2015:11:21 12:27:24
+Image Generated: 2014:11:21 12:27:24 -> 2015:11:21 12:27:24
+Image Digitized: 2014:11:21 12:27:24 -> 2015:11:21 12:27:24
+exit: 0
+copy: 701681422 12311

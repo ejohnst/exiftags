@@ -72,6 +72,7 @@ extern struct makerfun makers[];
 #define EXIF_MKR_LEICA		10
 #define EXIF_MKR_PANASONIC	11
 #define EXIF_MKR_SIGMA		12
+#define EXIF_MKR_APPLE		13
 #define EXIF_MKR_UNKNOWN	-1
 
 
@@ -108,5 +109,8 @@ extern struct ifd *panasonic_ifd(u_int32_t offset, struct tiffmeta *md);
 
 extern void sigma_prop(struct exifprop *prop, struct exiftags *t);
 extern struct ifd *sigma_ifd(u_int32_t offset, struct tiffmeta *md);
+
+extern void apple_prop(struct exifprop *prop, struct exiftags *t);
+extern struct ifd *apple_ifd(u_int32_t offset, struct tiffmeta *md);
 
 #endif

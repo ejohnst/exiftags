@@ -1,0 +1,61 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2008:09:18 17:02:16
+F-Number: f/2.8
+Color Space Information: Uncalibrated
+Image Width: 1600
+Image Height: 1200
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Time (UTC): 17:02:07.97
+
+Other Properties:
+
+Resolution Unit: i
+Exif IFD Pointer: 171
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 561
+Bytes of JPEG Data: 6246
+Image Generated: 2008:09:18 17:02:16
+Image Digitized: 2008:09:18 17:02:16
+Latitude Reference: N
+Longitude Reference: W
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 317
+Gamma Coefficient: 2.2
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2008:09:18 17:02:16
+Image Generated: 2008:09:18 17:02:16
+Image Digitized: 2008:09:18 17:02:16
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1182394515 6840
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2008:09:18 17:02:16 -> 2009:09:18 17:02:16
+Image Generated: 2008:09:18 17:02:16 -> 2009:09:18 17:02:16
+Image Digitized: 2008:09:18 17:02:16 -> 2009:09:18 17:02:16
+exit: 0
+copy: 2616866904 6840

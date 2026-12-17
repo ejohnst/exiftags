@@ -54,5 +54,6 @@ struct makerfun makers[] = {
 	{ EXIF_MKR_LEICA, "leica", leica_prop, leica_ifd },
 	{ EXIF_MKR_PANASONIC, "panasonic", panasonic_prop, panasonic_ifd },
 	{ EXIF_MKR_SIGMA, "sigma", sigma_prop, sigma_ifd },
+	{ EXIF_MKR_APPLE, "apple", apple_prop, apple_ifd },
 	{ EXIF_MKR_UNKNOWN, "unknown", NULL, NULL },
 };

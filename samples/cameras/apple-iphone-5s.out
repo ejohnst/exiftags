@@ -1,0 +1,79 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 5s
+Camera Software: 7.0.6
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 30 mm
+
+Image-Specific Properties:
+
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2014:05:21 18:36:29
+Exposure Time: 1/16 sec
+F-Number: f/2.2
+Exposure Program: Normal Program
+ISO Speed Rating: 160
+Lens Aperture: f/2.2
+Brightness: 1.0 EV
+Metering Mode: Pattern
+Flash: Flash, Compulsory
+Focal Length: 4.12 mm
+Color Space Information: sRGB
+Image Width: 1536
+Image Height: 2048
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+
+Other Properties:
+
+Resolution Unit: i
+Exif IFD Pointer: 168
+Exif Version: 2.21
+Image Generated: 2014:05:21 18:36:29
+Image Digitized: 2014:05:21 18:36:29
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/16 sec
+Subject Area: 919, 1552, 456, 457
+DateTimeOriginal Second Fraction: 795
+DateTimeDigitized Second Fraction: 795
+Scene Type: Unknown
+Maker Note Version: 0
+Auto Exposure Stable: Yes
+Auto Exposure Target: 107
+Auto Exposure Average: 158
+Autofocus Stable: Yes
+
+Unsupported Properties:
+
+Manufacturer Notes: 642
+Supported FlashPix Version: 808529968
+Unknown: 4.1
+Unknown: Apple
+Unknown: iPhone 5s back camera 4.12mm f/2.2
+Apple Unknown: 104
+Apple Unknown: 662
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-5s.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2014:05:21 18:36:29
+Image Generated: 2014:05:21 18:36:29
+Image Digitized: 2014:05:21 18:36:29
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2332709711 1515
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2014:05:21 18:36:29 -> 2015:05:21 18:36:29
+Image Generated: 2014:05:21 18:36:29 -> 2015:05:21 18:36:29
+Image Digitized: 2014:05:21 18:36:29 -> 2015:05:21 18:36:29
+exit: 0
+copy: 3556471039 1515

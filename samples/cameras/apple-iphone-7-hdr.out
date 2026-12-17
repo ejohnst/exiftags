@@ -1,0 +1,111 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 7
+Camera Software: 11.1.2
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 28 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2017:11:29 10:01:49
+Exposure Time: 1/100 sec
+F-Number: f/1.8
+Exposure Program: Normal Program
+ISO Speed Rating: 25
+Lens Aperture: f/1.8
+Brightness: 5.1 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Auto
+Focal Length: 3.99 mm
+Color Space Information: Uncalibrated
+Image Width: 4032
+Image Height: 3024
+Rendering: Unknown
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 10:01:47.96
+Date (UTC): 2017:11:29
+HDR Image Type: HDR Image
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 206
+Exif Version: 2.21
+Image Generated: 2017:11:29 10:01:49
+Image Digitized: 2017:11:29 10:01:49
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/100 sec
+Subject Area: 2015, 1511, 2217, 1330
+DateTimeOriginal Second Fraction: 178
+DateTimeDigitized Second Fraction: 178
+Scene Type: Unknown
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Maker Note Version: 9
+Auto Exposure Stable: Yes
+Auto Exposure Target: 149
+Auto Exposure Average: 134
+Autofocus Stable: Yes
+Acceleration Vector: -0.983, -0.001, 0.272 g
+Focus Distance Range: 0.50 - 0.87 m
+Capture Type: Unknown
+Image Unique ID: 00000000-0000-0000-0000-000000000000
+Photos App Feature Flags: 0
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 1778
+Manufacturer Notes: 712
+Supported FlashPix Version: 808529968
+Unknown: 4.0
+Unknown: Apple
+Unknown: iPhone 7 back camera 3.99mm f/1.8
+Movement Speed: 163/3104
+Image Direction: 129.2
+Destination Direction: 129.2
+Unknown: 16
+Apple Unknown: 248
+Apple Unknown: 806
+Apple Unknown: 37
+Apple Unknown: 4
+Apple Unknown: 1
+Apple Unknown: 0
+Apple Unknown: 2
+Apple Unknown: q825s
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-7-hdr.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2017:11:29 10:01:49
+Image Generated: 2017:11:29 10:01:49
+Image Digitized: 2017:11:29 10:01:49
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2635178016 25074
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2017:11:29 10:01:49 -> 2018:11:29 10:01:49
+Image Generated: 2017:11:29 10:01:49 -> 2018:11:29 10:01:49
+Image Digitized: 2017:11:29 10:01:49 -> 2018:11:29 10:01:49
+exit: 0
+copy: 2956056967 25074

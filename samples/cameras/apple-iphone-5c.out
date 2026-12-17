@@ -1,0 +1,95 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 5c
+Camera Software: 7.0.4
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 33 mm
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2014:03:06 09:39:45
+Exposure Time: 1/30 sec
+F-Number: f/2.4
+Exposure Program: Normal Program
+ISO Speed Rating: 100
+Lens Aperture: f/2.4
+Brightness: 3.1 EV
+Metering Mode: Pattern
+Flash: No Flash Function
+Focal Length: 2.15 mm
+Color Space Information: sRGB
+Image Width: 1280
+Image Height: 960
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 14:39:44.53
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 204
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1224
+Bytes of JPEG Data: 10086
+Exif Version: 2.21
+Image Generated: 2014:03:06 09:39:45
+Image Digitized: 2014:03:06 09:39:45
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/30 sec
+DateTimeOriginal Second Fraction: 367
+DateTimeDigitized Second Fraction: 367
+Scene Type: Unknown
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Image Direction Ref: True North
+Maker Note Version: 0
+Auto Exposure Stable: Yes
+Auto Exposure Target: 214
+Auto Exposure Average: 214
+Autofocus Stable: Yes
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 928
+Manufacturer Notes: 658
+Supported FlashPix Version: 808529968
+Unknown: 2.1
+Unknown: Apple
+Unknown: iPhone 5c front camera 2.15mm f/2.4
+Image Direction: 33.2
+Apple Unknown: 92
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-5c.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2014:03:06 09:39:45
+Image Generated: 2014:03:06 09:39:45
+Image Digitized: 2014:03:06 09:39:45
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2233354132 12311
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2014:03:06 09:39:45 -> 2015:03:06 09:39:45
+Image Generated: 2014:03:06 09:39:45 -> 2015:03:06 09:39:45
+Image Digitized: 2014:03:06 09:39:45 -> 2015:03:06 09:39:45
+exit: 0
+copy: 2698580174 12311

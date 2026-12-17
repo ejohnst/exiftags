@@ -2,7 +2,7 @@
 # Add any new maker note modules here.
 #
 MKRS=makers.o canon.o olympus.o fuji.o nikon.o casio.o minolta.o \
-	sanyo.o asahi.o leica.o panasonic.o sigma.o
+	sanyo.o asahi.o leica.o panasonic.o sigma.o apple.o
 
 #
 # Or, if you don't want maker note modules...

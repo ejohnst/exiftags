@@ -52,8 +52,8 @@ typically add Exif data to the image files they produce, containing
 information about the camera and digitized image.</p>
 
 <p>The program supports a variety of cameras, and includes additional
-support for a portion of the maker notes for Asahi (Pentax), Canon, Casio,
-Fuji, Leica, Minolta, Nikon, Olympus, Panasonic, Sanyo, and Sigma
+support for a portion of the maker notes for Apple, Asahi (Pentax), Canon,
+Casio, Fuji, Leica, Minolta, Nikon, Olympus, Panasonic, Sanyo, and Sigma
 cameras.  It runs under Unix-like operating systems and Windows.</p>
 
 <p>Two included companion utilities, exifcom and exiftime, perform

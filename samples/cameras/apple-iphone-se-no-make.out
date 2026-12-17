@@ -1,0 +1,67 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 29 mm
+
+Image-Specific Properties:
+
+Image Orientation: Bottom, Right-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Exposure Time: 1/17 sec
+F-Number: f/2.2
+Exposure Program: Normal Program
+ISO Speed Rating: 200
+Lens Aperture: f/2.2
+Brightness: 1.0 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Auto
+Focal Length: 4.15 mm
+Color Space Information: sRGB
+Image Width: 4032
+Image Height: 3024
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 102
+Exif Version: 2.21
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/17 sec
+Subject Area: 2600, 2580, 153, 154
+Scene Type: Unknown
+
+Unsupported Properties:
+
+Manufacturer Notes: 508
+Supported FlashPix Version: 808529968
+Unknown: 4.2
+Unknown: Apple
+Unknown: iPhone SE back camera 4.15mm f/2.2
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-se-no-make.jpg: comment not available
+exit: 1
+$ exiftime
+stderr:
+samples/cameras/apple-iphone-se-no-make.jpg: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1591049749 1455
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 1591049749 1455

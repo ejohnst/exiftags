@@ -1,0 +1,118 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 11 Pro
+Camera Software: 13.1.2
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 26 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2019:10:13 14:21:16
+Exposure Time: 1/266 sec
+F-Number: f/1.8
+Exposure Program: Normal Program
+ISO Speed Rating: 32
+Lens Aperture: f/1.8
+Brightness: 7.0 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 4.25 mm
+Color Space Information: Uncalibrated
+Image Width: 4032
+Image Height: 3024
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Date (UTC): 2019:10:13
+Capture Type: Photo
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 210
+Exif Version: 2.31
+Image Generated: 2019:10:13 14:21:16
+Image Digitized: 2019:10:13 14:21:16
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/266 sec
+Subject Area: 2002, 1505, 2213, 1324
+DateTimeOriginal Second Fraction: 960
+DateTimeDigitized Second Fraction: 960
+Scene Type: Unknown
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Maker Note Version: 11
+Auto Exposure Stable: Yes
+Auto Exposure Target: 175
+Auto Exposure Average: 179
+Autofocus Stable: Yes
+Acceleration Vector: -0.915, -0.031, -0.392 g
+Focus Distance Range: 5.33 - 47.50 m
+Photos App Feature Flags: 0
+HDR Headroom: 1.569
+Signal to Noise Ratio: 49.490
+Photo ID: 00000000-0000-0000-0000-000000000000
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 1976
+Unknown: -04:00
+Unknown: -04:00
+Unknown: -04:00
+Manufacturer Notes: 764
+Supported FlashPix Version: 808529968
+Unknown: 1.5
+Unknown: Apple
+Unknown: iPhone 11 Pro back triple camera 4.25mm f/1.8
+Movement Speed: 0.1
+Image Direction: 160.4
+Destination Direction: 160.4
+Unknown: 8.0
+Apple Unknown: 320
+Apple Unknown: 878
+Apple Unknown: 17
+Apple Unknown: 4
+Apple Unknown: 1
+Apple Unknown: 38805504
+Apple Unknown: 2
+Apple Unknown: q900n
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1074
+Apple Unknown: 134
+Apple Unknown: 3
+Apple Unknown: 2
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-11-pro.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2019:10:13 14:21:16
+Image Generated: 2019:10:13 14:21:16
+Image Digitized: 2019:10:13 14:21:16
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3983852995 30717
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2019:10:13 14:21:16 -> 2020:10:13 14:21:16
+Image Generated: 2019:10:13 14:21:16 -> 2020:10:13 14:21:16
+Image Digitized: 2019:10:13 14:21:16 -> 2020:10:13 14:21:16
+exit: 0
+copy: 2440399638 30717

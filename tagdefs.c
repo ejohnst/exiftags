@@ -60,6 +60,7 @@ struct fieldtype ftypes[] = {
 	{ TIFF_SRTNL,	"srational",	8 },
 	{ TIFF_FLOAT,	"float",	4 },	/* not in Exif 2.2 */
 	{ TIFF_DBL,	"double",	8 },	/* not in Exif 2.2 */
+	{ TIFF_LONG8,	"long8",	8 },	/* not in Exif 2.2 */
 	{ TIFF_UNKN,	"unknown",	0 },
 };
 
