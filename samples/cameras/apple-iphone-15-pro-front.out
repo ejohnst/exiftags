@@ -73,7 +73,6 @@ Photos App Feature Flags: 0
 HDR Headroom: 1.010
 Signal to Noise Ratio: 24.933
 Photo ID: 00000000-0000-0000-0000-000000000000
-Camera Type: Front
 Focus Position: 105
 HDR Gain: 1.961
 Autofocus Measured Depth: 39
@@ -95,6 +94,7 @@ Apple Unknown: 00000000-0000-0000-0000-000000000000
 Apple Unknown: 1367
 Apple Unknown: 1375
 Apple Unknown: 2
+Apple Unknown: 6
 Apple Unknown: 1436
 Apple Unknown: 37758976
 Apple Unknown: 363

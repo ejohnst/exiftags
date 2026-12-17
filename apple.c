@@ -71,16 +71,6 @@ static struct descrip apple_capture[] = {
 };
 
 
-/* Camera type. */
-
-static struct descrip apple_camera[] = {
-	{ 0,	"Back Wide Angle" },
-	{ 1,	"Back Normal" },
-	{ 6,	"Front" },
-	{ -1,	"Unknown" },
-};
-
-
 /* Lens used; a zoom setting doesn't determine it. */
 
 static struct descrip apple_lens[] = {
@@ -133,8 +123,6 @@ static struct exiftag apple_tags[] = {
 	  "Photo ID", NULL },
 	{ 0x002d, TIFF_SLONG, 1, ED_IMG, "AppleColorTemp",
 	  "Color Temperature", NULL },
-	{ 0x002e, TIFF_SLONG, 1, ED_IMG, "AppleCamera",
-	  "Camera Type", apple_camera },
 	{ 0x002f, TIFF_SLONG, 1, ED_VRB, "AppleFocusPos",
 	  "Focus Position", NULL },
 	{ 0x0030, TIFF_SRTNL, 1, ED_VRB, "AppleHDRGain",
@@ -185,7 +173,6 @@ void
 apple_prop(struct exifprop *prop, struct exiftags *t)
 {
 	double v[3], tmp;
-	struct exifprop *tmpprop;
 
 	switch (prop->tag) {
 
@@ -203,18 +190,9 @@ apple_prop(struct exifprop *prop, struct exiftags *t)
 
 	case 0x000a:
 	case 0x0014:
-	case 0x002e:
-		if (prop->str && !strcmp(prop->str, "Unknown"))
-			prop->lvl = ED_VRB;
-		break;
-
-	/* A known lens says more than the camera type does. */
-
 	case 0x004a:
 		if (prop->str && !strcmp(prop->str, "Unknown"))
 			prop->lvl = ED_VRB;
-		else if ((tmpprop = findprop(t->props, apple_tags, 0x002e)))
-			tmpprop->lvl = ED_OVR;
 		break;
 
 	/* Nearest first. */
