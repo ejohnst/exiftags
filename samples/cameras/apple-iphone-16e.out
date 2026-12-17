@@ -36,7 +36,7 @@ Time (UTC): 15:24:38.00
 Date (UTC): 2026:08:02
 Capture Type: Scene
 Color Temperature: 5291 K
-Camera Type: Back Normal
+Lens: Main
 
 Other Properties:
 
@@ -76,8 +76,10 @@ Photos App Feature Flags: 0
 HDR Headroom: 1.010
 Signal to Noise Ratio: 54.126
 Photo ID: 00000000-0000-0000-0000-000000000000
+Camera Type: Back Normal
 Focus Position: 81
 HDR Gain: 0.003
+Lens Focal Length (35mm Equiv): 26 mm
 
 Unsupported Properties:
 
@@ -110,7 +112,6 @@ Apple Unknown: 0
 Apple Unknown: 0
 Apple Unknown: 0
 Apple Unknown: 0
-Apple Unknown: 2
 Apple Unknown: 57.4
 Apple Unknown: 1559
 Apple Unknown: 1680
@@ -121,7 +122,6 @@ Apple Unknown: 2434
 Apple Unknown: 0
 Apple Unknown: 1651534953
 Apple Unknown: 36372
-Apple Unknown: 26
 exit: 0
 $ exifcom -v
 stderr:

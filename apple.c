@@ -81,6 +81,17 @@ static struct descrip apple_camera[] = {
 };
 
 
+/* Lens used; a zoom setting doesn't determine it. */
+
+static struct descrip apple_lens[] = {
+	{ 2,	"Main" },
+	{ 3,	"Telephoto" },
+	{ 4,	"Ultra Wide" },
+	{ 5,	"Front" },
+	{ -1,	"Unknown" },
+};
+
+
 /* Maker note IFD tags. */
 
 static struct exiftag apple_tags[] = {
@@ -132,6 +143,10 @@ static struct exiftag apple_tags[] = {
 	  "Autofocus Measured Depth", NULL },
 	{ 0x003d, TIFF_SLONG, 1, ED_VRB, "AppleAFConf",
 	  "Autofocus Confidence", NULL },
+	{ 0x004a, TIFF_SLONG, 1, ED_IMG, "AppleLens",
+	  "Lens", apple_lens },
+	{ 0x0061, TIFF_SLONG, 1, ED_VRB, "AppleLensFocal35",
+	  "Lens Focal Length (35mm Equiv)", NULL },
 	{ 0xffff, TIFF_UNKN, 0, ED_UNK, "AppleUnknown",
 	  "Apple Unknown", NULL },
 };
@@ -170,6 +185,7 @@ void
 apple_prop(struct exifprop *prop, struct exiftags *t)
 {
 	double v[3], tmp;
+	struct exifprop *tmpprop;
 
 	switch (prop->tag) {
 
@@ -190,6 +206,15 @@ apple_prop(struct exifprop *prop, struct exiftags *t)
 	case 0x002e:
 		if (prop->str && !strcmp(prop->str, "Unknown"))
 			prop->lvl = ED_VRB;
+		break;
+
+	/* A known lens says more than the camera type does. */
+
+	case 0x004a:
+		if (prop->str && !strcmp(prop->str, "Unknown"))
+			prop->lvl = ED_VRB;
+		else if ((tmpprop = findprop(t->props, apple_tags, 0x002e)))
+			tmpprop->lvl = ED_OVR;
 		break;
 
 	/* Nearest first. */
@@ -223,6 +248,15 @@ apple_prop(struct exifprop *prop, struct exiftags *t)
 			break;
 		exifstralloc(&prop->str, 16);
 		snprintf(prop->str, 16, "%d K", (int32_t)prop->value);
+		break;
+
+	/* The lens itself, before any crop or digital zoom. */
+
+	case 0x0061:
+		if (prop->type != TIFF_SLONG || prop->count != 1)
+			break;
+		exifstralloc(&prop->str, 16);
+		snprintf(prop->str, 16, "%d mm", (int32_t)prop->value);
 		break;
 	}
 }

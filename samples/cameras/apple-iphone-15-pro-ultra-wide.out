@@ -1,0 +1,147 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 15 Pro
+Camera Software: 27.2.1
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 14 mm
+Lens Model: iPhone 15 Pro back triple camera 2.22mm f/2.2
+
+Image-Specific Properties:
+
+Image Orientation: Right-Hand, Top
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2026:12:17 11:18:18
+Exposure Time: 1/60 sec
+F-Number: f/2.2
+Exposure Program: Normal Program
+ISO Speed Rating: 800
+Lens Aperture: f/2.2
+Brightness: 1.6 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 2.22 mm
+Color Space Information: Uncalibrated
+Image Width: 4032
+Image Height: 3024
+Exposure Mode: Auto
+White Balance: Auto
+Digital Zoom Ratio: 1.0
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 16:18:18.22
+Date (UTC): 2026:12:17
+Capture Type: Scene
+Color Temperature: 3578 K
+Lens: Ultra Wide
+
+Other Properties:
+
+Resolution Unit: i
+Host Computer: iPhone 15 Pro
+Exif IFD Pointer: 224
+Exif Version: 2.32
+Image Generated: 2026:12:17 11:18:18
+Image Digitized: 2026:12:17 11:18:18
+DateTime UTC Offset: -05:00
+DateTimeOriginal UTC Offset: -05:00
+DateTimeDigitized UTC Offset: -05:00
+Shutter Speed: 1/60 sec
+Subject Area: 2017, 1513, 2219, 1331
+DateTimeOriginal Second Fraction: 843
+DateTimeDigitized Second Fraction: 843
+Scene Type: Unknown
+Lens Specification: 2.2 - 9.0 mm; f/1.8 - f/2.8
+Lens Make: Apple
+Composite Image: Composite
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+Horizontal Positioning Error (m): 7.9
+Maker Note Version: 17
+Auto Exposure Stable: No
+Auto Exposure Target: 189
+Auto Exposure Average: 314
+Autofocus Stable: Yes
+Acceleration Vector: 0.003, -0.880, -0.486 g
+Photos App Feature Flags: 0
+HDR Headroom: 1.010
+Signal to Noise Ratio: 24.532
+Photo ID: 00000000-0000-0000-0000-000000000000
+Camera Type: Back Normal
+Focus Position: 57
+HDR Gain: 1.944
+Autofocus Measured Depth: 27
+Autofocus Confidence: 89
+Lens Focal Length (35mm Equiv): 13 mm
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 2608
+Manufacturer Notes: 766
+Image Direction: 306.1
+Destination Direction: 306.1
+Apple Unknown: 692
+Apple Unknown: 1204
+Apple Unknown: 0
+Apple Unknown: 1332
+Apple Unknown: 8192
+Apple Unknown: q750n
+Apple Unknown: 00000000-0000-0000-0000-000000000000
+Apple Unknown: 1391
+Apple Unknown: 1399
+Apple Unknown: 2
+Apple Unknown: 1460
+Apple Unknown: 46213120
+Apple Unknown: 235
+Apple Unknown: 8
+Apple Unknown: 0
+Apple Unknown: 128
+Apple Unknown: 0
+Apple Unknown: 4
+Apple Unknown: 0
+Apple Unknown: 1504
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 0
+Apple Unknown: 32.0
+Apple Unknown: 1586
+Apple Unknown: 1707
+Apple Unknown: 6
+Apple Unknown: 1
+Apple Unknown: 0
+Apple Unknown: 1587
+Apple Unknown: 1651534953
+Apple Unknown: 6569
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-15-pro-ultra-wide.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2026:12:17 11:18:18
+Image Generated: 2026:12:17 11:18:18
+Image Digitized: 2026:12:17 11:18:18
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1322884126 35678
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2026:12:17 11:18:18 -> 2027:12:17 11:18:18
+Image Generated: 2026:12:17 11:18:18 -> 2027:12:17 11:18:18
+Image Digitized: 2026:12:17 11:18:18 -> 2027:12:17 11:18:18
+exit: 0
+copy: 4003084705 35678
