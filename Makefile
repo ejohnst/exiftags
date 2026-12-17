@@ -1,5 +1,3 @@
-# $Id: Makefile,v 1.22 2005/01/05 00:30:32 ejohnst Exp $
-
 #
 # Add any new maker note modules here.
 #

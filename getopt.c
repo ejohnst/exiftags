@@ -31,9 +31,6 @@
  * SUCH DAMAGE.
  *
  * Lifted from FreeBSD: src/lib/libc/stdlib/getopt.c,v 1.2.2.2
- *
- * $Id: getopt.c,v 1.1 2002/08/01 18:14:11 ejohnst Exp $
- *
  */
 
 #include <stdio.h>

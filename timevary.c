@@ -24,9 +24,6 @@
  * SUCH DAMAGE.
  *
  * Lifted from FreeBSD: src/bin/date/vary.c,v 1.15
- *
- * $Id: timevary.c,v 1.6 2004/04/20 18:45:48 ejohnst Exp $
- *
  */
 
 #include <time.h>
