@@ -222,6 +222,52 @@ ettime(char *b, struct exifprop *p)
 }
 
 
+/* Timestamps written, to repeat in a copy of the file's Exif data. */
+
+static struct {
+	u_int16_t tag;
+	char ts[EXIFTIMELEN];
+} wrote[3];
+static int nwrote;
+
+
+/*
+ * Overwrite a timestamp field in the file, and its NUL if there's room.
+ */
+static void
+putts(FILE *fp, long pos, struct exifprop *p, const char *nts)
+{
+	long psave;
+
+	psave = ftell(fp);
+	if (fseek(fp, pos + p->value, SEEK_SET))
+		exifdie((const char *)strerror(errno));
+
+	if (fwrite(nts, p->count < EXIFTIMELEN ? EXIFTIMELEN - 1 :
+	    EXIFTIMELEN, 1, fp) != 1)
+		exifdie((const char *)strerror(errno));
+
+	if (fseek(fp, psave, SEEK_SET))
+		exifdie((const char *)strerror(errno));
+}
+
+
+/*
+ * Repeat the timestamps written in a copy of the Exif data.
+ */
+static void
+dupts(FILE *fp, long pos, struct exiftags *t)
+{
+	struct exifprop *p;
+	int i;
+
+	for (i = 0; i < nwrote; i++)
+		if ((p = findprop(t->props, tags, wrote[i].tag)) && p->str &&
+		    p->count >= EXIFTIMELEN - 1)
+			putts(fp, pos, p, wrote[i].ts);
+}
+
+
 /*
  * Overwrite a timestamp with the adjusted value.
  */
@@ -230,7 +276,6 @@ writets(FILE *fp, long pos, struct exifprop *p, const char *ttype,
     const char *nts)
 {
 	int ch, checkch;
-	long psave;
 
 	/*
 	 * Some sanity checking.  The field must hold a whole timestamp,
@@ -268,22 +313,11 @@ writets(FILE *fp, long pos, struct exifprop *p, const char *ttype,
 		}
 	}
 
-	/* Remember where we are and move to the comment in our file. */
-
-	psave = ftell(fp);
-	if (fseek(fp, pos + p->value, SEEK_SET))
-		exifdie((const char *)strerror(errno));
-
-	/* Write the new timestamp, and its NUL if there's room. */
-
-	if (fwrite(nts, p->count < EXIFTIMELEN ? EXIFTIMELEN - 1 :
-	    EXIFTIMELEN, 1, fp) != 1)
-		exifdie((const char *)strerror(errno));
-
-	/* Restore the file pointer. */
-
-	if (fseek(fp, psave, SEEK_SET))
-		exifdie((const char *)strerror(errno));
+	putts(fp, pos, p, nts);
+	if (nwrote < 3) {
+		wrote[nwrote].tag = p->tag;
+		strcpy(wrote[nwrote++].ts, nts);
+	}
 
 	if (!qflag)
 		printf("%s%s%s -> %s\n", p->descr, delim, p->str, nts);
@@ -472,15 +506,18 @@ doit(FILE *fp, int n, u_int16_t *tpref)
 
 	gotapp1 = FALSE;
 	first = 0;
-	rc = 0;
+	rc = nwrote = 0;
 
 	while ((r = exifread(fp, !(first++), &exifbuf, &len, &pos)) > 0) {
-		if (r != EXIF_STAT_TIFF)
+		if (r != EXIF_STAT_TIFF && r != EXIF_STAT_DUP)
 			continue;
 
 		t = exifscan(exifbuf, len, FALSE);
 
-		if (t && t->props) {
+		if (r == EXIF_STAT_DUP) {
+			if (t)
+				dupts(fp, pos, t);
+		} else if (t && t->props) {
 			gotapp1 = TRUE;
 			if (lflag)
 				rc = listts(fp, t, &lorder[n], tpref);

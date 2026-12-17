@@ -272,9 +272,12 @@ extern struct exiftags *exifparse(unsigned char *buf, int len);
 #define EXIF_STAT_DONE	0	/* No more Exif data. */
 #define EXIF_STAT_TIFF	1	/* Found Exif data. */
 #define EXIF_STAT_OTHER	2	/* Found a JPEG APP1 that isn't Exif. */
+#define EXIF_STAT_DUP	3	/* Found a partial copy of the Exif data. */
 
 extern int exifread(FILE *fp, int first, unsigned char **buf,
     unsigned int *len, long *pos);
+extern int exifslurp(FILE *fp, const unsigned char *hdr, size_t n,
+    unsigned char **buf, unsigned int *len);
 extern int exifskip(FILE *fp, u_int32_t n);
 
 #endif

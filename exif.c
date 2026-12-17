@@ -507,13 +507,12 @@ tweaklvl(struct exifprop *prop, struct exiftags *t)
 	}
 
 	/*
-	 * IFD1 refers to the thumbnail image; we don't really care.
-	 * It seems that some images might not have an IFD1 (does FinePix
-	 * Viewer strip it?), so make sure that the property doesn't have
-	 * a parent association.
+	 * IFD1 refers to the thumbnail image, and raw files chain on more
+	 * for other renditions; we don't really care.  Sub-IFDs (Exif,
+	 * GPS) follow in the sequence, but have a parent association.
 	 */
 
-	if (prop->ifdseq == 1 && !prop->par && prop->lvl != ED_UNK)
+	if (prop->ifdseq && !prop->par && prop->lvl != ED_UNK)
 		prop->lvl = ED_VRB;
 
 	/* Maker tags can override normal Exif tags. */

@@ -128,6 +128,8 @@ doit(FILE *fp, int dumplvl, int pas)
 	first = 0;
 
 	while ((r = exifread(fp, !(first++), &exifbuf, &len, &pos)) > 0) {
+		if (r == EXIF_STAT_DUP)
+			free(exifbuf);
 		if (r != EXIF_STAT_TIFF)
 			continue;
 

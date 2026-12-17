@@ -2,16 +2,17 @@
 #
 # Regression test for exiftags, exifcom, and exiftime.
 #
-# Runs the tools over every JPEG and HEIF in samples/ and compares what they
-# print, and how they exit, with the .out file recorded beside each sample.
+# Runs the tools over every JPEG, HEIF, and TIFF-based file in samples/ and
+# compares what they print, and how they exit, with the .out file recorded
+# beside each sample.
 # A tool that dies on a signal or uses more than 10 seconds of CPU fails the
 # sample outright.
 #
 # usage: sh test.sh [-u]
 #	-u	record the current output as the expected output
 #
-# To add a sample, put the image (.jpg or .heic) in a samples/ subdirectory
-# and run with -u.
+# To add a sample, put the image (.jpg, .heic, .tif, .cr2, or .rw2) in a
+# samples/ subdirectory and run with -u.
 
 cd "$(dirname "$0")" || exit 1
 
@@ -30,7 +31,7 @@ for t in exiftags exifcom exiftime; do
 done
 
 # The write tests print the path of their scratch copy, so keep it fixed.
-# (The tools go by content, so HEIF copies can have this name too.)
+# (The tools go by content, so other formats can have this name too.)
 tmp=test.tmp
 rm -rf $tmp
 mkdir $tmp || exit 1
@@ -91,7 +92,8 @@ check() {
 
 n=0
 failed=0
-for f in samples/*/*.jpg samples/*/*.heic; do
+for f in samples/*/*.jpg samples/*/*.heic samples/*/*.tif samples/*/*.cr2 \
+    samples/*/*.rw2; do
 	[ -f "$f" ] || continue
 	n=$((n + 1))
 	check "$f" || failed=$((failed + 1))

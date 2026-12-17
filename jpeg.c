@@ -358,3 +358,31 @@ jpeginfo(int *prcsn, int *cmpnts, unsigned int *height, unsigned int *width,
 
 	return (seensof);
 }
+
+
+/*
+ * Find the Exif block in a JPEG image held in memory at b.  Sets its
+ * offset and length.
+ */
+int
+jpegblock(const unsigned char *b, unsigned int len, unsigned int *off,
+    unsigned int *l)
+{
+	unsigned int p, seg;
+
+	if (len < 2 || b[0] != JPEG_M_BEG || b[1] != JPEG_M_SOI)
+		return (0);
+
+	for (p = 2; len - p >= 4 && b[p] == JPEG_M_BEG; p += 2 + seg) {
+		seg = (b[p + 2] << 8) | b[p + 3];
+		if (seg < 2 || seg > len - p - 2)
+			return (0);
+		if (b[p + 1] == JPEG_M_APP1 && seg >= 8 &&
+		    !memcmp(b + p + 4, "Exif\0\0", 6)) {
+			*off = p + 10;
+			*l = seg - 8;
+			return (1);
+		}
+	}
+	return (0);
+}

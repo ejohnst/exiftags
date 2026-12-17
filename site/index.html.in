@@ -40,11 +40,11 @@
 
 <h1>exiftags</h1>
 <p>Utilities for reading and adjusting the Exif data in digital camera
-JPEG and HEIC files.</p>
+JPEG, HEIC, and TIFF files.</p>
 
 <h2>Description</h2>
 
-<p>The exiftags utility parses a specified JPEG or HEIC file or, by default,
+<p>The exiftags utility parses a specified JPEG, HEIC, or TIFF file or, by default,
 its standard input, looking for Exif (Exchangeable Image File) image
 metadata.  The properties contained in
 these data are then printed to the standard output.  Digital cameras

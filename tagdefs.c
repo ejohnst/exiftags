@@ -87,7 +87,11 @@ struct descrip ucomment[] = {
 
 struct descrip compresss[] = {
 	{ 1,	"Uncompressed" },
+	{ 5,	"LZW" },
 	{ 6,	"JPEG Compression (Thumbnail)" },
+	{ 7,	"JPEG" },
+	{ 8,	"Deflate" },
+	{ 32773, "PackBits" },
 	{ -1,	"Unknown" },
 };
 
@@ -422,6 +426,8 @@ struct descrip composite[] = {
 /* Exif 2.2, 2.3, 2.31, 2.32 tags. */
 
 struct exiftag tags[] = {
+	{ 0x00fe, TIFF_LONG,  1,  ED_UNK,		/* TIFF 6.0 */
+	    "NewSubfileType", NULL, NULL },
 	{ 0x0100, TIFF_UNKN,  1,  ED_IMG, 		/* columns */
 	    "ImageWidth", "Image Width", NULL },
 	{ 0x0101, TIFF_UNKN,  1,  ED_IMG, 		/* rows */
@@ -490,6 +496,8 @@ struct exiftag tags[] = {
 	    "YCbCrPositioning", "Chrominance Comp Positioning", chrompos },
 	{ 0x0214, TIFF_RTNL,  6,  ED_VRB,
 	    "ReferenceBlackWhite", "Black and White Ref Point Values", NULL },
+	{ 0x02bc, TIFF_UNKN,  0,  ED_UNK,		/* Adobe */
+	    "XMP", NULL, NULL },
 	{ 0x828d, TIFF_UNKN,  0,  ED_UNK,
 	    "CFARepeatPatternDim", NULL, NULL },
 	{ 0x828e, TIFF_UNKN,  0,  ED_UNK,
@@ -504,6 +512,8 @@ struct exiftag tags[] = {
 	    "FNumber", "F-Number", NULL },
 	{ 0x83bb, TIFF_UNKN,  0,  ED_UNK,
 	    "IPTC/NAA", NULL, NULL },
+	{ 0x8649, TIFF_UNKN,  0,  ED_UNK,		/* Adobe */
+	    "Photoshop", NULL, NULL },
 	{ 0x8769, TIFF_LONG,  1,  ED_VRB,
 	    "ExifOffset", "Exif IFD Pointer", NULL },
 	{ 0x8773, TIFF_UNKN,  0,  ED_UNK,

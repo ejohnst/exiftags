@@ -125,6 +125,9 @@ printcom(const char *fname, struct exifprop *p, const unsigned char *btiff)
 }
 
 
+static void putcom(FILE *fp, long pos, struct exifprop *p);
+
+
 /*
  * Blank or write a comment.
  */
@@ -132,9 +135,7 @@ static int
 writecom(FILE *fp, const char *fname, long pos, struct exifprop *p,
     const unsigned char *btiff)
 {
-	u_int32_t l;
 	int ch, checkch;
-	long psave;
 
 	/* No comment tag or it's zero length. */
 
@@ -182,6 +183,23 @@ writecom(FILE *fp, const char *fname, long pos, struct exifprop *p,
 		}
 	}
 
+	if (com && strlen(com) > p->count - 8)
+		fprintf(stderr, "%s: truncating comment to fit\n", fname);
+
+	putcom(fp, pos, p);
+	return (0);
+}
+
+
+/*
+ * Blank or write the comment field in the file.
+ */
+static void
+putcom(FILE *fp, long pos, struct exifprop *p)
+{
+	u_int32_t l;
+	long psave;
+
 	/* Remember where we are and move to the comment in our file. */
 
 	psave = ftell(fp);
@@ -210,11 +228,8 @@ writecom(FILE *fp, const char *fname, long pos, struct exifprop *p,
 
 	if (com) {
 		l = strlen(com);
-		if (l > p->count - 8) {
-			fprintf(stderr, "%s: truncating comment to fit\n",
-			    fname);
+		if (l > p->count - 8)
 			l = p->count - 8;
-		}
 
 		/* Character code. */
 
@@ -244,8 +259,6 @@ writecom(FILE *fp, const char *fname, long pos, struct exifprop *p,
 
 	if (fseek(fp, psave, SEEK_SET))
 		exifdie((const char *)strerror(errno));
-
-	return (0);
 }
 
 
@@ -259,6 +272,7 @@ doit(FILE *fp, const char *fname)
 	unsigned int len;
 	unsigned char *exifbuf;
 	struct exiftags *t;
+	struct exifprop *p;
 	long pos;
 
 	gotapp1 = FALSE;
@@ -266,6 +280,20 @@ doit(FILE *fp, const char *fname)
 	rc = 0;
 
 	while ((r = exifread(fp, !(first++), &exifbuf, &len, &pos)) > 0) {
+
+		/* Repeat a successful write in a copy of the comment. */
+
+		if (r == EXIF_STAT_DUP) {
+			t = (bflag || com) && gotapp1 && !rc ?
+			    exifscan(exifbuf, len, FALSE) : NULL;
+			if (t && (p = findprop(t->props, tags,
+			    EXIF_T_USERCOMMENT)) && p->count >= 9)
+				putcom(fp, pos, p);
+			exiffree(t);
+			free(exifbuf);
+			continue;
+		}
+
 		gotapp1 = TRUE;
 		t = r == EXIF_STAT_TIFF ? exifscan(exifbuf, len, FALSE) : NULL;
 

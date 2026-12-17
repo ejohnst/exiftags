@@ -22,8 +22,8 @@ datadir=$(DESTDIR)$(prefix)
 bindir=$(DESTDIR)$(prefix)/bin
 mandir=$(datadir)/man
 
-OBJS=exif.o tagdefs.o exifutil.o exifgps.o jpeg.o heif.o
-HDRS=exif.h exifint.h jpeg.h heif.h makers.h
+OBJS=exif.o tagdefs.o exifutil.o exifgps.o jpeg.o heif.o raw.o
+HDRS=exif.h exifint.h jpeg.h heif.h raw.h makers.h
 
 
 .SUFFIXES: .o .c

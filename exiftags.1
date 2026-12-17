@@ -31,7 +31,7 @@
 .\"
 .SH NAME
 .B exiftags
-\- output the Exif properties contained in a JPEG or HEIC image
+\- output the Exif properties contained in a JPEG, HEIC, or TIFF image
 .SH SYNOPSIS
 .B exiftags
 [
@@ -47,9 +47,11 @@ The
 .B exiftags
 utility parses
 .I file
-or, by default, its standard input, a JPEG or HEIC image, looking for
+or, by default, its standard input, a JPEG, HEIC, or TIFF image, looking for
 Exif (Exchangeable Image File) data.  The properties contained in
 these data are then printed to the standard output.
+TIFF images include camera raw formats built on TIFF, such as Canon's CR2
+and Panasonic's RW2.
 
 Digital cameras typically add Exif data to the image files they produce,
 containing information about the camera and digitized image.  The options

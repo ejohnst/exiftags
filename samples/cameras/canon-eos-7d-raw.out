@@ -1,0 +1,269 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Canon
+Camera Model: Canon EOS 7D
+Photographer: Xxxxxxx X. Xxxx
+Firmware Version: Firmware Version 1.2.2
+Serial Number: 0000000000
+Lens Name: EF28mm f/1.8 USM
+
+Image-Specific Properties:
+
+Image Width: 5184
+Image Height: 3456
+Number of Bits Per Component: 8, 8, 8
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2010:09:25 14:29:13
+Exposure Time: 1/40 sec
+F-Number: f/1.8
+Exposure Program: Normal Program
+Lens Aperture: f/1.8
+Exposure Bias: 0 EV
+Flash: No Flash, Compulsory
+Focal Length: 28.00 mm
+Color Space Information: Uncalibrated
+Image Width: 3888
+Image Height: 2592
+Rendering: Normal
+Exposure Mode: Auto
+Scene Capture Type: Standard
+Exposure Mode: Program
+Focus Type: Auto
+Metering Mode: Evaluative
+ISO Speed Rating: Auto
+Sharpness: Unknown
+Saturation: Unknown
+Contrast: Normal
+Shooting Mode: Manual
+Image Size: Unknown
+Focus Mode: One-Shot
+Drive Mode: Unknown
+Flash Mode: Off
+Compression Setting: Unknown
+Macro Mode: Normal
+White Balance: Auto
+Exposure Compensation: 3
+Sensor ISO Speed: 300
+Color Matrix: 33
+
+Other Properties:
+
+Image Data Location: 60888
+Bytes per Compressed Strip: 2550651
+Resolution Unit: i
+Exif IFD Pointer: 434
+Offset to JPEG SOI: 48684
+Bytes of JPEG Data: 12203
+Image Width: 432
+Image Height: 288
+Number of Bits Per Component: 16, 16, 16
+Compression Scheme: Uncompressed
+Pixel Composition: RGB
+Image Data Location: 2611540
+Number of Components: 3
+Number of Rows Per Strip: 288
+Bytes per Compressed Strip: 746496
+Image Data Arrangement: Chunky Format
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Data Location: 4348244
+Bytes per Compressed Strip: 13049985
+ISO Speed Rating: 2000
+Exif Version: 2.21
+Image Generated: 2010:09:25 14:29:13
+Image Digitized: 2010:09:25 14:29:13
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/41 sec
+Metering Mode: Pattern
+DateTime Second Fraction: 33
+DateTimeOriginal Second Fraction: 33
+DateTimeDigitized Second Fraction: 33
+Focal Plane Horiz Resolution: 4286 dpi
+Focal Plane Vert Resolution: 4356 dpi
+Focal Plane Res Unit: i
+White Balance: Auto
+GPS Info Version: 2.2.0.0
+Lens Size: 28.00 mm
+Base Zoom Resolution: 0
+Zoomed Resolution: 0
+Digital Zoom: None
+Self-Timer Length: 0 sec
+Canon Tag1 Length: 98
+Subject Distance: Unknown
+Flash Bias: 0.00 EV
+Sequence Number: 0
+Canon Tag4 Length: 68
+Image Type: Canon EOS 7D
+Owner Name: 
+Actuation Counter: 0
+Actuation Multiplier: 0
+Canon Tag93 Length: 52
+Canon TagA0 Length: 28
+Interoperability Index: R98
+Interoperability Version: 0100
+
+Unsupported Properties:
+
+Copyright: 
+GPS Info IFD Pointer: 46580
+Unknown: 2
+Unknown: 3
+Unknown: 48572
+Unknown: 1
+Unknown: 3
+Unknown: 8, 1296, 1296
+Unknown: 4
+Manufacturer Notes: 900
+Comment: 46270
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 46534
+Canon Tag1 Offset: 1398
+Canon Tag1 Unknown: num 48, val 0xFFFF
+Canon Tag1 Unknown: num 47, val 0x0000
+Canon Tag1 Unknown: num 46, val 0x0001
+Canon Tag1 Unknown: num 45, val 0xFFFF
+Canon Tag1 Unknown: num 44, val 0xFFFF
+Canon Tag1 Unknown: num 43, val 0x7FFF
+Canon Tag1 Unknown: num 42, val 0x0000
+Canon Tag1 Unknown: num 41, val 0x0000
+Canon Tag1 Unknown: num 40, val 0xFFFF
+Canon Tag1 Unknown: num 39, val 0xFFFF
+Canon Tag1 Unknown: num 38, val 0x0000
+Canon Tag1 Unknown: num 35, val 0x0000
+Canon Tag1 Unknown: num 34, val 0xFFFF
+Canon Tag1 Unknown: num 33, val 0xFFFF
+Canon Tag1 Unknown: num 32, val 0xFFFF
+Canon Tag1 Unknown: num 31, val 0x0000
+Canon Tag1 Unknown: num 30, val 0x0000
+Flash Details: num 29, val 0x0000
+Flash Activity: num 28, val 0x0000
+Canon Tag1 Unknown: num 27, val 0x0120
+Canon Tag1 Unknown: num 26, val 0x0038
+Focal Units/mm: num 25, val 0x0001
+Min Focal Length: num 24, val 0x001C
+Max Focal Length: num 23, val 0x001C
+Canon Tag1 Unknown: num 22, val 0x00A8
+Canon Tag1 Unknown: num 21, val 0xFFFF
+Autofocus Point: num 19, val 0x0000
+Canon Tag1 Unknown: num 09, val 0x0006
+Canon Tag1 Unknown: num 08, val 0x0000
+Canon Tag1 Unknown: num 06, val 0x0000
+Canon Unknown: 0, 28, 11675, 19690
+Canon Unknown: 0, 0, 0, 0
+Canon Tag4 Offset: 1512
+Canon Tag4 Unknown: num 33, val 0x0000
+Canon Tag4 Unknown: num 32, val 0x0000
+Canon Tag4 Unknown: num 31, val 0x0000
+Canon Tag4 Unknown: num 30, val 0xFFFF
+Canon Tag4 Unknown: num 29, val 0xFFFF
+Canon Tag4 Unknown: num 28, val 0xFFFF
+Canon Tag4 Unknown: num 27, val 0xFFFF
+Canon Tag4 Unknown: num 26, val 0x00F8
+Canon Tag4 Unknown: num 25, val 0x0000
+Canon Tag4 Unknown: num 24, val 0x0000
+Canon Tag4 Unknown: num 23, val 0x0046
+Canon Tag4 Unknown: num 22, val 0x00AC
+Canon Tag4 Unknown: num 21, val 0x0038
+Canon Tag4 Unknown: num 20, val 0x0000
+Canon Tag4 Unknown: num 18, val 0x0001
+Canon Tag4 Unknown: num 17, val 0x0000
+Canon Tag4 Unknown: num 16, val 0x0000
+Autofocus Point: num 14, val 0x0000
+Canon Tag4 Unknown: num 13, val 0x0000
+Canon Tag4 Unknown: num 12, val 0x0096
+Canon Tag4 Unknown: num 11, val 0x0008
+Canon Tag4 Unknown: num 10, val 0x0008
+Canon Tag4 Unknown: num 08, val 0x0003
+Canon Tag4 Unknown: num 05, val 0x00AC
+Canon Tag4 Unknown: num 04, val 0x0034
+Canon Tag4 Unknown: num 03, val 0xFFB8
+Canon Tag4 Unknown: num 01, val 0x0000
+Canon Unknown: 1668
+Canon Unknown: -2147483056
+Canon Unknown: 0, 159, 7, 112
+Canon Unknown: -1610612736
+Canon Unknown: 1
+Canon Unknown: 3212
+Canon Unknown: 0
+Canon Tag93 Offset: 4002
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 23
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 94
+Canon Tag93 Unknown: 166
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 132
+Canon Tag93 Unknown: 65535
+Canon Tag93 Unknown: 65535
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Tag93 Unknown: 0
+Canon Unknown: X0000000X
+Canon Unknown: 4140
+Canon Unknown: 0, 0, 0, 0
+Canon Unknown: 5172
+Canon Unknown: 5668
+Canon TagA0 Offset: 5688
+Canon TagA0 Unknown: num 13, val 0xFFFC
+Canon TagA0 Unknown: num 12, val 0x0004
+Canon TagA0 Unknown: num 11, val 0x0000
+Canon TagA0 Unknown: num 08, val 0xFFFF
+Canon TagA0 Unknown: num 07, val 0x0000
+Canon TagA0 Unknown: num 06, val 0x0000
+Canon TagA0 Unknown: num 05, val 0x0000
+Canon TagA0 Unknown: num 04, val 0x0000
+Canon TagA0 Unknown: num 03, val 0x0000
+Canon TagA0 Unknown: num 02, val 0x0003
+Canon TagA0 Unknown: num 01, val 0x0000
+Canon Unknown: 12, 1261, 1024, 1024, 306, 0
+Canon Unknown: 2
+Canon Unknown: 0
+Canon Unknown: 5728
+Canon Unknown: 5762
+Canon Unknown: 8436
+Canon Unknown: 29276
+Canon Unknown: 129, 129, 129
+Canon Unknown: 0, 0, 0
+Canon Unknown: 
+Canon Unknown: 45768
+Canon Unknown: 
+Canon Unknown: 46052
+Canon Unknown: 46072
+Canon Unknown: 46188
+Canon Unknown: 46212
+Canon Unknown: 46220
+Canon Unknown: 46232
+exit: 0
+$ exifcom -v
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2010:09:25 14:29:13
+Image Generated: 2010:09:25 14:29:13
+Image Digitized: 2010:09:25 14:29:13
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 2986351415 48684
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2010:09:25 14:29:13 -> 2011:09:25 14:29:13
+Image Generated: 2010:09:25 14:29:13 -> 2011:09:25 14:29:13
+Image Digitized: 2010:09:25 14:29:13 -> 2011:09:25 14:29:13
+exit: 0
+copy: 2842547533 48684

@@ -145,6 +145,10 @@ extern struct exiftag interoptags[];
 
 #define EXIF_MAXPROPS		0x10000
 
+/* Largest TIFF file we'll read; its length has to fit an int. */
+
+#define EXIF_MAXTIFF		0x40000000
+
 extern unsigned int exifnprops;	/* Properties allocated by this scan. */
 
 

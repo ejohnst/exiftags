@@ -1,8 +1,9 @@
 Sample files for "make test".
 
-Each .jpg and .heic has a .out beside it holding what exiftags, exifcom,
-and exiftime print for it and how they exit; see test.sh.  To add a
-sample, put the image in one of these directories and run "sh test.sh -u".
+Each image (.jpg, .heic, .tif, .cr2, .rw2) has a .out beside it holding
+what exiftags, exifcom, and exiftime print for it and how they exit; see
+test.sh.  To add a sample, put the image in one of these directories and
+run "sh test.sh -u".
 
 cameras/	Files from real cameras and scanners, one per maker and
 		distinct set of tags.  They're stripped of the actual
@@ -13,6 +14,9 @@ cameras/	Files from real cameras and scanners, one per maker and
 		Seiko Epson, Sony, and Traveler appear here but aren't
 		parsed yet.  apple-iphone-se-no-make has no Make tag; its
 		maker note is recognized by its ID string.
+
+		panasonic-dc-s5m2 is cut down from a public domain (CC0)
+		sample at https://raw.pixls.us.
 
 comments/	UserComment tests.
 
@@ -32,6 +36,12 @@ malformed/	Files that crashed, hung, or exhausted memory in earlier
     fuzz-60, fuzz-63, fuzz-96	Fuzzed phone camera files from earlier
 				testing.
     header-{3,8,12}-bytes	Exif section shorter than its own headers.
+    tiff-header-short		TIFF file shorter than its header.
+    tiff-ifd0-wild, rw2-ifd0-wild
+				TIFF or RW2 file with IFD0 far outside the
+				file.
+    rw2-preview-wild		RW2 preview claiming to be far longer than
+				the file, leaving just the file's own Exif.
     usercomment-nonul		Comment running to the end of the TIFF with
 				no NUL.
     comment-type-no-nul		Comment type ID with no NUL (exifcom -v).

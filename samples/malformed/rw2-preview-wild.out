@@ -1,0 +1,35 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+
+Image-Specific Properties:
+
+Exposure Time: 1/250 sec
+Comment: A comment held twice
+
+Other Properties:
+
+Image Generated: 2026:12:17 12:00:00
+Image Digitized: 2026:12:17 12:00:00
+
+Unsupported Properties:
+
+exit: 0
+$ exifcom -v
+Supported Length: 32
+Type: ASCII
+Length: 20
+Comment: A comment held twice
+exit: 0
+$ exiftime
+Image Generated: 2026:12:17 12:00:00
+Image Digitized: 2026:12:17 12:00:00
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 601651477 540
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 2026:12:17 12:00:00 -> 2027:12:17 12:00:00
+Image Digitized: 2026:12:17 12:00:00 -> 2027:12:17 12:00:00
+exit: 0
+copy: 1675846285 540

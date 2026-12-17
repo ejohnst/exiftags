@@ -1,0 +1,61 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Exiftags
+Camera Model: Synthetic TIFF
+
+Image-Specific Properties:
+
+Image Width: 640
+Image Height: 480
+Number of Bits Per Component: 8, 8, 8
+Compression Scheme: LZW
+Pixel Composition: RGB
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Image Created: 2026:12:17 12:00:00
+Exposure Time: 1/125 sec
+F-Number: f/5.6
+Comment: A comment in a TIFF
+
+Other Properties:
+
+Image Data Location: 8
+Number of Components: 3
+Bytes per Compressed Strip: 65536
+Resolution Unit: i
+Exif IFD Pointer: 65888
+Image Width: 64
+Image Height: 48
+Compression Scheme: Uncompressed
+Image Data Location: 8
+Bytes per Compressed Strip: 0
+Exif Version: 2.32
+Image Generated: 2026:12:17 11:59:58
+Image Digitized: 2026:12:17 11:59:58
+
+Unsupported Properties:
+
+NewSubfileType: 2
+exit: 0
+$ exifcom -v
+Supported Length: 32
+Type: ASCII
+Length: 19
+Comment: A comment in a TIFF
+exit: 0
+$ exiftime
+Image Created: 2026:12:17 12:00:00
+Image Generated: 2026:12:17 11:59:58
+Image Digitized: 2026:12:17 11:59:58
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 2294921394 66062
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2026:12:17 12:00:00 -> 2027:12:17 12:00:00
+Image Generated: 2026:12:17 11:59:58 -> 2027:12:17 11:59:58
+Image Digitized: 2026:12:17 11:59:58 -> 2027:12:17 11:59:58
+exit: 0
+copy: 3314580653 66062

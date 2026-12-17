@@ -44,6 +44,7 @@
 #include "exifint.h"
 #include "jpeg.h"
 #include "heif.h"
+#include "raw.h"
 
 
 /*
@@ -82,22 +83,25 @@ exifwarn2(const char *msg1, const char *msg2)
 
 
 /*
- * Find the next block of Exif data in an image file.  On EXIF_TIFF, *buf
- * is a malloc'd copy of the TIFF block (header onward), *len its length,
- * and *pos the file offset of its first byte (-1 if the stream can't
- * tell).  Set first on the first call for each file.  JPEG files may hold
- * more than one block; call until the result isn't positive.
+ * Find the next block of Exif data in an image file.  On EXIF_STAT_TIFF
+ * or EXIF_STAT_DUP, *buf is a malloc'd copy of the TIFF block (header
+ * onward), *len its length, and *pos the file offset of its first byte
+ * (-1 if the stream can't tell).  Set first on the first call for each
+ * file.  Files may hold more than one block; call until the result isn't
+ * positive.
  */
 int
 exifread(FILE *fp, int first, unsigned char **buf, unsigned int *len,
     long *pos)
 {
-	static enum { IMG_JPEG, IMG_HEIF } fmt;
+	static enum { IMG_JPEG, IMG_HEIF, IMG_TIFF, IMG_RAW } fmt;
 	unsigned char hdr[8];
 	size_t n;
 
 	if (!first) {
-		if (fmt == IMG_HEIF)
+		if (fmt == IMG_RAW)
+			return (rawexif(fp, NULL, 0, buf, len, pos));
+		if (fmt != IMG_JPEG)
 			return (EXIF_STAT_DONE);
 		return (jpegexif(fp, NULL, 0, buf, len, pos));
 	}
@@ -113,12 +117,68 @@ exifread(FILE *fp, int first, unsigned char **buf, unsigned int *len,
 		fmt = IMG_JPEG;
 	else if (n == sizeof(hdr) && !memcmp(hdr + 4, "ftyp", 4))
 		fmt = IMG_HEIF;		/* ISO base media: HEIC, AVIF... */
+	else if (n >= 4 && (!memcmp(hdr, "II*\0", 4) ||
+	    !memcmp(hdr, "MM\0*", 4)))
+		fmt = IMG_TIFF;		/* TIFF, and raw formats built on it. */
+	else if (rawknown(hdr, n))
+		fmt = IMG_RAW;
 	else
 		fmt = IMG_JPEG;
 
 	if (fmt == IMG_HEIF)
 		return (heifexif(fp, hdr, buf, len, pos));
+	if (fmt == IMG_RAW)
+		return (rawexif(fp, hdr, n, buf, len, pos));
+
+	/*
+	 * A TIFF file is one block: its IFDs and their values can lie
+	 * anywhere in it, often after the image.
+	 */
+
+	if (fmt == IMG_TIFF) {
+		if (exifslurp(fp, hdr, n, buf, len))
+			return (EXIF_STAT_ERR);
+		*pos = ftell(fp) == -1 ? -1 : 0;
+		return (EXIF_STAT_TIFF);
+	}
 	return (jpegexif(fp, hdr, n, buf, len, pos));
+}
+
+
+/*
+ * Read the rest of a stream into memory, for formats whose offsets can lead
+ * anywhere in the file.  hdr holds the n bytes already read.  Returns -1
+ * if the file is too large.
+ */
+int
+exifslurp(FILE *fp, const unsigned char *hdr, size_t n, unsigned char **buf,
+    unsigned int *len)
+{
+	unsigned char *b, *nb;
+	size_t size;
+
+	b = NULL;
+	for (size = 0x10000;; size *= 2) {
+		if (!(nb = (unsigned char *)realloc(b, size)))
+			exifdie((const char *)strerror(errno));
+		b = nb;
+		if (hdr) {
+			memcpy(b, hdr, n);
+			hdr = NULL;
+		}
+		n += fread(b + n, 1, size - n, fp);
+		if (n < size)
+			break;
+		if (size >= EXIF_MAXTIFF) {
+			exifwarn("TIFF too large");
+			free(b);
+			return (-1);
+		}
+	}
+
+	*buf = b;
+	*len = (unsigned int)n;
+	return (0);
 }
 
 
