@@ -45,6 +45,7 @@
 #define _EXIF_H
 
 #include <sys/types.h>
+#include <stdio.h>
 
 
 /*
@@ -260,5 +261,17 @@ extern void exifwarn2(const char *msg1, const char *msg2);
 extern void exiffree(struct exiftags *t);
 extern struct exiftags *exifscan(unsigned char *buf, int len, int domkr);
 extern struct exiftags *exifparse(unsigned char *buf, int len);
+
+
+/* Results from exifread(). */
+
+#define EXIF_STAT_ERR	(-1)	/* Bad or unreadable image. */
+#define EXIF_STAT_DONE	0	/* No more Exif data. */
+#define EXIF_STAT_TIFF	1	/* Found Exif data. */
+#define EXIF_STAT_OTHER	2	/* Found a JPEG APP1 that isn't Exif. */
+
+extern int exifread(FILE *fp, int first, unsigned char **buf,
+    unsigned int *len, long *pos);
+extern int exifskip(FILE *fp, u_int32_t n);
 
 #endif

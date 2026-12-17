@@ -1,0 +1,22 @@
+$ exiftags -a -u
+stderr:
+./exiftags: invalid HEIF format
+exit: 1
+$ exifcom -v
+stderr:
+./exifcom: invalid HEIF format
+exit: 1
+$ exiftime
+stderr:
+./exiftime: invalid HEIF format
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: invalid HEIF format
+exit: 1
+copy: 1685050707 393
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+./exiftime: invalid HEIF format
+exit: 1
+copy: 1685050707 393

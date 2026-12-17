@@ -1,22 +1,18 @@
 Sample files for "make test".
 
-Each .jpg has a .out beside it holding what exiftags, exifcom, and
-exiftime print for it and how they exit; see test.sh.  To add a sample,
-put the JPEG in one of these directories and run "sh test.sh -u".
+Each .jpg and .heic has a .out beside it holding what exiftags, exifcom,
+and exiftime print for it and how they exit; see test.sh.  To add a
+sample, put the image in one of these directories and run "sh test.sh -u".
 
 cameras/	Files from real cameras and scanners, one per maker and
-		distinct set of tags.  They're cut down to what the tools
-		read (the Exif section and frame header); the image is gone
-		and the embedded thumbnail is zeroed.  E-mail addresses in
-		owner names are replaced with "Sample Owner".
+		distinct set of tags.  They're stripped of the actual
+		image and thumbnail to save space and sensitive info
+		replaced (GPS, e-mail addresses, etc.).
 
-comments/	One Canon PowerShot S110 file with its UserComment in each
-		state exifcom cares about, and a Canon EOS D60 file with a
-		comment type exifcom doesn't support.
+comments/	UserComment tests.
 
-synthetic/	Hand-built, well-formed files for maker notes with no real
-		sample (Sigma, Leica, Panasonic) and for code the real
-		files don't reach.
+synthetic/	Faked examples for maker notes with no real examples
+		(Sigma, Leica, Panasonic) and to exercise code paths.
 
 malformed/	Files that crashed, hung, or exhausted memory in earlier
 		versions, or that exercise a limit.  The tools must handle
@@ -54,3 +50,21 @@ malformed/	Files that crashed, hung, or exhausted memory in earlier
 				TIFF.
     flood-canon-children	3,800 tags sharing one 8,000 value array.
     flood-aliased-ifds		2,600 IFDs laid over one field array.
+    heif-truncated-*		HEIF cut off in the ftyp box, the meta box,
+				or the Exif item.
+    heif-meta-size-*		Meta box size too small, or far larger than
+				the file or the reader's limit.
+    heif-meta-to-eof		Meta box running to the end of the file,
+				which the reader doesn't support.
+    heif-iinf-size, heif-infe-size	Box inside meta with a bad size.
+    heif-iloc-count		Item count far larger than the box.
+    heif-iloc-sizes, heif-iloc-v3	Field sizes or version not in the
+				specification.
+    heif-iloc-missing		Exif item with no location.
+    heif-extent-*		Exif item location past the end of the
+				file, wrapping, beyond 32 bits, empty, or
+				longer than the file or the reader's limit.
+    heif-two-extents, heif-no-extents, heif-in-idat, heif-data-ref
+				Item layouts the reader doesn't support.
+    heif-tiff-offset*		TIFF header offset at or past the end of
+				the Exif item.

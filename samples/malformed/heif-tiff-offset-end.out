@@ -1,0 +1,27 @@
+$ exiftags -a -u
+stderr:
+./exiftags: invalid TIFF header
+./exiftags: couldn't find Exif data
+exit: 1
+$ exifcom -v
+stderr:
+./exifcom: invalid TIFF header
+samples/malformed/heif-tiff-offset-end.heic: couldn't find Exif properties
+exit: 1
+$ exiftime
+stderr:
+./exiftime: invalid TIFF header
+samples/malformed/heif-tiff-offset-end.heic: couldn't find Exif data
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: invalid TIFF header
+test.tmp/copy.jpg: couldn't find Exif properties
+exit: 1
+copy: 1156989847 393
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+./exiftime: invalid TIFF header
+test.tmp/copy.jpg: couldn't find Exif data
+exit: 1
+copy: 1156989847 393

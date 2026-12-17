@@ -3,7 +3,7 @@ exiftags-1.02
 Eric M. Johnston, emj@postal.net
 
 This package consists of three utilities for displaying and modifying
-Exif tags in digital camera JPEG files:
+Exif tags in digital camera JPEG and HEIC files:
 
     1.  exiftags: spits out Exif tags;
     2.  exifcom: displays and writes the UserComment tag; and

@@ -55,7 +55,6 @@ extern int optind, opterr, optopt;
 int getopt(int, char * const [], const char *);
 #endif
 
-#include "jpeg.h"
 #include "exif.h"
 #include "timevary.h"
 
@@ -229,8 +228,8 @@ ettime(char *b, struct exifprop *p)
  * Overwrite a timestamp with the adjusted value.
  */
 static int
-writets(FILE *fp, long pos, struct exiftags *t, struct exifprop *p,
-    const unsigned char *buf, const char *ttype, const char *nts)
+writets(FILE *fp, long pos, struct exifprop *p, const char *ttype,
+    const char *nts)
 {
 	int ch, checkch;
 	long psave;
@@ -274,7 +273,7 @@ writets(FILE *fp, long pos, struct exiftags *t, struct exifprop *p,
 	/* Remember where we are and move to the comment in our file. */
 
 	psave = ftell(fp);
-	if (fseek(fp, pos + (t->md.btiff - buf) + p->value, SEEK_SET))
+	if (fseek(fp, pos + p->value, SEEK_SET))
 		exifdie((const char *)strerror(errno));
 
 	/* Write the new timestamp, and its NUL if there's room. */
@@ -300,8 +299,8 @@ writets(FILE *fp, long pos, struct exiftags *t, struct exifprop *p,
  * found (and it was explictly requested), or -1 if the tag wasn't found.
  */
 static int
-procts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
-    u_int16_t tag, const char *ttype)
+procts(FILE *fp, long pos, struct exiftags *t, u_int16_t tag,
+    const char *ttype)
 {
 	int rc;
 	char nts[EXIFTIMELEN];
@@ -324,7 +323,7 @@ procts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
 	}
 
 	if (wflag)
-		rc = writets(fp, pos, t, p, buf, ttype, nts);
+		rc = writets(fp, pos, p, ttype, nts);
 	else {
 		printf("%s%s%s\n", p->descr, delim, nts);
 		rc = 0;
@@ -339,8 +338,8 @@ procts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
  * Returns 0 on success, 1 if it had trouble writing or tags weren't found.
  */
 static int
-copyts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
-    u_int16_t tag, const char *ttype, const char *nts)
+copyts(FILE *fp, long pos, struct exiftags *t, u_int16_t tag,
+    const char *ttype, const char *nts)
 {
 	struct exifprop *p;
 
@@ -352,7 +351,7 @@ copyts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
 	}
 
 	if (wflag)
-		return (writets(fp, pos, t, p, buf, ttype, nts));
+		return (writets(fp, pos, p, ttype, nts));
 
 	printf("%s%s%s\n", p->descr, delim, nts);
 	return (0);
@@ -364,8 +363,8 @@ copyts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
  * Returns 0 on success, 1 if it had trouble writing or tags weren't found.
  */
 static int
-copyallts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
-    u_int16_t tag, const char *ttype)
+copyallts(FILE *fp, long pos, struct exiftags *t, u_int16_t tag,
+    const char *ttype)
 {
 	int r, rc = 0;
 	char nts[EXIFTIMELEN];
@@ -379,19 +378,17 @@ copyallts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
 	}
 
 	if (ttags & ET_CREATE) {
-		r = copyts(fp, pos, t, buf, EXIF_T_DATETIME, "created", nts);
+		r = copyts(fp, pos, t, EXIF_T_DATETIME, "created", nts);
 		if (r > 0) rc = 1;
 	}
 
 	if (ttags & ET_GEN) {
-		r = copyts(fp, pos, t, buf, EXIF_T_DATETIMEORIG,
-		    "generated", nts);
+		r = copyts(fp, pos, t, EXIF_T_DATETIMEORIG, "generated", nts);
 		if (r > 0) rc = 1;
 	}
 
 	if (ttags & ET_DIGI) {
-		r = copyts(fp, pos, t, buf, EXIF_T_DATETIMEDIGI,
-		    "digitized", nts);
+		r = copyts(fp, pos, t, EXIF_T_DATETIMEDIGI, "digitized", nts);
 		if (r > 0) rc = 1;
 	}
 
@@ -403,7 +400,7 @@ copyallts(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf,
  * Process the file's timestamps according to the options chosen.
  */
 static int
-procall(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf)
+procall(FILE *fp, long pos, struct exiftags *t)
 {
 	int r, rc, found;
 
@@ -412,15 +409,14 @@ procall(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf)
 	if (ctags) {
 		switch (ctags) {
 		case ET_CREATE:
-			rc = copyallts(fp, pos, t, buf, EXIF_T_DATETIME,
-			    "created");
+			rc = copyallts(fp, pos, t, EXIF_T_DATETIME, "created");
 			break;
 		case ET_GEN:
-			rc = copyallts(fp, pos, t, buf, EXIF_T_DATETIMEORIG,
+			rc = copyallts(fp, pos, t, EXIF_T_DATETIMEORIG,
 			    "generated");
 			break;
 		case ET_DIGI:
-			rc = copyallts(fp, pos, t, buf, EXIF_T_DATETIMEDIGI,
+			rc = copyallts(fp, pos, t, EXIF_T_DATETIMEDIGI,
 			    "digitized");
 			break;
 		default:
@@ -436,19 +432,19 @@ procall(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf)
 	 */
 
 	if (ttags & ET_CREATE || !ttags) {
-		r = procts(fp, pos, t, buf, EXIF_T_DATETIME, "created");
+		r = procts(fp, pos, t, EXIF_T_DATETIME, "created");
 		if (r == 0 || r == 1) found++;
 		if (r > 0) rc = 1;
 	}
 
 	if (ttags & ET_GEN || !ttags) {
-		r = procts(fp, pos, t, buf, EXIF_T_DATETIMEORIG, "generated");
+		r = procts(fp, pos, t, EXIF_T_DATETIMEORIG, "generated");
 		if (r == 0 || r == 1) found++;
 		if (r > 0) rc = 1;
 	}
 
 	if (ttags & ET_DIGI || !ttags) {
-		r = procts(fp, pos, t, buf, EXIF_T_DATETIMEDIGI, "digitized");
+		r = procts(fp, pos, t, EXIF_T_DATETIMEDIGI, "digitized");
 		if (r == 0 || r == 1) found++;
 		if (r > 0) rc = 1;
 	}
@@ -465,42 +461,24 @@ procall(FILE *fp, long pos, struct exiftags *t, const unsigned char *buf)
 
 
 /*
- * Scan the JPEG file for Exif data and parse it.
+ * Scan the file for Exif data and parse it.
  */
 static int
 doit(FILE *fp, int n, u_int16_t *tpref)
 {
-	int mark, gotapp1, first, rc;
-	unsigned int len, rlen;
+	int r, gotapp1, first, rc;
+	unsigned int len;
 	unsigned char *exifbuf;
 	struct exiftags *t;
-	long app1;
+	long pos;
 
 	gotapp1 = FALSE;
 	first = 0;
-	exifbuf = NULL;
 	rc = 0;
 
-	while (jpegscan(fp, &mark, &len, !(first++))) {
-
-		if (mark != JPEG_M_APP1) {
-			if (fseek(fp, len, SEEK_CUR))
-				exifdie((const char *)strerror(errno));
+	while ((r = exifread(fp, !(first++), &exifbuf, &len, &pos)) > 0) {
+		if (r != EXIF_STAT_TIFF)
 			continue;
-		}
-
-		exifbuf = (unsigned char *)malloc(len);
-		if (!exifbuf)
-			exifdie((const char *)strerror(errno));
-
-		app1 = ftell(fp);
-		rlen = fread(exifbuf, 1, len, fp);
-		if (rlen != len) {
-			fprintf(stderr, "%s: error reading JPEG (length "
-			    "mismatch)\n", fname);
-			free(exifbuf);
-			return (1);
-		}
 
 		t = exifscan(exifbuf, len, FALSE);
 
@@ -509,11 +487,14 @@ doit(FILE *fp, int n, u_int16_t *tpref)
 			if (lflag)
 				rc = listts(fp, t, &lorder[n], tpref);
 			else
-				rc = procall(fp, app1, t, exifbuf);
+				rc = procall(fp, pos, t);
 		}
 		exiffree(t);
 		free(exifbuf);
 	}
+
+	if (r == EXIF_STAT_ERR)
+		return (1);
 
 	if (!gotapp1) {
 		fprintf(stderr, "%s: couldn't find Exif data\n", fname);

@@ -52,7 +52,6 @@ extern int optind, opterr, optopt;
 int getopt(int, char * const [], const char *);
 #endif
 
-#include "jpeg.h"
 #include "exif.h"
 
 
@@ -133,7 +132,7 @@ printcom(const char *fname, struct exifprop *p, const unsigned char *btiff)
  */
 static int
 writecom(FILE *fp, const char *fname, long pos, struct exifprop *p,
-    const unsigned char *buf, const unsigned char *btiff)
+    const unsigned char *btiff)
 {
 	u_int32_t l;
 	int ch, checkch;
@@ -188,7 +187,7 @@ writecom(FILE *fp, const char *fname, long pos, struct exifprop *p,
 	/* Remember where we are and move to the comment in our file. */
 
 	psave = ftell(fp);
-	if (fseek(fp, pos + (btiff - buf) + p->value, SEEK_SET))
+	if (fseek(fp, pos + p->value, SEEK_SET))
 		exifdie((const char *)strerror(errno));
 
 	/*
@@ -205,7 +204,7 @@ writecom(FILE *fp, const char *fname, long pos, struct exifprop *p,
 		for (l = 0; l < p->count; l++)
 			if (fwrite("\0", 1, 1, fp) != 1)
 				exifdie((const char *)strerror(errno));
-		if (fseek(fp, pos + (btiff - buf) + p->value, SEEK_SET))
+		if (fseek(fp, pos + p->value, SEEK_SET))
 			exifdie((const char *)strerror(errno));
 	}
 
@@ -253,51 +252,30 @@ writecom(FILE *fp, const char *fname, long pos, struct exifprop *p,
 
 
 /*
- * Scan the JPEG file for Exif data and parse it.
+ * Scan the file for Exif data and parse it.
  */
 static int
 doit(FILE *fp, const char *fname)
 {
-	int mark, gotapp1, first, rc;
-	unsigned int len, rlen;
+	int r, gotapp1, first, rc;
+	unsigned int len;
 	unsigned char *exifbuf;
 	struct exiftags *t;
-	long app1;
+	long pos;
 
 	gotapp1 = FALSE;
 	first = 0;
-	exifbuf = NULL;
 	rc = 0;
 
-	while (jpegscan(fp, &mark, &len, !(first++))) {
-
-		if (mark != JPEG_M_APP1) {
-			if (fseek(fp, len, SEEK_CUR))
-				exifdie((const char *)strerror(errno));
-			continue;
-		}
-
-		exifbuf = (unsigned char *)malloc(len);
-		if (!exifbuf)
-			exifdie((const char *)strerror(errno));
-
-		app1 = ftell(fp);
-		rlen = fread(exifbuf, 1, len, fp);
-		if (rlen != len) {
-			fprintf(stderr, "%s: error reading JPEG (length "
-			    "mismatch)\n", fname);
-			free(exifbuf);
-			return (1);
-		}
-
+	while ((r = exifread(fp, !(first++), &exifbuf, &len, &pos)) > 0) {
 		gotapp1 = TRUE;
-		t = exifscan(exifbuf, len, FALSE);
+		t = r == EXIF_STAT_TIFF ? exifscan(exifbuf, len, FALSE) : NULL;
 
 		if (t && t->props) {
 			if (bflag || com)
-				rc = writecom(fp, fname, app1,
+				rc = writecom(fp, fname, pos,
 				    findprop(t->props, tags,
-				    EXIF_T_USERCOMMENT), exifbuf, t->md.btiff);
+				    EXIF_T_USERCOMMENT), t->md.btiff);
 			else
 				rc = printcom(fname, findprop(t->props, tags,
 				    EXIF_T_USERCOMMENT), t->md.btiff);
@@ -307,8 +285,12 @@ doit(FILE *fp, const char *fname)
 			rc = 1;
 		}
 		exiffree(t);
-		free(exifbuf);
+		if (r == EXIF_STAT_TIFF)
+			free(exifbuf);
 	}
+
+	if (r == EXIF_STAT_ERR)
+		return (1);
 
 	if (!gotapp1) {
 		fprintf(stderr, "%s: couldn't find Exif data\n", fname);

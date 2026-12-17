@@ -33,7 +33,7 @@
 .\"
 .SH NAME
 .B exiftags
-\- output the properties contained in a JPEG Exif section
+\- output the Exif properties contained in a JPEG or HEIC image
 .SH SYNOPSIS
 .B exiftags
 [
@@ -49,8 +49,8 @@ The
 .B exiftags
 utility parses
 .I file
-or, by default, its standard input, looking for a JPEG APP1 section
-containing Exif (Exchangeable Image File) data.  The properties contained in
+or, by default, its standard input, a JPEG or HEIC image, looking for
+Exif (Exchangeable Image File) data.  The properties contained in
 these data are then printed to the standard output.
 
 Digital cameras typically add Exif data to the image files they produce,

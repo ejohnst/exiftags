@@ -1,0 +1,94 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Apple
+Camera Model: iPhone 16e
+Camera Software: 26.6
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 26 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2026:08:02 11:24:38
+Exposure Time: 1/799 sec
+F-Number: f/1.6
+Exposure Program: Normal Program
+ISO Speed Rating: 32
+Lens Aperture: f/1.6
+Brightness: 8.3 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 4.20 mm
+Color Space Information: Uncalibrated
+Image Width: 5712
+Image Height: 4284
+Exposure Mode: Auto
+White Balance: Auto
+Latitude: N 12° 34' 56
+Longitude: W 123° 45' 6
+Altitude: 100.00 m
+Time (UTC): 15:24:38.00
+Date (UTC): 2026:08:02
+
+Other Properties:
+
+Resolution Unit: i
+Exif IFD Pointer: 218
+Exif Version: 2.32
+Image Generated: 2026:08:02 11:24:38
+Image Digitized: 2026:08:02 11:24:38
+Shutter Speed: 1/799 sec
+Subject Area: 2422, 2007, 604, 604
+DateTimeOriginal Second Fraction: 923
+DateTimeDigitized Second Fraction: 923
+Scene Type: Unknown
+Latitude Reference: N
+Longitude Reference: W
+Altitude Reference: 0
+GPS Speed Reference: km/h
+GPS Image Direction Ref: True North
+GPS Dest Bearing Ref: True North
+
+Unsupported Properties:
+
+Unknown: iPhone 16e
+GPS Info IFD Pointer: 2546
+Unknown: -04:00
+Unknown: -04:00
+Unknown: -04:00
+Manufacturer Notes: 748
+Unknown: 4.2
+Unknown: Apple
+Unknown: iPhone 16e back camera 4.2mm f/1.64
+Unknown: 2
+Movement Speed: 0.3
+Image Direction: 134.8
+Destination Direction: 134.8
+Unknown: 2.1
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/apple-iphone-16e.heic: comment not available
+exit: 1
+$ exiftime
+Image Created: 2026:08:02 11:24:38
+Image Generated: 2026:08:02 11:24:38
+Image Digitized: 2026:08:02 11:24:38
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 3845584413 34567
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2026:08:02 11:24:38 -> 2027:08:02 11:24:38
+Image Generated: 2026:08:02 11:24:38 -> 2027:08:02 11:24:38
+Image Digitized: 2026:08:02 11:24:38 -> 2027:08:02 11:24:38
+exit: 0
+copy: 340353591 34567

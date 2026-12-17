@@ -33,7 +33,7 @@
  */
 
 /*
- * exiftags: dump Exif information embedded in JPEG images.
+ * exiftags: dump Exif information embedded in JPEG and HEIF images.
  *
  */
 
@@ -52,7 +52,6 @@ extern int optind, opterr, optopt;
 int getopt(int, char * const [], const char *);
 #endif
 
-#include "jpeg.h"
 #include "exif.h"
 
 
@@ -121,33 +120,18 @@ printprops(struct exifprop *list, unsigned short lvl, int pas)
 static int
 doit(FILE *fp, int dumplvl, int pas)
 {
-	int mark, gotexif, first;
-	unsigned int len, rlen;
+	int r, gotexif, first;
+	unsigned int len;
+	long pos;
 	unsigned char *exifbuf;
 	struct exiftags *t;
 
 	gotexif = FALSE;
 	first = 0;
-	exifbuf = NULL;
 
-	while (jpegscan(fp, &mark, &len, !(first++))) {
-
-		if (mark != JPEG_M_APP1) {
-			if (fseek(fp, len, SEEK_CUR))
-				exifdie((const char *)strerror(errno));
+	while ((r = exifread(fp, !(first++), &exifbuf, &len, &pos)) > 0) {
+		if (r != EXIF_STAT_TIFF)
 			continue;
-		}
-
-		exifbuf = (unsigned char *)malloc(len);
-		if (!exifbuf)
-			exifdie((const char *)strerror(errno));
-
-		rlen = fread(exifbuf, 1, len, fp);
-		if (rlen != len) {
-			exifwarn("error reading JPEG (length mismatch)");
-			free(exifbuf);
-			return (1);
-		}
 
 		t = exifparse(exifbuf, len);
 
@@ -168,6 +152,9 @@ doit(FILE *fp, int dumplvl, int pas)
 		exiffree(t);
 		free(exifbuf);
 	}
+
+	if (r == EXIF_STAT_ERR)
+		return (1);
 
 	if (!gotexif) {
 		exifwarn("couldn't find Exif data");

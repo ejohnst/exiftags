@@ -44,6 +44,8 @@
 
 #include "exif.h"
 #include "exifint.h"
+#include "jpeg.h"
+#include "heif.h"
 
 
 /*
@@ -78,6 +80,71 @@ exifwarn2(const char *msg1, const char *msg2)
 {
 
 	fprintf(stderr, "%s: %s (%s)\n", progname, msg1, msg2);
+}
+
+
+/*
+ * Find the next block of Exif data in an image file.  On EXIF_TIFF, *buf
+ * is a malloc'd copy of the TIFF block (header onward), *len its length,
+ * and *pos the file offset of its first byte (-1 if the stream can't
+ * tell).  Set first on the first call for each file.  JPEG files may hold
+ * more than one block; call until the result isn't positive.
+ */
+int
+exifread(FILE *fp, int first, unsigned char **buf, unsigned int *len,
+    long *pos)
+{
+	static enum { IMG_JPEG, IMG_HEIF } fmt;
+	unsigned char hdr[8];
+	size_t n;
+
+	if (!first) {
+		if (fmt == IMG_HEIF)
+			return (EXIF_STAT_DONE);
+		return (jpegexif(fp, NULL, 0, buf, len, pos));
+	}
+
+	/*
+	 * Identify the format by content; new formats go here.  Anything
+	 * unrecognized goes to jpeg.c, which searches for a start of image.
+	 * The bytes read so far are passed along.
+	 */
+
+	n = fread(hdr, 1, sizeof(hdr), fp);
+	if (n >= 2 && hdr[0] == JPEG_M_BEG && hdr[1] == JPEG_M_SOI)
+		fmt = IMG_JPEG;
+	else if (n == sizeof(hdr) && !memcmp(hdr + 4, "ftyp", 4))
+		fmt = IMG_HEIF;		/* ISO base media: HEIC, AVIF... */
+	else
+		fmt = IMG_JPEG;
+
+	if (fmt == IMG_HEIF)
+		return (heifexif(fp, hdr, buf, len, pos));
+	return (jpegexif(fp, hdr, n, buf, len, pos));
+}
+
+
+/*
+ * Skip n bytes of a stream, seeking if it's seekable and otherwise
+ * reading and discarding.  Returns -1 if the stream ends first; on a
+ * seekable stream that only shows at the next read.
+ */
+int
+exifskip(FILE *fp, u_int32_t n)
+{
+	char b[4096];
+	size_t l;
+
+	if (n <= 0x7fffffff && ftell(fp) != -1)
+		return (fseek(fp, (long)n, SEEK_CUR) ? -1 : 0);
+
+	while (n) {
+		l = n < sizeof(b) ? n : sizeof(b);
+		if (fread(b, 1, l, fp) != l)
+			return (-1);
+		n -= l;
+	}
+	return (0);
 }
 
 

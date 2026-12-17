@@ -824,7 +824,8 @@ exiffree(struct exiftags *t)
 
 
 /*
- * Scan the Exif section.
+ * Scan the Exif data, a TIFF block of len bytes starting at b (as
+ * returned by exifread()).
  */
 struct exiftags *
 exifscan(unsigned char *b, int len, int domkr)
@@ -848,20 +849,9 @@ exifscan(unsigned char *b, int len, int domkr)
 	exifnprops = 0;
 	t->md.etiff = b + len;	/* End of TIFF. */
 
-	/*
-	 * Make sure we've got the proper Exif header.  If not, we're
-	 * looking at somebody else's APP1 (e.g., Photoshop).
-	 */
-
-	if (len < 6 || memcmp(b, "Exif\0\0", 6)) {
-		exiffree(t);
-		return (NULL);
-	}
-	b += 6;
-
 	/* Determine endianness of the TIFF data (8 byte header). */
 
-	if (len < 6 + 8) {
+	if (len < 8) {
 		exifwarn("invalid TIFF header");
 		exiffree(t);
 		return (NULL);
@@ -930,8 +920,6 @@ exifparse(unsigned char *b, int len)
 {
 	struct exiftags *t;
 	struct exifprop *curprop;
-
-	/* Find the section and scan it. */
 
 	if (!(t = exifscan(b, len, TRUE)))
 		return (NULL);

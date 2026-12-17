@@ -9,7 +9,7 @@ URL: https://johnst.org/sw/exiftags/
 BuildRoot: %{_tmppath}/%{name}-%{version}-buildroot
 
 %description
-exiftags parses a JPEG file looking for Exif (Exchangeable
+exiftags parses a JPEG or HEIC file looking for Exif (Exchangeable
 Image File) data, formatting and printing image properties.
 Digital cameras typically add Exif data to the image files
 they produce containing information about the camera and

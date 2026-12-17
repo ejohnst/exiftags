@@ -36,19 +36,27 @@
  * This module contains a minimal set of functions for parsing a JPEG
  * file, specific for use in extracting EXIF information.  Primarily, it
  * reads the input file and looks for the markers which indicate the start
- * of APP1 and APP2 sections.
+ * of APP1 sections.
  *
  * Portions of this code were developed while referencing the public domain
  * 'Jhead' program (version 1.2) by Matthias Wandel <mwandel@rim.net>.
  */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
 
 #include "jpeg.h"
 #include "exif.h"
 
 
 static FILE *infile;
+
+/* Bytes exifread() read while identifying the file, to be read first. */
+
+static unsigned char pend[8];
+static size_t npend, ipend;
 
 /* Some data we collect from a start of frame. */
 
@@ -85,15 +93,28 @@ static struct jpgprocess {
 
 
 /*
+ * Read from the JPEG file, starting with any pending bytes.
+ */
+static size_t
+jpgread(unsigned char *b, size_t n)
+{
+	size_t l;
+
+	for (l = 0; l < n && ipend < npend; l++)
+		b[l] = pend[ipend++];
+	return (l + fread(b + l, 1, n - l, infile));
+}
+
+
+/*
  * Fetch one byte of the JPEG file.
  */
 static int
 jpg1byte(void)
 {
-	int b;
+	unsigned char b;
 
-	b = fgetc(infile);
-	if (b == EOF)
+	if (jpgread(&b, 1) != 1)
 		exifdie("invalid JPEG format");
 	return (b);
 }
@@ -105,14 +126,11 @@ jpg1byte(void)
 static unsigned int
 jpg2byte(void)
 {
-	unsigned int b1, b2;
+	unsigned char b[2];
 
-	b1 = fgetc(infile);
-	b2 = fgetc(infile);
-	if (b1 == EOF || b2 == EOF)
+	if (jpgread(b, 2) != 2)
 		exifdie("invalid JPEG format");
-
-	return ((b1 << 8) | b2);
+	return ((b[0] << 8) | b[1]);
 }
 
 
@@ -133,18 +151,18 @@ mkrlen(void)
 
 
 /*
- * Skip over an uninteresting marker.
+ * Skip n bytes of the JPEG file.
  */
 static void
-skipmkr(void)
+jpgskip(unsigned int n)
 {
-	unsigned int l;
 
-	l = mkrlen();
-	while (l) {
-		jpg1byte();
-		l--;
+	while (n && ipend < npend) {
+		ipend++;
+		n--;
 	}
+	if (exifskip(infile, n))
+		exifdie("invalid JPEG format");
 }
 
 
@@ -214,44 +232,90 @@ sofmrk(int mark)
 
 	/* Skip over component info we don't care about. */
 
-	for (i = 0; i < jpg_cmpnts; i++) {
-		jpg1byte(); jpg1byte(); jpg1byte();
-	}
+	jpgskip(jpg_cmpnts * 3);
 
 	seensof = TRUE;
 }
 
 
 /*
- * Scan through a JPEG file for markers, returning interesting ones.
- * Returns false when it's done with the file.
+ * Read an APP1 section of l bytes, returning its TIFF block if it's Exif.
+ */
+static int
+app1(unsigned int l, unsigned char **buf, unsigned int *len, long *pos)
+{
+	unsigned char hdr[6];
+	long p;
+
+	if (l < sizeof(hdr)) {
+		jpgskip(l);
+		return (EXIF_STAT_OTHER);
+	}
+	if (jpgread(hdr, sizeof(hdr)) != sizeof(hdr)) {
+		exifwarn("error reading JPEG (length mismatch)");
+		return (EXIF_STAT_ERR);
+	}
+	l -= sizeof(hdr);
+
+	/* Somebody else's APP1 (e.g., Photoshop). */
+
+	if (memcmp(hdr, "Exif\0\0", sizeof(hdr))) {
+		jpgskip(l);
+		return (EXIF_STAT_OTHER);
+	}
+
+	p = ftell(infile);
+	*pos = p == -1 ? -1 : p - (long)(npend - ipend);
+
+	if (!(*buf = (unsigned char *)malloc(l ? l : 1)))
+		exifdie((const char *)strerror(errno));
+	if (jpgread(*buf, l) != l) {
+		exifwarn("error reading JPEG (length mismatch)");
+		free(*buf);
+		return (EXIF_STAT_ERR);
+	}
+	*len = l;
+	return (EXIF_STAT_TIFF);
+}
+
+
+/*
+ * Scan through a JPEG file for the next APP1, which exifread() returns.
+ * The first call for a file passes the n bytes exifread() already read
+ * in hdr; later calls pass NULL.
  */
 int
-jpegscan(FILE *fp, int *mark, unsigned int *len, int first)
+jpegexif(FILE *fp, const unsigned char *hdr, size_t n, unsigned char **buf,
+    unsigned int *len, long *pos)
 {
-	infile = fp;
+	int mark;
 
 	/* First time through. */
 
-	if (first && topmkr() != JPEG_M_SOI) {
-		exifwarn("doesn't appear to be a JPEG file; "
-		    "searching for start of image");
-		if (nxtmkr() != JPEG_M_SOI)
-			exifdie("start of image not found");
+	if (hdr) {
+		infile = fp;
+		npend = n < sizeof(pend) ? n : sizeof(pend);
+		memcpy(pend, hdr, npend);
+		ipend = 0;
+
+		if (topmkr() != JPEG_M_SOI) {
+			exifwarn("doesn't appear to be a JPEG file; "
+			    "searching for start of image");
+			if (nxtmkr() != JPEG_M_SOI)
+				exifdie("start of image not found");
+		}
 	}
 
 	/* Look for interesting markers. */
 
 	for (;;) {
-		switch ((*mark = nxtmkr())) {
+		switch ((mark = nxtmkr())) {
 		case JPEG_M_EOI:
 		case JPEG_M_SOS:
-			return (FALSE);
+			return (EXIF_STAT_DONE);
 
 		case JPEG_M_APP1:
-		case JPEG_M_APP2:
-			*len = mkrlen();
-			return (TRUE);
+			return (app1(mkrlen(), buf, len, pos));
 
 		/* We might as well collect some useful info from SOFs. */
 
@@ -267,17 +331,15 @@ jpegscan(FILE *fp, int *mark, unsigned int *len, int first)
 		case JPEG_M_SOF13:
 		case JPEG_M_SOF14:
 		case JPEG_M_SOF15:
-			sofmrk(*mark);
+			sofmrk(mark);
 			break;
 
 		/* Just skip past markers we don't care about. */
 
 		default:
-			skipmkr();
+			jpgskip(mkrlen());
 		}
 	}
-
-	return (FALSE);
 }
 
 

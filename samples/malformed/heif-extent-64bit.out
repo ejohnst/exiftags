@@ -1,0 +1,27 @@
+$ exiftags -a -u
+stderr:
+./exiftags: unsupported HEIF layout
+./exiftags: couldn't find Exif data
+exit: 1
+$ exifcom -v
+stderr:
+./exifcom: unsupported HEIF layout
+samples/malformed/heif-extent-64bit.heic: couldn't find Exif data
+exit: 1
+$ exiftime
+stderr:
+./exiftime: unsupported HEIF layout
+samples/malformed/heif-extent-64bit.heic: couldn't find Exif data
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: unsupported HEIF layout
+test.tmp/copy.jpg: couldn't find Exif data
+exit: 1
+copy: 2890618795 417
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+./exiftime: unsupported HEIF layout
+test.tmp/copy.jpg: couldn't find Exif data
+exit: 1
+copy: 2890618795 417

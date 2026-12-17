@@ -1,0 +1,37 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Synthetic
+Camera Model: HEIF sample
+
+Image-Specific Properties:
+
+Image Created: 2020:01:02 03:04:05
+Comment: Original comment
+
+Other Properties:
+
+Exif IFD Pointer: 104
+Image Generated: 2020:01:02 03:04:05
+
+Unsupported Properties:
+
+exit: 0
+$ exifcom -v
+Supported Length: 32
+Type: ASCII
+Length: 16
+Comment: Original comment
+exit: 0
+$ exiftime
+Image Created: 2020:01:02 03:04:05
+Image Generated: 2020:01:02 03:04:05
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 4043064239 611
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2020:01:02 03:04:05 -> 2021:01:02 03:04:05
+Image Generated: 2020:01:02 03:04:05 -> 2021:01:02 03:04:05
+exit: 0
+copy: 3730380034 611
