@@ -72,6 +72,6 @@
 extern int jpegexif(FILE *fp, const unsigned char *hdr, size_t n,
     unsigned char **buf, unsigned int *len, long *pos);
 extern int jpeginfo(int *prcsn, int *cmpnts, unsigned int *height,
-    unsigned int *width, const char *prcss);
+    unsigned int *width, const char **prcss);
 
 #endif

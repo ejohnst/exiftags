@@ -349,14 +349,14 @@ jpegexif(FILE *fp, const unsigned char *hdr, size_t n, unsigned char **buf,
  */
 int
 jpeginfo(int *prcsn, int *cmpnts, unsigned int *height, unsigned int *width,
-    const char *prcss)
+    const char **prcss)
 {
 
 	*prcsn = jpg_prcsn;
 	*cmpnts = jpg_cmpnts;
 	*height = jpg_height;
 	*width = jpg_width;
-	prcss = jpg_prcss;
+	*prcss = jpg_prcss;
 
 	return (seensof);
 }
