@@ -1,0 +1,92 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: SONY
+Camera Model: DSC-W800
+Camera Software:   1.0400
+Maximum Lens Aperture: f/3.2
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 26 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 350 dpi
+Vertical Resolution: 350 dpi
+Image Created: 2016:03:17 09:48:15
+Exposure Time: 1/60 sec
+F-Number: f/3.2
+Exposure Program: Normal Program
+ISO Speed Rating: 800
+Lens Aperture: f/3.2
+Exposure Bias: 0 EV
+Metering Mode: Multi Spot
+Light Source: Unknown
+Flash: No Flash
+Focal Length: 4.60 mm
+Color Space Information: sRGB
+Image Width: 5152
+Image Height: 3864
+Rendering: Normal
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Contrast: Normal
+Sharpness: Normal
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 308
+Compression Scheme: JPEG Compression (Thumbnail)
+Equipment Make: SONY
+Camera Model: DSC-W800
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 7648
+Bytes of JPEG Data: 7550
+Exif Version: 2.30
+Image Generated: 2016:03:17 09:48:15
+Image Digitized: 2016:03:17 09:48:15
+Meaning of Each Comp: Unknown
+Image Compression Mode: 3.3
+Shutter Speed: 1/60 sec
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+
+Unsupported Properties:
+
+Title: 
+Copyright: Copyright 2009
+Unknown: 280
+Manufacturer Notes: 814
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 7472
+Unknown: R98
+Unknown: 808464688
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/sony-dsc-w800.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2016:03:17 09:48:15
+Image Generated: 2016:03:17 09:48:15
+Image Digitized: 2016:03:17 09:48:15
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 769850975 15231
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2016:03:17 09:48:15 -> 2017:03:17 09:48:15
+Image Generated: 2016:03:17 09:48:15 -> 2017:03:17 09:48:15
+Image Digitized: 2016:03:17 09:48:15 -> 2017:03:17 09:48:15
+exit: 0
+copy: 3787508451 15231

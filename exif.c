@@ -614,15 +614,18 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 
 	case EXIF_T_EQUIPMAKE:
 
-		/* Sanity check the offset. */
+		/* A short name (e.g., "LGE") is in the value field itself. */
 
-		if (offsanity(prop, 1, dir))
-			return;
 		len = prop->count;
-		if (len > sizeof(buf) - 1)
-			len = sizeof(buf) - 1;
-
-		memcpy(buf, btiff + prop->value, len);
+		if (len < 5)
+			byte4exif(prop->value, (unsigned char *)buf, o);
+		else {
+			if (offsanity(prop, 1, dir))
+				return;
+			if (len > sizeof(buf) - 1)
+				len = sizeof(buf) - 1;
+			memcpy(buf, btiff + prop->value, len);
+		}
 		buf[len] = '\0';
 		for (c = buf; *c; c++) *c = tolower((unsigned char)*c);
 

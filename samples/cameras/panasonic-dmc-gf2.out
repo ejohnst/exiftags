@@ -1,0 +1,186 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Panasonic
+Camera Model: DMC-GF2
+Camera Software: Ver.1.0
+Maximum Lens Aperture: f/2.5
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 28 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Image Created: 2015:04:05 11:42:46
+Exposure Time: 1/800 sec
+F-Number: f/2.8
+Exposure Program: Portrait Mode
+ISO Speed Rating: 100
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: No Flash, Compulsory
+Focal Length: 14.00 mm
+Color Space Information: sRGB
+Image Width: 4000
+Image Height: 3000
+Rendering: Normal
+Exposure Mode: Auto
+Scene Capture Type: Standard
+Gain Control: None
+Saturation: Normal
+Sharpness: Normal
+Image Quality: Fine
+White Balance: Auto
+Focus Mode: Auto
+Spot Mode: Unknown
+Image Stabilizer: Off
+Macro Mode: Normal
+Shooting Mode: Portrait
+Audio: No
+Flash Bias: 0.00 EV
+Color Effect: Off
+Contrast: Low
+Noise Reduction: Standard
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 634
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 180 dpi
+Vertical Resolution: 180 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 9716
+Bytes of JPEG Data: 6777
+Chrominance Comp Positioning: Co-Sited
+Exif Version: 2.30
+Image Generated: 2015:04:05 11:42:46
+Image Digitized: 2015:04:05 11:42:46
+Meaning of Each Comp: Unknown
+Image Compression Mode: 4
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+White Balance: Auto
+Digital Zoom Ratio: Unused
+Contrast: Normal
+
+Unsupported Properties:
+
+Unknown: 234
+Unknown: 442
+Unknown: 506
+Unknown: 1
+Manufacturer Notes: 1148
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 9032
+Panasonic Unknown: 256
+Panasonic Unknown: 2302
+Panasonic Unknown: 0
+Panasonic Unknown: 8454
+Panasonic Unknown: 808727344
+Panasonic Unknown: 0
+Panasonic Unknown: 6256
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 1
+Panasonic Unknown: 1
+Panasonic Unknown: 1
+Panasonic Unknown: 2
+Panasonic Unknown: 3
+Panasonic Unknown: 9999:99:99 00:00:00
+Panasonic Unknown: 1
+Panasonic Unknown: 1
+Panasonic Unknown: 65535
+Panasonic Unknown: 257
+Panasonic Unknown: 2
+Panasonic Unknown: 0
+Panasonic Unknown: 1
+Panasonic Unknown: 1
+Panasonic Unknown: 65534
+Panasonic Unknown: 5
+Panasonic Unknown: 1
+Panasonic Unknown: 1
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 2
+Panasonic Unknown: 2500
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 2
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 5/64
+Panasonic Unknown: 8506
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: LUMIX G 14/F2.5
+Panasonic Unknown: 00XX0000000X
+Panasonic Unknown: NO-ACCESSORY
+Panasonic Unknown: 0000000
+Panasonic Unknown: 1
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 117440512
+Panasonic Unknown: 65536
+Panasonic Unknown: 65792
+Panasonic Unknown: 8644
+Panasonic Unknown: 0
+Panasonic Unknown: 8792
+Panasonic Unknown: 8856
+Panasonic Unknown: 8920
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 0
+Panasonic Unknown: 8984
+Panasonic Unknown: 909324592
+Panasonic Unknown: 2
+Panasonic Unknown: 1
+Panasonic Unknown: 1
+Panasonic Unknown: 1946
+Panasonic Unknown: 1061
+Panasonic Unknown: 1501
+Panasonic Unknown: 1
+Panasonic Unknown: 1
+Panasonic Unknown: 1
+Panasonic Unknown: 9999:99:99 00:00:00
+Unknown: R98
+Unknown: 808464688
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/panasonic-dmc-gf2.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2015:04:05 11:42:46
+Image Generated: 2015:04:05 11:42:46
+Image Digitized: 2015:04:05 11:42:46
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2892394951 30133
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2015:04:05 11:42:46 -> 2016:04:05 11:42:46
+Image Generated: 2015:04:05 11:42:46 -> 2016:04:05 11:42:46
+Image Digitized: 2015:04:05 11:42:46 -> 2016:04:05 11:42:46
+exit: 0
+copy: 3989300724 30133

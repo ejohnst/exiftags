@@ -340,16 +340,16 @@ gpsprop(struct exifprop *prop, struct exiftags *t)
 		n = exif4byte(t->md.btiff + prop->value, o);
 		d = exif4byte(t->md.btiff + prop->value + 4, o);
 
-		/* Look up reference.  Non-zero means negative altitude. */
-
-		tmpprop = findprop(t->props, gpstags, 0x0005);
-		if (tmpprop && tmpprop->value)
-			n *= -1;
-
 		if (!n || !d)
 			alt = 0.0;
 		else
 			alt = (double)n / (double)d;
+
+		/* Look up reference.  Non-zero means below sea level. */
+
+		tmpprop = findprop(t->props, gpstags, 0x0005);
+		if (alt && tmpprop && tmpprop->value)
+			alt = -alt;
 
 		/* Should already have a 32-byte buffer from parsetag(). */
 

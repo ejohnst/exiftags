@@ -1,0 +1,93 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Motorola
+Camera Model: XT907
+Maximum Lens Aperture: f/2.3
+
+Image-Specific Properties:
+
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2016:06:23 08:37:39
+Exposure Time: 109/100000 sec
+F-Number: f/2.4
+Exposure Program: Normal Program
+ISO Speed Rating: 400
+Lens Aperture: f/2.3
+Brightness: Unknown
+Exposure Bias: 0 EV
+Subject Distance: 1.97 m
+Metering Mode: Average
+Light Source: D50
+Flash: No Flash
+Focal Length: 4.36 mm
+Color Space Information: sRGB
+Image Width: 3264
+Image Height: 1836
+Rendering: Normal
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Contrast: Normal
+Saturation: Normal
+Sharpness: Soft
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 174
+Image Width: 512
+Image Height: 384
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 1022
+Bytes of JPEG Data: 40182
+Exif Version: 2.20
+Image Generated: 2016:06:23 08:37:39
+Image Digitized: 2016:06:23 08:37:39
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/910 sec
+Digital Zoom Ratio: 1
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 898
+Manufacturer Notes: 688
+Supported FlashPix Version: 808529968
+Interoperability IFD Pointer: 868
+Unknown: R98
+Unknown: 808529968
+stderr:
+./exiftags: maker note not supported
+./exiftags: field type mismatch (SceneType)
+exit: 0
+$ exifcom -v
+stderr:
+./exifcom: field type mismatch (SceneType)
+samples/cameras/motorola-xt907.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2016:06:23 08:37:39
+Image Generated: 2016:06:23 08:37:39
+Image Digitized: 2016:06:23 08:37:39
+stderr:
+./exiftime: field type mismatch (SceneType)
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: field type mismatch (SceneType)
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 2761621000 41237
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2016:06:23 08:37:39 -> 2017:06:23 08:37:39
+Image Generated: 2016:06:23 08:37:39 -> 2017:06:23 08:37:39
+Image Digitized: 2016:06:23 08:37:39 -> 2017:06:23 08:37:39
+stderr:
+./exiftime: field type mismatch (SceneType)
+exit: 0
+copy: 1989401605 41237

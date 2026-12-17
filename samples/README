@@ -9,10 +9,16 @@ cameras/	Files from real cameras and scanners, one per maker and
 		image and thumbnail to save space and sensitive info
 		replaced (GPS, e-mail addresses, etc.).
 
+		Maker notes from Kodak, Konica, Kyocera, Motorola, Ricoh,
+		Seiko Epson, Sony, and Traveler appear here but aren't
+		parsed yet.  Nor is the Apple note in
+		apple-iphone-se-no-make, which has no Make tag to
+		identify it.
+
 comments/	UserComment tests.
 
 synthetic/	Faked examples for maker notes with no real examples
-		(Sigma, Leica, Panasonic) and to exercise code paths.
+		(Sigma, Leica) and to exercise code paths.
 
 malformed/	Files that crashed, hung, or exhausted memory in earlier
 		versions, or that exercise a limit.  The tools must handle
@@ -44,6 +50,9 @@ malformed/	Files that crashed, hung, or exhausted memory in earlier
     *-wild			Maker tag offset far outside the file.
     canon-0008-ascii		Maker tag arriving with a string already
 				attached.
+    apple-version, apple-byte-order
+				Apple maker note with a version or byte
+				order mark that isn't recognized.
     minolta-0000-count		Count that wraps the allocation size.
     *-count			Maker array count far larger than the file.
     minolta-0003-end		Settings block running past the end of the

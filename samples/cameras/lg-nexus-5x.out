@@ -1,0 +1,97 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Camera Model: Nexus 5X
+Camera Software: HDR+ 1.0.118402515r
+Equipment Make: LGE
+Maximum Lens Aperture: f/2.0
+Sensing Method: One-Chip Color Area
+
+Image-Specific Properties:
+
+Image Created: 2016:06:22 15:39:33
+Image Width: 4000
+Image Height: 2992
+Vertical Resolution: 72 dpi
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Date (UTC): 2016:06:22
+Longitude: W 123° 45' 6
+GPS Processing Method: gps
+Time (UTC): 15:41:00
+Altitude: -100.00 m
+Latitude: N 12° 34' 56
+Color Space Information: sRGB
+F-Number: f/2.0
+Subject Distance Range: Unknown
+Focal Length: 4.67 mm
+Lens Aperture: f/2.0
+Exposure Mode: Auto
+Image Height: 2992
+Rendering: Custom
+Scene Capture Type: Standard
+Saturation: Normal
+Exposure Program: Normal Program
+Sharpness: Normal
+Image Width: 4000
+Metering Mode: Center Weighted Average
+Subject Distance: 0.00 m
+Flash: No Flash
+Contrast: Normal
+ISO Speed Rating: 60
+Exposure Time: 233/500000 sec
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 235
+Image Width: 250
+Resolution Unit: i
+Image Height: 187
+Vertical Resolution: 72 dpi
+Image Orientation: Top, Left-Hand
+Bytes of JPEG Data: 10345
+Offset to JPEG SOI: 1103
+Compression Scheme: JPEG Compression (Thumbnail)
+Horizontal Resolution: 72 dpi
+GPS Info Version: 2.2.0.0
+Altitude Reference: 1
+Longitude Reference: W
+Latitude Reference: N
+GPS Image Direction Ref: Magnetic North
+Image Digitized: 2016:06:22 15:39:33
+Scene Type: Directly Photographed
+Digital Zoom Ratio: 1
+Shutter Speed: 1/2150 sec
+Image Generated: 2016:06:22 15:39:33
+Meaning of Each Comp: Unknown
+Exif Version: 2.10
+
+Unsupported Properties:
+
+GPS Info IFD Pointer: 693
+GPS Degree of Precision: 91
+Image Direction: 251
+Supported FlashPix Version: 808464688
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/lg-nexus-5x.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2016:06:22 15:39:33
+Image Generated: 2016:06:22 15:39:33
+Image Digitized: 2016:06:22 15:39:33
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1671119844 11481
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2016:06:22 15:39:33 -> 2017:06:22 15:39:33
+Image Generated: 2016:06:22 15:39:33 -> 2017:06:22 15:39:33
+Image Digitized: 2016:06:22 15:39:33 -> 2017:06:22 15:39:33
+exit: 0
+copy: 78079328 11481

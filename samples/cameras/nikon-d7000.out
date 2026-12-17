@@ -1,0 +1,148 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: NIKON CORPORATION
+Camera Model: NIKON D7000
+Camera Software: ACDSee 17
+Maximum Lens Aperture: f/2.8
+Sensing Method: One-Chip Color Area
+Color Filter Array Pattern: 36920
+Focal Length (35mm Equiv): 42 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 300 dpi
+Vertical Resolution: 300 dpi
+Image Created: 2016:09:03 06:02:51
+Exposure Time: 1/60 sec
+F-Number: f/5.0
+Exposure Program: Normal Program
+ISO Speed Rating: 1250
+Exposure Bias: 1/3 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: Flash, Compulsory, Return Detected
+Focal Length: 28.00 mm
+Color Space Information: sRGB
+Image Width: 1457
+Image Height: 2200
+Rendering: Normal
+Exposure Mode: Auto
+Scene Capture Type: Standard
+Gain Control: High Gain Up
+Contrast: Normal
+Saturation: Normal
+Sharpness: Normal
+Subject Distance Range: Unknown
+ISO Speed Used: 1250
+Image Quality: FINE
+White Balance: AUTO1
+Focus Mode: AF-A
+Flash Setting: NORMAL
+Auto Flash Mode: Built-in,TTL-BL
+Flash Compensation: 0.0 EV
+ISO Speed Requested: 800
+Flash Bracket Compensation: 0.0 EV
+AE Bracket Compensation: 0.0 EV
+Lens Type: Nikon D Series
+Lens Range: 17.0 - 55.0 mm; f/2.8
+Shooting/Bracketing Mode: Single Frame/Off
+Noise Reduction: OFF
+Camera Actuations: 63705
+
+Other Properties:
+
+Resolution Unit: i
+Photographer: 
+Chrominance Comp Positioning: Centered
+Exif IFD Pointer: 338
+Compression Scheme: JPEG Compression (Thumbnail)
+Offset to JPEG SOI: 36996
+Bytes of JPEG Data: 4948
+Exif Version: 2.30
+Image Generated: 2016:08:17 14:12:39
+Image Digitized: 2016:08:17 14:12:39
+Meaning of Each Comp: Unknown
+Image Compression Mode: 4
+Comment: 
+DateTime Second Fraction: 59
+DateTimeOriginal Second Fraction: 60
+DateTimeDigitized Second Fraction: 60
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+White Balance: Auto
+Digital Zoom Ratio: 1
+GPS Info Version: 2.3.0.0
+Nikon Note Version: 2.10
+Flash Used: No
+Digital Vari-Program: 
+
+Unsupported Properties:
+
+Copyright: 
+GPS Info IFD Pointer: 36936
+Unknown: 2
+Manufacturer Notes: 924
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 36890
+White Balance Bias: 0
+Nikon Unknown: 1.9
+Nikon Unknown: 67072
+Nikon Unknown: 68608
+Nikon Unknown: 11350
+Nikon Unknown: 0, 0, 3696, 2448
+Nikon Unknown: 67072
+Nikon Unknown: 0, 4992, 3280, 4992, 3280, 0, 0
+Nikon Unknown: 67072
+Nikon Unknown: 0000000
+Nikon Unknown: 1
+Nikon Unknown: 790
+Nikon Unknown: 3
+Nikon Unknown: 798
+Nikon Unknown: -19660543
+Nikon Unknown: 858
+Nikon Unknown: 874
+Nikon Unknown: 890
+Nikon Unknown: 1466
+Nikon Unknown: 1
+Nikon Unknown: 1208028160
+Nikon Unknown: 1506
+Nikon Unknown: 10386
+Nikon Unknown: 10994
+Nikon Unknown: 11030
+Nikon Unknown: 3662911
+Nikon Unknown: 0
+Nikon Unknown: 11050
+Nikon Unknown: 11114
+Nikon Unknown: 4
+Nikon Unknown: 11130
+Nikon Unknown: 11138
+Nikon Unknown: 11170
+Nikon Unknown: 16711680
+Nikon Unknown: 11342
+Unknown: R98
+Unknown: 808464688
+stderr:
+./exiftags: field count mismatch (NikonWhiteBalBias)
+exit: 0
+$ exifcom -v
+Supported Length: 36
+Type: ASCII
+Length: 0
+Comment: 
+exit: 2
+$ exiftime
+Image Created: 2016:09:03 06:02:51
+Image Generated: 2016:08:17 14:12:39
+Image Digitized: 2016:08:17 14:12:39
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+exit: 0
+copy: 3749441214 41977
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2016:09:03 06:02:51 -> 2017:09:03 06:02:51
+Image Generated: 2016:08:17 14:12:39 -> 2017:08:17 14:12:39
+Image Digitized: 2016:08:17 14:12:39 -> 2017:08:17 14:12:39
+exit: 0
+copy: 972172517 41977

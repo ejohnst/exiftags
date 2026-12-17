@@ -1,0 +1,88 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: EASTMAN KODAK COMPANY
+Camera Model: KODAK EASYSHARE C713 ZOOM DIGITAL CAMERA
+Camera Software: KODAK EASYSHARE C713 ZOOM DIGITAL CAMERA
+Maximum Lens Aperture: f/2.7
+Sensing Method: One-Chip Color Area
+Focal Length (35mm Equiv): 36 mm
+
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 480 dpi
+Vertical Resolution: 480 dpi
+Exposure Time: 1/64 sec
+F-Number: f/2.7
+Exposure Program: Normal Program
+ISO Speed Rating: 200
+Lens Aperture: f/2.7
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Light Source: Unknown
+Flash: Flash, Auto
+Focal Length: 6.00 mm
+Color Space Information: sRGB
+Image Width: 3056
+Image Height: 2292
+Exposure Index: 200
+Rendering: Normal
+Exposure Mode: Auto
+White Balance: Auto
+Scene Capture Type: Standard
+Gain Control: High Gain Up
+Contrast: Normal
+Saturation: Normal
+Sharpness: Normal
+Subject Distance Range: Unknown
+
+Other Properties:
+
+Resolution Unit: i
+Chrominance Comp Positioning: Co-Sited
+Exif IFD Pointer: 340
+Compression Scheme: JPEG Compression (Thumbnail)
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Resolution Unit: i
+Offset to JPEG SOI: 13848
+Bytes of JPEG Data: 3672
+Exif Version: 2.21
+Image Generated: 2009:08:03 19:31:21
+Image Digitized: 2009:08:03 19:31:21
+Meaning of Each Comp: Unknown
+Shutter Speed: 1/64 sec
+File Source: Digital Still Camera
+Scene Type: Directly Photographed
+Digital Zoom Ratio: Unused
+
+Unsupported Properties:
+
+Manufacturer Notes: 910
+Supported FlashPix Version: 808464688
+Interoperability IFD Pointer: 13816
+Unknown: R98
+Unknown: 808464688
+stderr:
+./exiftags: maker note not supported
+exit: 0
+$ exifcom -v
+stderr:
+samples/cameras/kodak-easyshare-c713.jpg: comment not available
+exit: 1
+$ exiftime
+Image Generated: 2009:08:03 19:31:21
+Image Digitized: 2009:08:03 19:31:21
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 4143330074 17553
+$ exiftime -f -v+1y -w (on a copy)
+Image Generated: 2009:08:03 19:31:21 -> 2010:08:03 19:31:21
+Image Digitized: 2009:08:03 19:31:21 -> 2010:08:03 19:31:21
+exit: 0
+copy: 1677501372 17553
