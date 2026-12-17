@@ -67,6 +67,29 @@ static void parsetag(struct exifprop *prop, struct ifd *dir,
 
 
 /*
+ * Protect against a malformed file that claims more string bytes than
+ * the whole file holds.  Returns !0, with the property marked bad, once
+ * things have gotten out of hand.
+ */
+static u_int32_t strleft;
+
+static int
+strcharge(struct exifprop *prop, u_int32_t n)
+{
+
+	if (n <= strleft) {
+		strleft -= n;
+		return (0);
+	}
+
+	exifwarn2("too much string data; discarding",
+	    prop->name ? prop->name : "Unknown");
+	prop->lvl = ED_BAD;
+	return (1);
+}
+
+
+/*
  * Create an Exif property from the raw IFD field data.
  */
 static void
@@ -755,6 +778,8 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 
 			while (d > c && isspace((unsigned char)*(d - 1))) --d;
 
+			if (strcharge(prop, d - c))
+				return;
 			exifstralloc(&prop->str, d - c + 1);
 			strncpy(prop->str, c, d - c);
 			prop->lvl = prop->str[0] ? ED_IMG : ED_VRB;
@@ -788,7 +813,8 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 		}
 
 		/* Sanity check the offset. */
-		if (!offsanity(prop, 1, dir)) {
+		if (!offsanity(prop, 1, dir) &&
+		    !strcharge(prop, prop->count)) {
 			exifstralloc(&prop->str, prop->count + 1);
 			strncpy(prop->str, (const char *)(btiff + prop->value),
 			    prop->count);
@@ -921,6 +947,7 @@ exifscan(unsigned char *b, int len, int domkr)
 		exiffree(t);
 		return (NULL);
 	}
+	strleft = len;
 
 	if (!memcmp(b, "MM", 2))
 		t->md.order = BIG;

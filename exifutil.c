@@ -176,6 +176,12 @@ exifslurp(FILE *fp, const unsigned char *hdr, size_t n, unsigned char **buf,
 		}
 	}
 
+	if (ferror(fp)) {
+		exifwarn2("can't read file", (const char *)strerror(errno));
+		free(b);
+		return (-1);
+	}
+
 	*buf = b;
 	*len = (unsigned int)n;
 	return (0);

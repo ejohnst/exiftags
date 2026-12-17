@@ -1,0 +1,56 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Camera Model: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+Image-Specific Properties:
+
+
+Other Properties:
+
+Exif IFD Pointer: 226
+
+Unsupported Properties:
+
+Title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+stderr:
+./exiftags: too much string data; discarding (Software)
+./exiftags: too much string data; discarding (Artist)
+./exiftags: too much string data; discarding (Copyright)
+./exiftags: too much string data; discarding (UserComment)
+exit: 0
+$ exifcom -v
+stderr:
+./exifcom: too much string data; discarding (Software)
+./exifcom: too much string data; discarding (Artist)
+./exifcom: too much string data; discarding (Copyright)
+./exifcom: too much string data; discarding (UserComment)
+samples/malformed/ascii-aliased.tif: comment not available
+exit: 1
+$ exiftime
+stderr:
+./exiftime: too much string data; discarding (Software)
+./exiftime: too much string data; discarding (Artist)
+./exiftime: too much string data; discarding (Copyright)
+./exiftime: too much string data; discarding (UserComment)
+samples/malformed/ascii-aliased.tif: no timestamps available
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: too much string data; discarding (Software)
+./exifcom: too much string data; discarding (Artist)
+./exifcom: too much string data; discarding (Copyright)
+./exifcom: too much string data; discarding (UserComment)
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 191607945 244
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+./exiftime: too much string data; discarding (Software)
+./exiftime: too much string data; discarding (Artist)
+./exiftime: too much string data; discarding (Copyright)
+./exiftime: too much string data; discarding (UserComment)
+test.tmp/copy.jpg: no timestamps available
+exit: 1
+copy: 191607945 244

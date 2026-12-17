@@ -44,6 +44,9 @@ malformed/	Files that crashed, hung, or exhausted memory in earlier
 				the file, leaving just the file's own Exif.
     usercomment-nonul		Comment running to the end of the TIFF with
 				no NUL.
+    ascii-aliased		Strings and a comment all pointing at the
+				same bytes; no more is copied than the file
+				holds.
     comment-type-no-nul		Comment type ID with no NUL (exifcom -v).
     datetime-short-field	15 byte DateTime at the end of the section;
 				exiftime -w mustn't write past it.
