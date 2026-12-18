@@ -1,0 +1,167 @@
+$ exiftime -T samples/cameras/apple-iphone-15.heic test.tmp/zero.heic test.tmp/plain.jpg
+samples/cameras/apple-iphone-15.heic:
+Image Created: 2026-06-06 09:56:14-04:00
+Image Generated: 2026-06-06 09:56:14.751-04:00
+Image Digitized: 2026-06-06 09:56:14.751-04:00
+
+test.tmp/zero.heic:
+Image Created: 2023-12-01 12:08:49+00:00
+Image Generated: 2023-12-01 12:08:49.610+00:00
+Image Digitized: 2023-12-01 12:08:49.610+00:00
+
+test.tmp/plain.jpg:
+Image Created: 2000-12-30 10:18:16
+Image Generated: 2000-12-30 10:18:16
+Image Digitized: 2000-12-30 10:18:16
+exit: 0
+$ exiftags -T -i samples/cameras/apple-iphone-15.heic
+Image-Specific Properties:
+
+Image Orientation: Top, Left-Hand
+Horizontal Resolution: 72 dpi
+Vertical Resolution: 72 dpi
+Image Created: 2026-06-06 09:56:14-04:00
+Exposure Time: 1/1845 sec
+F-Number: f/1.6
+Exposure Program: Normal Program
+ISO Speed Rating: 50
+Lens Aperture: f/1.6
+Brightness: 8.8 EV
+Exposure Bias: 0 EV
+Metering Mode: Pattern
+Flash: No Flash, Compulsory
+Focal Length: 5.96 mm
+Color Space Information: Uncalibrated
+Image Width: 5712
+Image Height: 4284
+Exposure Mode: Auto
+White Balance: Auto
+Capture Type: Scene
+Color Temperature: 5334 K
+Lens: Main
+exit: 0
+$ exiftime -f -w -v12H -v0M -v0S test.tmp/east.heic
+Image Created: 2026:06:06 09:56:14 -> 2026:06:06 12:00:00
+Image Generated: 2026:06:06 09:56:14 -> 2026:06:06 12:00:00
+Image Digitized: 2026:06:06 09:56:14 -> 2026:06:06 12:00:00
+exit: 0
+$ exiftime -f -w -z +09:00 test.tmp/east.heic
+Image Created: 2026-06-06 12:00:00-04:00 -> 2026-06-06 12:00:00+09:00
+Image Generated: 2026-06-06 12:00:00.751-04:00 -> 2026-06-06 12:00:00.751+09:00
+Image Digitized: 2026-06-06 12:00:00.751-04:00 -> 2026-06-06 12:00:00.751+09:00
+exit: 0
+$ exiftime -q -f -w -v9H -v0M -v0S test.tmp/west.heic
+exit: 0
+$ exiftime -q -f -w -z -05:00 -tcg test.tmp/west.heic
+exit: 0
+$ exiftime -z +01:00 -tcg test.tmp/west.heic
+Image Created: 2026-06-06 09:00:00+01:00
+Image Generated: 2026-06-06 09:00:00.751+01:00
+exit: 0
+$ exiftime -T test.tmp/west.heic
+Image Created: 2026-06-06 09:00:00-05:00
+Image Generated: 2026-06-06 09:00:00.751-05:00
+Image Digitized: 2026-06-06 09:00:00.751-04:00
+exit: 0
+$ exiftime -f -w -z -08:00 test.tmp/zero.heic test.tmp/plain.jpg test.tmp/junk.jpg test.tmp/west.heic
+test.tmp/zero.heic:
+
+test.tmp/plain.jpg:
+
+test.tmp/junk.jpg:
+
+test.tmp/west.heic:
+Image Created: 2026-06-06 09:00:00-05:00 -> 2026-06-06 09:00:00-08:00
+Image Generated: 2026-06-06 09:00:00.751-05:00 -> 2026-06-06 09:00:00.751-08:00
+Image Digitized: 2026-06-06 09:00:00.751-04:00 -> 2026-06-06 09:00:00.751-08:00
+stderr:
+test.tmp/zero.heic: image created UTC offset field is too small
+test.tmp/zero.heic: image generated UTC offset field is too small
+test.tmp/zero.heic: image digitized UTC offset field is too small
+test.tmp/plain.jpg: no UTC offsets available
+./exiftime: doesn't appear to be a JPEG file; searching for start of image
+./exiftime: invalid JPEG format
+test.tmp/junk.jpg: couldn't find Exif data
+exit: 1
+$ exiftime -z +01:00 -tg test.tmp/plain.jpg
+stderr:
+test.tmp/plain.jpg: image generated UTC offset not available
+exit: 1
+$ exiftime -l test.tmp/east.heic test.tmp/west.heic test.tmp/missing.jpg test.tmp/plain.jpg test.tmp/junk.jpg
+test.tmp/plain.jpg
+test.tmp/west.heic
+test.tmp/east.heic
+test.tmp/junk.jpg
+stderr:
+./exiftime: No such file or directory (test.tmp/missing.jpg)
+./exiftime: doesn't appear to be a JPEG file; searching for start of image
+./exiftime: invalid JPEG format
+test.tmp/junk.jpg: couldn't find Exif data
+exit: 1
+$ exiftime -l -T test.tmp/east.heic test.tmp/west.heic test.tmp/plain.jpg
+test.tmp/plain.jpg
+test.tmp/east.heic
+test.tmp/west.heic
+exit: 0
+$ exiftime -f -w -v+1d -tg test.tmp/plain.jpg
+Image Generated: 2000:12:30 10:18:16 -> 2000:12:31 10:18:16
+exit: 0
+$ exiftime -tcd test.tmp/plain.jpg
+Image Created: 2000:12:30 10:18:16
+Image Digitized: 2000:12:30 10:18:16
+exit: 0
+$ exiftime -cg -tcd test.tmp/plain.jpg
+Image Created: 2000:12:31 10:18:16
+Image Digitized: 2000:12:31 10:18:16
+exit: 0
+$ exiftime -T -f -w -cg -tc test.tmp/plain.jpg
+Image Created: 2000-12-30 10:18:16 -> 2000-12-31 10:18:16
+exit: 0
+$ exiftime test.tmp/plain.jpg
+Image Created: 2000:12:31 10:18:16
+Image Generated: 2000:12:31 10:18:16
+Image Digitized: 2000:12:30 10:18:16
+exit: 0
+$ exifcom test.tmp/comment.jpg test.tmp/junk.jpg samples/cameras/canon-eos-d60-photoshop.jpg
+test.tmp/comment.jpg: This should be a normal comment.  I suppose it is "normal" in the sense that it's what one would expect a comment to be.
+test.tmp/junk.jpg: 
+samples/cameras/canon-eos-d60-photoshop.jpg: 
+stderr:
+./exifcom: doesn't appear to be a JPEG file; searching for start of image
+./exifcom: invalid JPEG format
+test.tmp/junk.jpg: couldn't find Exif data
+exit: 1
+$ exifcom -n -f -w 'Not written' test.tmp/comment.jpg
+exit: 1
+$ exifcom test.tmp/comment.jpg
+This should be a normal comment.  I suppose it is "normal" in the sense that it's what one would expect a comment to be.
+exit: 0
+$ exifcom -f -w '' test.tmp/comment.jpg
+exit: 0
+$ exifcom -v test.tmp/comment.jpg
+Supported Length: 256
+Type: ASCII
+Length: 0
+Comment: 
+exit: 2
+$ exifcom -f -b test.tmp/comment.jpg
+exit: 0
+$ exifcom -v test.tmp/comment.jpg
+Supported Length: 256
+Length: 0
+Comment: 
+exit: 2
+$ exiftags -c test.tmp/junk.jpg test.tmp/plain.jpg
+test.tmp/junk.jpg:
+
+test.tmp/plain.jpg:
+Camera-Specific Properties:
+
+Equipment Make: NIKON
+Camera Model: E990
+Camera Software: E990v1.1
+Maximum Lens Aperture: f/3.4
+stderr:
+./exiftags: doesn't appear to be a JPEG file; searching for start of image
+./exiftags: invalid JPEG format
+exit: 1

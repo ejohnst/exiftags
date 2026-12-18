@@ -839,6 +839,16 @@ parsetag(struct exifprop *prop, struct ifd *dir, struct exiftags *t, int domkr)
 			exifstralloc(&prop->str, 5);
 			byte4exif(prop->value, (unsigned char *)prop->str, o);
 			prop->str[prop->count] = '\0';
+
+			/* Apple records a UTC offset of zero as "Z". */
+
+			if (prop->tagset == tags &&
+			    prop->tag >= EXIF_T_OFFSETTIME &&
+			    prop->tag <= EXIF_T_OFFSETTIMEDIGI &&
+			    !strcmp(prop->str, "Z")) {
+				exifstralloc(&prop->str, 7);
+				strcpy(prop->str, "+00:00");
+			}
 			return;
 		}
 

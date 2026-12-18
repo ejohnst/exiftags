@@ -35,11 +35,13 @@
 Exif date & time tags
 .SH SYNOPSIS
 .B exiftime
-.RB [ \-filqw ]
+.RB [ \-filqTw ]
+.RB [ \-c [ c | d | g ]]
 .RB [ \-s
 .IR delim ]
 .RB [ \-t [ acdg ]]
 .RB [ \-v [ + | \- ] \fIval [ ymwdHMS ]]
+.RB [ \-z [ + | \- ] \fIHH:MM ]
 .I file ...
 .SH DESCRIPTION
 When invoked without arguments, the
@@ -49,7 +51,8 @@ utility displays the Exif date and time tags contained in each input
 to the standard output.  Otherwise, depending on the options specified,
 .B exiftime
 will operate on only the chosen tags, will copy one tag's time to others,
-will adjust the date and time, will write an adjusted time to each
+will adjust the date and time, will set a time's UTC offset, will write an
+adjusted time or offset to each
 .IR file ,
 or will list each
 .I file
@@ -69,6 +72,14 @@ The format for these tags is "YYYY:MM:DD HH:MM:SS" with the time shown in
 .B exiftime
 utility cannot add a tag if it does not already exist in
 .IR file .
+
+Newer cameras and phones may record two more tags for each of these: the
+time's offset from UTC, as "+HH:MM" or "\-HH:MM", and its fraction of a
+second.  The
+.B -T
+flag displays each date and time together with them, in ISO 8601 style:
+"YYYY-MM-DD HH:MM:SS.sss+HH:MM".  Whatever the file doesn't record is left
+out.
 
 By default,
 .B exiftime
@@ -98,7 +109,16 @@ flag may be used to vary, or adjust, dates and times.  When used with the
 flag, which writes the adjusted date and time to each input
 .IR file ,
 one may, for example, process a batch of files to adjust for a camera's
-incorrectly set clock.
+incorrectly set clock.  Adjusting a date and time leaves its UTC offset as
+it was.
+
+The
+.B -z
+flag sets the UTC offset of each date and time that has one, without
+changing the date and time itself.  It is likewise written to the file
+when used with the
+.B -w
+flag.
 .SH OPTIONS
 .IP -c
 Select the source date and time tag to copy when followed by one of
@@ -130,7 +150,9 @@ flag may be used to specify the timestamp preference for ordering.  If no
 date and time tags are present, the file's modified time is used.  This flag
 overrides all others but the
 .B -t
-flag.
+and
+.B -T
+flags.
 .IP -q
 Do not output details of a date and time adjustment to standard out when
 using the
@@ -140,6 +162,21 @@ flag.
 Separate field name and value with the string
 .IR delim  .
 The default is ': '.
+.IP -T
+Display each date and time in ISO 8601 style, followed by its fraction of a
+second and UTC offset if the file records them, in place of the tag's
+value as written.
+
+When used with the
+.B -l
+flag, list each input
+.I file
+in the order the pictures were taken rather than the order of their dates
+and times as written: a timestamp's UTC offset is taken into account, and
+its fraction of a second breaks ties.  A timestamp without a UTC offset is
+taken to be in the local time zone (see the
+.I TZ
+environment variable).
 .IP -t
 Select the date and time tags for display or adjustment when followed by one
 or more of
@@ -196,11 +233,26 @@ daylight savings time considerations are ignored.
 
 Refer to the examples below for further details.
 .IP -w
-Write the adjusted or copied date and time tags.  By default, any of the
-three date and time tags present in the file are adjusted; otherwise, only
-those specified with the
+Write the adjusted or copied date and time tags, or their UTC offsets.  By
+default, any of the three date and time tags present in the file are
+adjusted; otherwise, only those specified with the
 .B -t
 flag are adjusted or copied.
+.IP -z
+Set the UTC offset of the date and time tags to the given value, from
+\-23:59 to +23:59.  By default, the offset is set for any of the three
+date and time tags that have one; otherwise, only for those specified with
+the
+.B -t
+flag.  An offset cannot be added where the file has no tag for it, nor set
+where the tag is too small to hold it (Apple records an offset of zero in
+a shorter form).  Implies the
+.B -T
+flag; the
+.B -c
+and
+.B -v
+flags cannot be used when setting an offset.
 .SH EXAMPLES
 The command
 .IP
@@ -279,12 +331,40 @@ Image Generated: 2004:01:22 17:07:02 -> 2004:01:27 17:00:02
 The command
 .IP
 .nf
+exiftime \-T example2.jpg
+.fi
+.PP
+will display each date and time with its fraction of a second and UTC
+offset, if any:
+.IP
+.nf
+Image Created: 2023-10-29 10:13:29-04:00
+Image Generated: 2023-10-29 10:13:29.200-04:00
+Image Digitized: 2023-10-29 10:13:29.200-04:00
+.fi
+.PP
+The command
+.IP
+.nf
+exiftime \-z+01:00 \-fw \-tg example2.jpg
+.fi
+.PP
+will set the Image Generated tag's UTC offset and display:
+.IP
+.nf
+Image Generated: 2023-10-29 10:13:29.200-04:00 -> 2023-10-29 10:13:29.200+01:00
+.fi
+.PP
+The command
+.IP
+.nf
 exiftime \-l \-tdg *.jpg
 .fi
 .PP
 will list all files that match "*.jpg", one per line, in ascending timestamp
 order.  It'll attempt to use the following timestamp values, in order: Image
-Digitized, Image Generated, Image Created, and, finally, the OS's epoch.
+Digitized, Image Generated, Image Created, and, finally, the file's modified
+time.
 .SH DIAGNOSTICS
 The
 .B exiftime
@@ -297,9 +377,9 @@ The
 utility was developed using the 2003 draft Exif standard, version 2.21
 (http://tsc.jeita.or.jp/).
 .SH BUGS
-Does not support the Exif tags SubsecTime, SubsecTimeOriginal, or
-SubsecTimeDigitized.  Does not support manufacturer-specific date and time
-tags.
+Cannot adjust a fraction of a second (the Exif tags SubsecTime,
+SubsecTimeOriginal, and SubsecTimeDigitized).  Does not support
+manufacturer-specific or GPS date and time tags.
 .SH AUTHOR
 The
 .B exiftime

@@ -238,7 +238,7 @@ putcom(FILE *fp, long pos, struct exifprop *p)
 
 		/* Comment. */
 
-		if (fwrite(com, l, 1, fp) != 1)
+		if (l && fwrite(com, l, 1, fp) != 1)
 			exifdie((const char *)strerror(errno));
 
 		/*
@@ -294,8 +294,13 @@ doit(FILE *fp, const char *fname)
 			continue;
 		}
 
+		/* Somebody else's APP1 (e.g., XMP). */
+
+		if (r != EXIF_STAT_TIFF)
+			continue;
+
 		gotapp1 = TRUE;
-		t = r == EXIF_STAT_TIFF ? exifscan(exifbuf, len, FALSE) : NULL;
+		t = exifscan(exifbuf, len, FALSE);
 
 		if (t && t->props) {
 			if (bflag || com)
@@ -311,17 +316,16 @@ doit(FILE *fp, const char *fname)
 			rc = 1;
 		}
 		exiffree(t);
-		if (r == EXIF_STAT_TIFF)
-			free(exifbuf);
+		free(exifbuf);
 	}
-
-	if (r == EXIF_STAT_ERR)
-		return (1);
 
 	if (!gotapp1) {
 		fprintf(stderr, "%s: couldn't find Exif data\n", fname);
 		return (1);
 	}
+
+	if (r == EXIF_STAT_ERR)
+		return (1);
 
 	return (rc);
 }
@@ -382,7 +386,7 @@ main(int argc, char **argv)
 			iflag = TRUE;
 			break;
 		case 'n':
-			iflag = nflag = TRUE;
+			nflag = TRUE;
 			break;
 		case 'v':
 			vflag = TRUE;
@@ -402,6 +406,9 @@ main(int argc, char **argv)
 
 	if (!*argv)
 		usage();
+
+	if (nflag)
+		iflag = TRUE;
 
 	for (fnum = 0; *argv; ++argv) {
 

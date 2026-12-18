@@ -35,7 +35,7 @@
 .SH SYNOPSIS
 .B exiftags
 [
-.B \-acdilquv
+.B \-acdilqTuv
 ] [
 .B \-s
 .I delim
@@ -76,6 +76,10 @@ Suppress output of a property section header.
 Separate field name and value with the string
 .IR delim  .
 The default is ': '.
+.IP -T
+Output the image created, generated, and digitized dates and times in ISO
+8601 style, each followed by its fraction of a second and UTC offset if the
+file records them: "YYYY-MM-DD HH:MM:SS.sss+HH:MM".
 .IP -u
 Output unknown or unsupported properties contained in the file.  Also,
 output invalid properties when debugging information is requested.

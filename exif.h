@@ -132,6 +132,9 @@ typedef __int32 int32_t;
 #define EXIF_T_VERSION		0x9000
 #define EXIF_T_DATETIMEORIG	0x9003
 #define EXIF_T_DATETIMEDIGI	0x9004
+#define EXIF_T_OFFSETTIME	0x9010
+#define EXIF_T_OFFSETTIMEORIG	0x9011
+#define EXIF_T_OFFSETTIMEDIGI	0x9012
 #define EXIF_T_COMPCONFIG	0x9101
 #define EXIF_T_SHUTTER		0x9201
 #define EXIF_T_LAPERTURE	0x9202
@@ -144,6 +147,9 @@ typedef __int32 int32_t;
 #define EXIF_T_FLASH		0x9209
 #define EXIF_T_FOCALLEN		0x920a
 #define EXIF_T_USERCOMMENT	0x9286
+#define EXIF_T_SUBSEC		0x9290
+#define EXIF_T_SUBSECORIG	0x9291
+#define EXIF_T_SUBSECDIGI	0x9292
 #define EXIF_T_COLORSPC		0xa001
 #define EXIF_T_FPXRES		0xa20e
 #define EXIF_T_FPYRES		0xa20f
@@ -260,6 +266,18 @@ extern struct exifprop *findprop(struct exifprop *prop,
 extern void exifdie(const char *msg);
 extern void exifwarn(const char *msg);
 extern void exifwarn2(const char *msg1, const char *msg2);
+
+/* The tags that go with a timestamp, for exiftspart(). */
+
+#define EXIF_TS_OFFSET	1	/* UTC offset. */
+#define EXIF_TS_SUBSEC	2	/* Sub-seconds. */
+
+#define EXIF_ISOTIMELEN	40	/* Buffer size for exifisotime(). */
+
+extern struct exifprop *exiftspart(struct exifprop *props, u_int16_t tag,
+    int part);
+extern int exifisotime(char *b, struct exifprop *props, u_int16_t tag,
+    const char *ts, const char *off);
 
 extern void exiffree(struct exiftags *t);
 extern struct exiftags *exifscan(unsigned char *buf, int len, int domkr);

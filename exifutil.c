@@ -38,6 +38,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <ctype.h>
 #include <errno.h>
 
 #include "exif.h"
@@ -411,6 +412,73 @@ findprop(struct exifprop *prop, struct exiftag *tagset, u_int16_t tag)
 	for (; prop && (prop->tagset != tagset || prop->tag != tag ||
 	    prop->lvl == ED_BAD); prop = prop->next);
 	return (prop);
+}
+
+
+/*
+ * Lookup the UTC offset or sub-seconds property that goes with a timestamp
+ * tag.
+ */
+struct exifprop *
+exiftspart(struct exifprop *props, u_int16_t tag, int part)
+{
+	static const u_int16_t ts[3][3] = {
+		{ EXIF_T_DATETIME, EXIF_T_OFFSETTIME, EXIF_T_SUBSEC },
+		{ EXIF_T_DATETIMEORIG, EXIF_T_OFFSETTIMEORIG,
+		    EXIF_T_SUBSECORIG },
+		{ EXIF_T_DATETIMEDIGI, EXIF_T_OFFSETTIMEDIGI,
+		    EXIF_T_SUBSECDIGI },
+	};
+	int i;
+
+	for (i = 0; i < 3; i++)
+		if (ts[i][0] == tag)
+			return (findprop(props, tags, ts[i][part]));
+	return (NULL);
+}
+
+
+/*
+ * Write a timestamp tag's value to b in ISO 8601 style, with the
+ * sub-seconds and UTC offset the file records for it: e.g.,
+ * "2023-10-29 10:13:29.200-04:00".  If not NULL, ts and off stand in for
+ * the file's timestamp and offset.  b must hold EXIF_ISOTIMELEN bytes.
+ * Returns 0 on success, 1 if the timestamp isn't a valid date and time.
+ */
+int
+exifisotime(char *b, struct exifprop *props, u_int16_t tag, const char *ts,
+    const char *off)
+{
+	int y, mo, d, h, mi, s, n, l;
+	struct exifprop *p;
+
+	if (!ts && (p = findprop(props, tags, tag)))
+		ts = p->str;
+	if (!ts || sscanf(ts, "%d:%d:%d %d:%d:%d", &y, &mo, &d, &h, &mi,
+	    &s) != 6 || y < 0 || y > 9999 || mo < 1 || mo > 12 || d < 1 ||
+	    d > 31 || h < 0 || h > 23 || mi < 0 || mi > 59 || s < 0 || s > 60)
+		return (1);
+	n = snprintf(b, EXIF_ISOTIMELEN, "%04d-%02d-%02d %02d:%02d:%02d",
+	    y, mo, d, h, mi, s);
+
+	/* Sub-seconds are the digits of a decimal fraction. */
+
+	if ((p = exiftspart(props, tag, EXIF_TS_SUBSEC)) && p->str &&
+	    (l = (int)strspn(p->str, "0123456789")))
+		n += snprintf(b + n, EXIF_ISOTIMELEN - n, ".%.*s",
+		    l > 9 ? 9 : l, p->str);
+
+	/* An offset that isn't known is left blank. */
+
+	if (!off && (p = exiftspart(props, tag, EXIF_TS_OFFSET)))
+		off = p->str;
+	if (off && (off[0] == '+' || off[0] == '-') &&
+	    isdigit((unsigned char)off[1]) && isdigit((unsigned char)off[2]) &&
+	    off[3] == ':' && isdigit((unsigned char)off[4]) &&
+	    isdigit((unsigned char)off[5]))
+		snprintf(b + n, EXIF_ISOTIMELEN - n, "%.6s", off);
+
+	return (0);
 }
 
 

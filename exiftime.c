@@ -39,6 +39,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include <errno.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -60,12 +61,14 @@ int getopt(int, char * const [], const char *);
 struct linfo {
 	const char *fn;
 	time_t ts;
+	long nsec;		/* Sub-seconds, for -T. */
 };
 
 static const char *version = "1.02";
-static int iflag, lflag, qflag, wflag, ttags, ctags;
+static int iflag, lflag, qflag, Tflag, wflag, ttags, ctags;
 static const char *delim = ": ";
 static const char *fname;
+static const char *zone;	/* UTC offset to set. */
 static struct vary *v;
 static struct linfo *lorder;
 
@@ -96,6 +99,9 @@ void usage()
 	fprintf(stderr, "  -q\tBe quiet when writing timestamps.\n");
 	fprintf(stderr, "  -s\tSet delimiter to provided string "
 	    "(default: \": \").\n");
+	fprintf(stderr, "  -T\tDisplay timestamps in ISO 8601 style, with any "
+	    "fraction of a\n\tsecond and UTC offset; with -l, order by "
+	    "them too.\n");
 	fprintf(stderr, "  -t[acdg]\n\tDisplay/adjust specified timestamp(s), "
 	    "if they exist:\n");
 	fprintf(stderr, "\t  a: All available timestamps (default);\n\t  "
@@ -105,7 +111,10 @@ void usage()
 	    "the given amount.\n");
 	fprintf(stderr, "  -c[c|d|g]\n\tCopy the timestamp to those "
 	    "specified by -t.\n");
-	fprintf(stderr, "  -w\tWrite adjusted or copied timestamp(s).\n");
+	fprintf(stderr, "  -w\tWrite adjusted or copied timestamp(s), or UTC "
+	    "offset(s).\n");
+	fprintf(stderr, "  -z[+|-]HH:MM\n\tSet the UTC offset of the "
+	    "timestamp(s); implies -T.\n");
 
 	vary_destroy(v);
 	exit(1);
@@ -118,12 +127,14 @@ void usage()
 int
 lcomp(const void *a, const void *b)
 {
+	const struct linfo *la = (const struct linfo *)a;
+	const struct linfo *lb = (const struct linfo *)b;
 
-	if (((struct linfo *)a)->ts < ((struct linfo *)b)->ts)
-		return (-1);
-	if (((struct linfo *)a)->ts == ((struct linfo *)b)->ts)
-		return (0);
-	return (1);
+	if (la->ts != lb->ts)
+		return (la->ts < lb->ts ? -1 : 1);
+	if (la->nsec != lb->nsec)
+		return (la->nsec < lb->nsec ? -1 : 1);
+	return (0);
 }
 
 
@@ -154,7 +165,40 @@ etstrptm(const char *buf, struct tm *tp)
 
 
 /*
- * Grab the timestamps for listing in the specified order of preference.
+ * Seconds since the epoch for a date and time in UTC.
+ */
+static time_t
+utctime(const struct tm *tp)
+{
+	static const int mdays[] = { 0, 31, 59, 90, 120, 151, 181, 212, 243,
+	    273, 304, 334 };
+	time_t y, days;
+
+	/* Count the leap days through the end of the last February. */
+
+	y = (time_t)tp->tm_year + 1900 - (tp->tm_mon < 2);
+	days = ((time_t)tp->tm_year - 70) * 365 + y / 4 - y / 100 + y / 400 -
+	    477 + mdays[tp->tm_mon] + tp->tm_mday - 1;
+
+	return (((days * 24 + tp->tm_hour) * 60 + tp->tm_min) * 60 +
+	    tp->tm_sec);
+}
+
+
+/*
+ * List by the file's modification time when it has no timestamp.
+ */
+static void
+listmtime(FILE *fp, struct linfo *li)
+{
+	struct stat finfo;
+
+	li->ts = fstat(fileno(fp), &finfo) ? 0 : finfo.st_mtime;
+}
+
+
+/*
+ * Grab the timestamp for listing in the specified order of preference.
  * Doesn't modify the file.
  */
 static int
@@ -162,28 +206,51 @@ listts(FILE *fp, struct exiftags *t, struct linfo *li, u_int16_t *tpref)
 {
 	struct exifprop *p;
 	struct tm tv;
-	struct stat finfo;
+	const char *c;
+	long n;
+	int i, h, m;
 
-	/* If no timestamp is found, print error and list first. */
+	/* If no timestamp is found, print error and use the mtime. */
 
-	p = findprop(t->props, tags, tpref[0]);
-
-	if (!p || !p->str || etstrptm(p->str, &tv)) {
-		p = findprop(t->props, tags, tpref[1]);
-
-		if (!p || !p->str || etstrptm(p->str, &tv)) {
-			p = findprop(t->props, tags, tpref[2]);
-
-			if (!p || !p->str || etstrptm(p->str, &tv)) {
-				exifwarn("no timestamp available; using mtime");
-				fstat(fileno(fp), &finfo);
-				li->ts = finfo.st_mtime;
-				return (1);
-			}
-		}
+	for (i = 0; i < 3; i++) {
+		p = findprop(t->props, tags, tpref[i]);
+		if (p && p->str && !etstrptm(p->str, &tv))
+			break;
 	}
 
-	li->ts = mktime(&tv);
+	if (i == 3) {
+		exifwarn("no timestamp available; using mtime");
+		listmtime(fp, li);
+		return (1);
+	}
+
+	if (!Tflag) {
+		li->ts = mktime(&tv);
+		return (0);
+	}
+
+	/*
+	 * Order by the moment itself: the timestamp less its UTC offset,
+	 * or as local time if it has none, and then its sub-seconds.
+	 */
+
+	p = exiftspart(t->props, tpref[i], EXIF_TS_OFFSET);
+	if (p && p->str && (p->str[0] == '+' || p->str[0] == '-') &&
+	    sscanf(p->str + 1, "%2d:%2d", &h, &m) == 2 &&
+	    tv.tm_year > -1900 && tv.tm_year < 8100)
+		li->ts = utctime(&tv) -
+		    (p->str[0] == '-' ? -60 : 60) * (h * 60 + m);
+	else {
+		tv.tm_isdst = -1;
+		li->ts = mktime(&tv);
+	}
+
+	li->nsec = 0;
+	p = exiftspart(t->props, tpref[i], EXIF_TS_SUBSEC);
+	for (c = p ? p->str : NULL, n = 100000000;
+	    c && isdigit((unsigned char)*c) && n; c++, n /= 10)
+		li->nsec += (*c - '0') * n;
+
 	return (0);
 }
 
@@ -222,29 +289,60 @@ ettime(char *b, struct exifprop *p)
 }
 
 
-/* Timestamps written, to repeat in a copy of the file's Exif data. */
+/* Values written, to repeat in a copy of the file's Exif data. */
 
 static struct {
 	u_int16_t tag;
-	char ts[EXIFTIMELEN];
+	char val[EXIFTIMELEN];
 } wrote[3];
 static int nwrote;
 
 
 /*
- * Overwrite a timestamp field in the file, and its NUL if there's room.
+ * Format a timestamp for display: as it's stored or, with -T, in ISO 8601
+ * style.  ts and off are the timestamp and its UTC offset, where they're
+ * not what the file has (NULL if they are).
+ */
+static const char *
+showts(struct exiftags *t, struct exifprop *p, const char *ts,
+    const char *off, char *b)
+{
+
+	if (Tflag && !exifisotime(b, t->props, p->tag, ts, off))
+		return (b);
+	return (ts ? ts : p->str);
+}
+
+
+/*
+ * Find the UTC offset field for a timestamp.
+ */
+static struct exifprop *
+offprop(struct exiftags *t, u_int16_t tag)
+{
+	struct exifprop *p;
+
+	p = exiftspart(t->props, tag, EXIF_TS_OFFSET);
+	return (p && p->type == TIFF_ASCII && p->str ? p : NULL);
+}
+
+
+/*
+ * Overwrite a timestamp or UTC offset field in the file, and its NUL if
+ * there's room.
  */
 static void
-putts(FILE *fp, long pos, struct exifprop *p, const char *nts)
+putts(FILE *fp, long pos, struct exifprop *p, const char *val)
 {
 	long psave;
+	size_t l;
 
 	psave = ftell(fp);
 	if (fseek(fp, pos + p->value, SEEK_SET))
 		exifdie((const char *)strerror(errno));
 
-	if (fwrite(nts, p->count < EXIFTIMELEN ? EXIFTIMELEN - 1 :
-	    EXIFTIMELEN, 1, fp) != 1)
+	l = strlen(val);
+	if (fwrite(val, p->count > l ? l + 1 : l, 1, fp) != 1)
 		exifdie((const char *)strerror(errno));
 
 	if (fseek(fp, psave, SEEK_SET))
@@ -253,7 +351,7 @@ putts(FILE *fp, long pos, struct exifprop *p, const char *nts)
 
 
 /*
- * Repeat the timestamps written in a copy of the Exif data.
+ * Repeat the values written in a copy of the Exif data.
  */
 static void
 dupts(FILE *fp, long pos, struct exiftags *t)
@@ -263,28 +361,36 @@ dupts(FILE *fp, long pos, struct exiftags *t)
 
 	for (i = 0; i < nwrote; i++)
 		if ((p = findprop(t->props, tags, wrote[i].tag)) && p->str &&
-		    p->count >= EXIFTIMELEN - 1)
-			putts(fp, pos, p, wrote[i].ts);
+		    p->type == TIFF_ASCII && p->count >= strlen(wrote[i].val))
+			putts(fp, pos, p, wrote[i].val);
 }
 
 
 /*
- * Overwrite a timestamp with the adjusted value.
+ * Overwrite a timestamp with the adjusted value or, with -z, its UTC
+ * offset with the one given.
  */
 static int
-writets(FILE *fp, long pos, struct exifprop *p, const char *ttype,
-    const char *nts)
+writets(FILE *fp, long pos, struct exiftags *t, struct exifprop *p,
+    const char *ttype, const char *nts)
 {
 	int ch, checkch;
+	char old[EXIF_ISOTIMELEN], new[EXIF_ISOTIMELEN];
+	const char *nval, *what, *o, *n;
+	struct exifprop *fld;
+
+	fld = zone ? offprop(t, p->tag) : p;
+	nval = zone ? zone : nts;
+	what = zone ? "UTC offset" : "time";
 
 	/*
-	 * Some sanity checking.  The field must hold a whole timestamp,
+	 * Some sanity checking.  The field must hold the whole value,
 	 * though some software leaves no room for the NUL.
 	 */
 
-	if (p->count < EXIFTIMELEN - 1) {
-		fprintf(stderr, "%s: image %s time field is too small\n",
-		    fname, ttype);
+	if (fld->count < strlen(nval)) {
+		fprintf(stderr, "%s: image %s %s field is too small\n",
+		    fname, ttype, what);
 		return (1);
 	}
 
@@ -293,17 +399,20 @@ writets(FILE *fp, long pos, struct exifprop *p, const char *ttype,
 		return (1);
 	}
 
-	if (!strcmp(nts, p->str)) {
-		fprintf(stderr, "%s: new %s timestamp identical to old\n",
-		    fname, ttype);
+	if (!strcmp(nval, fld->str)) {
+		fprintf(stderr, "%s: new %s %s identical to old\n",
+		    fname, ttype, what);
 		return (1);
 	}
+
+	o = showts(t, p, NULL, NULL, old);
+	n = showts(t, p, nts, zone, new);
 
 	/* Prompt user, if desired. */
 
 	if (iflag) {
 		fprintf(stderr, "adjust time %s in %s from\n  %s to %s? "
-		    "(y/n [n]) ", ttype, fname, p->str, nts);
+		    "(y/n [n]) ", ttype, fname, o, n);
 		checkch = ch = getchar();
 		while (ch != '\n' && ch != EOF)
 			ch = getchar();
@@ -313,14 +422,14 @@ writets(FILE *fp, long pos, struct exifprop *p, const char *ttype,
 		}
 	}
 
-	putts(fp, pos, p, nts);
+	putts(fp, pos, fld, nval);
 	if (nwrote < 3) {
-		wrote[nwrote].tag = p->tag;
-		strcpy(wrote[nwrote++].ts, nts);
+		wrote[nwrote].tag = fld->tag;
+		strcpy(wrote[nwrote++].val, nval);
 	}
 
 	if (!qflag)
-		printf("%s%s%s -> %s\n", p->descr, delim, p->str, nts);
+		printf("%s%s%s -> %s\n", p->descr, delim, o, n);
 	return (0);
 }
 
@@ -335,19 +444,29 @@ procts(FILE *fp, long pos, struct exiftags *t, u_int16_t tag,
     const char *ttype)
 {
 	int rc;
-	char nts[EXIFTIMELEN];
+	char nts[EXIFTIMELEN], b[EXIF_ISOTIMELEN];
+	const char *missing;
 	struct exifprop *p;
 
+	/* Setting a UTC offset needs the timestamp to have one. */
+
 	p = findprop(t->props, tags, tag);
-	if (ettime(nts, p)) {
+	if (ettime(nts, p))
+		missing = "time";
+	else if (zone && !offprop(t, tag))
+		missing = "UTC offset";
+	else
+		missing = NULL;
+
+	if (missing) {
 
 		/*
 		 * If ttags != 0, then the user explicitly requested the
 		 * timestamp, so print an error if it doesn't exist.
 		 */
 		if (ttags) {
-			fprintf(stderr, "%s: image %s time not available\n",
-			    fname, ttype);
+			fprintf(stderr, "%s: image %s %s not available\n",
+			    fname, ttype, missing);
 			return (2);
 		}
 
@@ -355,9 +474,10 @@ procts(FILE *fp, long pos, struct exiftags *t, u_int16_t tag,
 	}
 
 	if (wflag)
-		rc = writets(fp, pos, p, ttype, nts);
+		rc = writets(fp, pos, t, p, ttype, nts);
 	else {
-		printf("%s%s%s\n", p->descr, delim, nts);
+		printf("%s%s%s\n", p->descr, delim,
+		    showts(t, p, nts, zone, b));
 		rc = 0;
 	}
 
@@ -373,19 +493,20 @@ static int
 copyts(FILE *fp, long pos, struct exiftags *t, u_int16_t tag,
     const char *ttype, const char *nts)
 {
+	char b[EXIF_ISOTIMELEN];
 	struct exifprop *p;
 
 	p = findprop(t->props, tags, tag);
-	if (!p) {
+	if (!p || p->type != TIFF_ASCII || !p->str) {
 		fprintf(stderr, "%s: image %s time not available\n",
 		    fname, ttype);
 		return (1);
 	}
 
 	if (wflag)
-		return (writets(fp, pos, p, ttype, nts));
+		return (writets(fp, pos, t, p, ttype, nts));
 
-	printf("%s%s%s\n", p->descr, delim, nts);
+	printf("%s%s%s\n", p->descr, delim, showts(t, p, nts, NULL, b));
 	return (0);
 }
 
@@ -484,7 +605,8 @@ procall(FILE *fp, long pos, struct exiftags *t)
 	/* No timestamp tags. */
 
 	if (!ttags && !found) {
-		fprintf(stderr, "%s: no timestamps available\n", fname);
+		fprintf(stderr, "%s: no %s available\n", fname,
+		    zone ? "UTC offsets" : "timestamps");
 		return (1);
 	}
 
@@ -528,13 +650,15 @@ doit(FILE *fp, int n, u_int16_t *tpref)
 		free(exifbuf);
 	}
 
-	if (r == EXIF_STAT_ERR)
-		return (1);
-
 	if (!gotapp1) {
 		fprintf(stderr, "%s: couldn't find Exif data\n", fname);
+		if (lflag)
+			listmtime(fp, &lorder[n]);
 		return (1);
 	}
+
+	if (r == EXIF_STAT_ERR)
+		return (1);
 
 	return (rc);
 }
@@ -572,7 +696,7 @@ int
 main(int argc, char **argv)
 {
 	register int ch;
-	int eval, fnum, wantall;
+	int eval, fnum, i, wantall;
 	char *rmode, *wmode;
 	FILE *fp;
 	u_int16_t tpref[3];
@@ -580,9 +704,10 @@ main(int argc, char **argv)
 	progname = argv[0];
 	debug = FALSE;
 	ttags = ctags = wantall = eval = 0;
-	lflag = qflag = wflag = FALSE;
+	lflag = qflag = Tflag = wflag = FALSE;
 	iflag = TRUE;
 	v = NULL;
+	zone = NULL;
 	tpref[0] = tpref[1] = tpref[2] = EXIF_T_UNKNOWN;
 #ifdef WIN32
 	rmode = "rb";
@@ -592,7 +717,7 @@ main(int argc, char **argv)
 	wmode = "r+";
 #endif
 
-	while ((ch = getopt(argc, argv, "filqs:t:c:v:w")) != -1)
+	while ((ch = getopt(argc, argv, "filqs:Tt:c:v:wz:")) != -1)
 		switch (ch) {
 		case 'f':
 			iflag = FALSE;
@@ -661,6 +786,24 @@ main(int argc, char **argv)
 		case 'w':
 			wflag = TRUE;
 			break;
+		case 'T':
+			Tflag = TRUE;
+			break;
+		case 'z':
+			zone = optarg;
+			if (strlen(zone) != 6 ||
+			    (zone[0] != '+' && zone[0] != '-') ||
+			    !isdigit((unsigned char)zone[1]) ||
+			    !isdigit((unsigned char)zone[2]) ||
+			    zone[3] != ':' || zone[4] < '0' ||
+			    zone[4] > '5' ||
+			    !isdigit((unsigned char)zone[5]) ||
+			    atoi(zone + 1) > 23) {
+				exifwarn("invalid UTC offset");
+				usage();
+			}
+			Tflag = TRUE;
+			break;
 		case '?':
 		default:
 			usage();
@@ -673,6 +816,12 @@ main(int argc, char **argv)
 
 	if (v && ctags) {
 		exifwarn("timestamp vary and copy are mutally exclusive");
+		usage();
+	}
+
+	if (zone && (v || ctags)) {
+		exifwarn("UTC offset and timestamp vary or copy are mutually "
+		    "exclusive");
 		usage();
 	}
 
@@ -706,7 +855,7 @@ main(int argc, char **argv)
 
 	/* Run through the files... */
 
-	for (fnum = 0; *argv; ++argv, fnum++) {
+	for (fnum = 0; *argv; ++argv) {
 
 		fname = *argv;
 
@@ -729,6 +878,7 @@ main(int argc, char **argv)
 		if (doit(fp, fnum, tpref))
 			eval = 1;
 		fclose(fp);
+		fnum++;
 	}
 
 	/*
@@ -739,9 +889,9 @@ main(int argc, char **argv)
 	 * not inclined to include the function...
 	 */
 	if (lflag) {
-		qsort(lorder, argc, sizeof(struct linfo), lcomp);
-		for (fnum = 0; fnum < argc; fnum++)
-			printf("%s\n", lorder[fnum].fn);
+		qsort(lorder, fnum, sizeof(struct linfo), lcomp);
+		for (i = 0; i < fnum; i++)
+			printf("%s\n", lorder[i].fn);
 		free(lorder);	/* XXX Over in usage()? */
 	}
 

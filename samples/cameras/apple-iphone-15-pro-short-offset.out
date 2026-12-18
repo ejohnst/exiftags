@@ -46,9 +46,9 @@ Exif IFD Pointer: 224
 Exif Version: 2.32
 Image Generated: 2023:12:01 12:08:49
 Image Digitized: 2023:12:01 12:08:49
-DateTime UTC Offset: Z
-DateTimeOriginal UTC Offset: Z
-DateTimeDigitized UTC Offset: Z
+DateTime UTC Offset: +00:00
+DateTimeOriginal UTC Offset: +00:00
+DateTimeDigitized UTC Offset: +00:00
 Shutter Speed: 1/481 sec
 Subject Area: 2017, 1508, 1161, 665
 DateTimeOriginal Second Fraction: 610

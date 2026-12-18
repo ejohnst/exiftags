@@ -60,18 +60,14 @@ $ exifcom -v
 Supported Length: 256
 Length: 0
 Comment: 
-stderr:
-samples/cameras/canon-eos-d60-photoshop.jpg: couldn't find Exif properties
-exit: 1
+exit: 2
 $ exiftime
 Image Created: 2002:10:26 23:35:08
 Image Generated: 2002:10:26 19:26:35
 Image Digitized: 2002:10:26 19:26:35
 exit: 0
 $ exifcom -f -w 'A test comment' (on a copy)
-stderr:
-test.tmp/copy.jpg: couldn't find Exif properties
-exit: 1
+exit: 0
 copy: 2697669142 10840
 $ exiftime -f -v+1y -w (on a copy)
 Image Created: 2002:10:26 23:35:08 -> 2003:10:26 23:35:08

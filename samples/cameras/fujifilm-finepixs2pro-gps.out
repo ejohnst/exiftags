@@ -68,7 +68,6 @@ exit: 0
 $ exifcom -v
 stderr:
 samples/cameras/fujifilm-finepixs2pro-gps.jpg: comment not available
-samples/cameras/fujifilm-finepixs2pro-gps.jpg: couldn't find Exif properties
 exit: 1
 $ exiftime
 Image Created: 2002:09:17 12:41:04
@@ -78,7 +77,6 @@ exit: 0
 $ exifcom -f -w 'A test comment' (on a copy)
 stderr:
 test.tmp/copy.jpg: comment not available
-test.tmp/copy.jpg: couldn't find Exif properties
 exit: 1
 copy: 1840655835 20588
 $ exiftime -f -v+1y -w (on a copy)

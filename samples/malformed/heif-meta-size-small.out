@@ -5,18 +5,22 @@ exit: 1
 $ exifcom -v
 stderr:
 ./exifcom: invalid HEIF format
+samples/malformed/heif-meta-size-small.heic: couldn't find Exif data
 exit: 1
 $ exiftime
 stderr:
 ./exiftime: invalid HEIF format
+samples/malformed/heif-meta-size-small.heic: couldn't find Exif data
 exit: 1
 $ exifcom -f -w 'A test comment' (on a copy)
 stderr:
 ./exifcom: invalid HEIF format
+test.tmp/copy.jpg: couldn't find Exif data
 exit: 1
 copy: 1216837510 393
 $ exiftime -f -v+1y -w (on a copy)
 stderr:
 ./exiftime: invalid HEIF format
+test.tmp/copy.jpg: couldn't find Exif data
 exit: 1
 copy: 1216837510 393

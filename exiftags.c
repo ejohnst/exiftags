@@ -55,7 +55,7 @@ int getopt(int, char * const [], const char *);
 
 int quiet;
 static const char *version = "1.02";
-static int fnum;
+static int fnum, isotime;
 static const char *delim = ": ";
 
 
@@ -115,6 +115,29 @@ printprops(struct exifprop *list, unsigned short lvl, int pas)
 }
 
 
+/*
+ * Rewrite the timestamps in ISO 8601 style.
+ */
+static void
+isotimes(struct exiftags *t)
+{
+	static const u_int16_t ts[] = { EXIF_T_DATETIME, EXIF_T_DATETIMEORIG,
+	    EXIF_T_DATETIMEDIGI };
+	char b[EXIF_ISOTIMELEN], *s;
+	struct exifprop *p;
+	int i;
+
+	for (i = 0; i < 3; i++)
+		if ((p = findprop(t->props, tags, ts[i])) &&
+		    !exifisotime(b, t->props, ts[i], NULL, NULL) &&
+		    (s = (char *)malloc(sizeof(b)))) {
+			strcpy(s, b);
+			free(p->str);
+			p->str = s;
+		}
+}
+
+
 static int
 doit(FILE *fp, int dumplvl, int pas)
 {
@@ -137,6 +160,8 @@ doit(FILE *fp, int dumplvl, int pas)
 
 		if (t && t->props) {
 			gotexif = TRUE;
+			if (isotime)
+				isotimes(t);
 
 			if (dumplvl & ED_CAM)
 				printprops(t->props, ED_CAM, pas);
@@ -184,6 +209,8 @@ void usage()
 	fprintf(stderr, "  -q\tSuppress section headers.\n");
 	fprintf(stderr, "  -s\tSet delimiter to provided string "
 	    "(default: \": \").\n");
+	fprintf(stderr, "  -T\tDisplay timestamps in ISO 8601 style, with any "
+	    "fraction of a\n\tsecond and UTC offset.\n");
 
 	exit(1);
 }
@@ -199,7 +226,7 @@ main(int argc, char **argv)
 
 	progname = argv[0];
 	dumplvl = eval = 0;
-	debug = quiet = FALSE;
+	debug = quiet = isotime = FALSE;
 	pas = TRUE;
 #ifdef WIN32
 	mode = "rb";
@@ -207,7 +234,7 @@ main(int argc, char **argv)
 	mode = "r";
 #endif
 
-	while ((ch = getopt(argc, argv, "acivuldqs:")) != -1)
+	while ((ch = getopt(argc, argv, "acivuldqs:T")) != -1)
 		switch (ch) {
 		case 'a':
 			dumplvl |= (ED_CAM | ED_IMG | ED_VRB);
@@ -235,6 +262,9 @@ main(int argc, char **argv)
 			break;
 		case 's':
 			delim = optarg;
+			break;
+		case 'T':
+			isotime = TRUE;
 			break;
 		case '?':
 		default:
