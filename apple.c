@@ -64,6 +64,7 @@ static struct descrip apple_hdrtype[] = {
 static struct descrip apple_capture[] = {
 	{ 1,	"ProRAW" },
 	{ 2,	"Portrait" },
+	{ 3,	"HDR" },
 	{ 10,	"Photo" },
 	{ 11,	"Manual Focus" },
 	{ 12,	"Scene" },
