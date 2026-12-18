@@ -1,0 +1,44 @@
+$ exiftags -a -u
+Camera-Specific Properties:
+
+Equipment Make: Test
+
+Image-Specific Properties:
+
+Image Created: 2001:02:03 04:05:06
+
+Other Properties:
+
+
+Unsupported Properties:
+
+stderr:
+./exiftags: doesn't appear to be a JPEG file; searching for start of image
+./exiftags: skipped spurious bytes in JPEG
+exit: 0
+$ exifcom -v
+stderr:
+./exifcom: doesn't appear to be a JPEG file; searching for start of image
+./exifcom: skipped spurious bytes in JPEG
+samples/malformed/jpeg-junk-prefix.jpg: comment not available
+exit: 1
+$ exiftime
+Image Created: 2001:02:03 04:05:06
+stderr:
+./exiftime: doesn't appear to be a JPEG file; searching for start of image
+./exiftime: skipped spurious bytes in JPEG
+exit: 0
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: doesn't appear to be a JPEG file; searching for start of image
+./exifcom: skipped spurious bytes in JPEG
+test.tmp/copy.jpg: comment not available
+exit: 1
+copy: 1212272080 81
+$ exiftime -f -v+1y -w (on a copy)
+Image Created: 2001:02:03 04:05:06 -> 2002:02:03 04:05:06
+stderr:
+./exiftime: doesn't appear to be a JPEG file; searching for start of image
+./exiftime: skipped spurious bytes in JPEG
+exit: 0
+copy: 340155818 81

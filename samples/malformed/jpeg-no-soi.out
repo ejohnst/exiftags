@@ -1,0 +1,32 @@
+$ exiftags -a -u
+stderr:
+./exiftags: doesn't appear to be a JPEG file; searching for start of image
+./exiftags: skipped spurious bytes in JPEG
+./exiftags: start of image not found
+exit: 1
+$ exifcom -v
+stderr:
+./exifcom: doesn't appear to be a JPEG file; searching for start of image
+./exifcom: skipped spurious bytes in JPEG
+./exifcom: start of image not found
+exit: 1
+$ exiftime
+stderr:
+./exiftime: doesn't appear to be a JPEG file; searching for start of image
+./exiftime: skipped spurious bytes in JPEG
+./exiftime: start of image not found
+exit: 1
+$ exifcom -f -w 'A test comment' (on a copy)
+stderr:
+./exifcom: doesn't appear to be a JPEG file; searching for start of image
+./exifcom: skipped spurious bytes in JPEG
+./exifcom: start of image not found
+exit: 1
+copy: 3974958601 92
+$ exiftime -f -v+1y -w (on a copy)
+stderr:
+./exiftime: doesn't appear to be a JPEG file; searching for start of image
+./exiftime: skipped spurious bytes in JPEG
+./exiftime: start of image not found
+exit: 1
+copy: 3974958601 92

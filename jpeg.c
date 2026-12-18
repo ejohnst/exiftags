@@ -112,38 +112,34 @@ jpg1byte(void)
 {
 	unsigned char b;
 
-	if (jpgread(&b, 1) != 1)
-		exifdie("invalid JPEG format");
+	if (jpgread(&b, 1) != 1) {
+		exifwarn("invalid JPEG format");
+		return (-1);
+	}
 	return (b);
-}
-
-
-/*
- * Fetch two bytes of the JPEG file.
- */
-static unsigned int
-jpg2byte(void)
-{
-	unsigned char b[2];
-
-	if (jpgread(b, 2) != 2)
-		exifdie("invalid JPEG format");
-	return ((b[0] << 8) | b[1]);
 }
 
 
 /*
  * Fetch the length of a marker.
  */
-static unsigned int
+static int
 mkrlen(void)
 {
-	unsigned int l;
+	unsigned char b[2];
+	int l;
+
+	if (jpgread(b, 2) != 2) {
+		exifwarn("invalid JPEG format");
+		return (-1);
+	}
 
 	/* Length includes itself. */
 
-	if ((l = jpg2byte()) < 2)
-		exifdie("invalid JPEG marker (length mismatch)");
+	if ((l = (b[0] << 8) | b[1]) < 2) {
+		exifwarn("invalid JPEG marker (length mismatch)");
+		return (-1);
+	}
 	return (l - 2);
 }
 
@@ -151,7 +147,7 @@ mkrlen(void)
 /*
  * Skip n bytes of the JPEG file.
  */
-static void
+static int
 jpgskip(unsigned int n)
 {
 
@@ -159,8 +155,11 @@ jpgskip(unsigned int n)
 		ipend++;
 		n--;
 	}
-	if (exifskip(infile, n))
-		exifdie("invalid JPEG format");
+	if (exifskip(infile, n)) {
+		exifwarn("invalid JPEG format");
+		return (-1);
+	}
+	return (0);
 }
 
 
@@ -170,9 +169,10 @@ jpgskip(unsigned int n)
 static int
 topmkr(void)
 {
+	int b;
 
-	if (jpg1byte() != JPEG_M_BEG)
-		return (JPEG_M_ERR);
+	if ((b = jpg1byte()) != JPEG_M_BEG)
+		return (b < 0 ? b : JPEG_M_ERR);
 	return (jpg1byte());
 }
 
@@ -188,14 +188,17 @@ nxtmkr(void)
 
 	/* Read until we see JPEG_MARKER. */
 
-	while ((b = jpg1byte()) != JPEG_M_BEG)
+	while ((b = jpg1byte()) != JPEG_M_BEG) {
+		if (b < 0)
+			return (b);
 		bad++;
+	}
 
 	/* Read all JPEG_M_BEGs (which may be used for padding). */
 
 	while ((b = jpg1byte()) == JPEG_M_BEG);
 
-	if (bad)
+	if (bad && b >= 0)
 		exifwarn("skipped spurious bytes in JPEG");
 
 	return (b);
@@ -206,17 +209,22 @@ nxtmkr(void)
  * Collect image data from the start of frame.
  * XXX Note that we clobber any previously collected info...
  */
-static void
+static int
 sofmrk(int mark)
 {
-	int i;
-	unsigned int l;
+	unsigned char b[6];
+	int i, l;
 
-	l = mkrlen();
-	jpg_prcsn = jpg1byte();
-	jpg_height = jpg2byte();
-	jpg_width = jpg2byte();
-	jpg_cmpnts = jpg1byte();
+	if ((l = mkrlen()) < 0)
+		return (-1);
+	if (jpgread(b, sizeof(b)) != sizeof(b)) {
+		exifwarn("invalid JPEG format");
+		return (-1);
+	}
+	jpg_prcsn = b[0];
+	jpg_height = (b[1] << 8) | b[2];
+	jpg_width = (b[3] << 8) | b[4];
+	jpg_cmpnts = b[5];
 
 	for (i = 0; process[i].sof < JPEG_M_ERR; i++)
 		if (process[i].sof == mark)
@@ -225,14 +233,18 @@ sofmrk(int mark)
 
 	/* Verify length. */
 
-	if (l != (unsigned int)(6 + jpg_cmpnts * 3))
-		exifdie("invalid JPEG SOF marker (length mismatch)");
+	if (l != 6 + jpg_cmpnts * 3) {
+		exifwarn("invalid JPEG SOF marker (length mismatch)");
+		return (-1);
+	}
 
 	/* Skip over component info we don't care about. */
 
-	jpgskip(jpg_cmpnts * 3);
+	if (jpgskip(jpg_cmpnts * 3))
+		return (-1);
 
 	seensof = TRUE;
+	return (0);
 }
 
 
@@ -245,10 +257,8 @@ app1(unsigned int l, unsigned char **buf, unsigned int *len, long *pos)
 	unsigned char hdr[6];
 	long p;
 
-	if (l < sizeof(hdr)) {
-		jpgskip(l);
-		return (EXIF_STAT_OTHER);
-	}
+	if (l < sizeof(hdr))
+		return (jpgskip(l) ? EXIF_STAT_ERR : EXIF_STAT_OTHER);
 	if (jpgread(hdr, sizeof(hdr)) != sizeof(hdr)) {
 		exifwarn("error reading JPEG (length mismatch)");
 		return (EXIF_STAT_ERR);
@@ -257,10 +267,8 @@ app1(unsigned int l, unsigned char **buf, unsigned int *len, long *pos)
 
 	/* Somebody else's APP1 (e.g., Photoshop). */
 
-	if (memcmp(hdr, "Exif\0\0", sizeof(hdr))) {
-		jpgskip(l);
-		return (EXIF_STAT_OTHER);
-	}
+	if (memcmp(hdr, "Exif\0\0", sizeof(hdr)))
+		return (jpgskip(l) ? EXIF_STAT_ERR : EXIF_STAT_OTHER);
 
 	p = ftell(infile);
 	*pos = p == -1 ? -1 : p - (long)(npend - ipend);
@@ -286,7 +294,7 @@ int
 jpegexif(FILE *fp, const unsigned char *hdr, size_t n, unsigned char **buf,
     unsigned int *len, long *pos)
 {
-	int mark;
+	int mark, l;
 
 	/* First time through. */
 
@@ -296,24 +304,35 @@ jpegexif(FILE *fp, const unsigned char *hdr, size_t n, unsigned char **buf,
 		memcpy(pend, hdr, npend);
 		ipend = 0;
 
-		if (topmkr() != JPEG_M_SOI) {
+		if ((mark = topmkr()) < 0)
+			return (EXIF_STAT_ERR);
+		if (mark != JPEG_M_SOI) {
 			exifwarn("doesn't appear to be a JPEG file; "
 			    "searching for start of image");
-			if (nxtmkr() != JPEG_M_SOI)
-				exifdie("start of image not found");
+			if ((mark = nxtmkr()) < 0)
+				return (EXIF_STAT_ERR);
+			if (mark != JPEG_M_SOI) {
+				exifwarn("start of image not found");
+				return (EXIF_STAT_ERR);
+			}
 		}
 	}
 
 	/* Look for interesting markers. */
 
 	for (;;) {
-		switch ((mark = nxtmkr())) {
+		if ((mark = nxtmkr()) < 0)
+			return (EXIF_STAT_ERR);
+
+		switch (mark) {
 		case JPEG_M_EOI:
 		case JPEG_M_SOS:
 			return (EXIF_STAT_DONE);
 
 		case JPEG_M_APP1:
-			return (app1(mkrlen(), buf, len, pos));
+			if ((l = mkrlen()) < 0)
+				return (EXIF_STAT_ERR);
+			return (app1(l, buf, len, pos));
 
 		/* We might as well collect some useful info from SOFs. */
 
@@ -329,13 +348,15 @@ jpegexif(FILE *fp, const unsigned char *hdr, size_t n, unsigned char **buf,
 		case JPEG_M_SOF13:
 		case JPEG_M_SOF14:
 		case JPEG_M_SOF15:
-			sofmrk(mark);
+			if (sofmrk(mark))
+				return (EXIF_STAT_ERR);
 			break;
 
 		/* Just skip past markers we don't care about. */
 
 		default:
-			jpgskip(mkrlen());
+			if ((l = mkrlen()) < 0 || jpgskip(l))
+				return (EXIF_STAT_ERR);
 		}
 	}
 }

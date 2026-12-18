@@ -36,6 +36,15 @@ malformed/	Files that crashed, hung, or exhausted memory in earlier
     fuzz-60, fuzz-63, fuzz-96	Fuzzed phone camera files from earlier
 				testing.
     header-{3,8,12}-bytes	Exif section shorter than its own headers.
+    jpeg-truncated, jpeg-marker-truncated, jpeg-marker-past-eof
+				JPEG cut off between markers, inside a
+				marker's length, or inside its data.
+    jpeg-marker-length		JPEG marker too short to hold its own
+				length.
+    jpeg-no-soi			File that isn't a JPEG; the first marker
+				found isn't a start of image.
+    jpeg-junk-prefix		Junk before a JPEG's start of image.
+    jpeg-exif-truncated		JPEG cut off inside its Exif section.
     tiff-header-short		TIFF file shorter than its header.
     tiff-ifd0-wild, rw2-ifd0-wild
 				TIFF or RW2 file with IFD0 far outside the
